@@ -1,0 +1,58 @@
+# The ONLY way this repo emails members. Started by hand from the Actions tab:
+#   1. Merge the newsletter post (content/newsletter/<slug>.md with `email: true`) to main.
+#      The sync puts it in Ghost as a draft.
+#   2. Run this workflow with mode "test" and your address to see the email.
+#   3. Run it again with mode "send" to publish the post and email it to members.
+# It refuses posts outside content/newsletter/, posts already published or emailed,
+# and posts whose Ghost copy doesn't match the repo. Ghost never emails a post twice.
+name: Send newsletter
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Slug of the newsletter post (its file name without .md)
+        required: true
+        type: string
+      mode:
+        description: '"test" emails only the address below; "send" publishes and emails all members'
+        required: true
+        type: choice
+        options: [test, send]
+        default: test
+      test_email:
+        description: Address for the test email (mode "test" only)
+        required: false
+        type: string
+
+concurrency:
+  group: send-newsletter
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    # Add required reviewers to this environment (Settings > Environments) for a second approval before any send.
+    environment: newsletter
+    env:
+      GHOST_API_URL: ${{ vars.GHOST_API_URL }}
+      GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
+      SLUG: ${{ inputs.slug }}
+      TEST_EMAIL: ${{ inputs.test_email }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Send test email
+        if: inputs.mode == 'test'
+        run: node sync/send-newsletter.mjs "$SLUG" --test "$TEST_EMAIL"
+      - name: Publish and email to members
+        if: inputs.mode == 'send'
+        run: node sync/send-newsletter.mjs "$SLUG" --send
