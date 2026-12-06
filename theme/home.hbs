@@ -23,9 +23,12 @@
             <h2 class="nt-section-title is-title"><a href="{{@site.url}}/cards/">The Cognitive Dimensions cards</a></h2>
             <p class="nt-home-section-intro is-body">A deck of cards for thinking about notations: the properties that make them easy or hard to use, and the activities people use them for.</p>
             <div class="nt-card-grid nt-card-grid-preview">
-                {{#get "posts" filter="tag:card+tag:activity" limit="4" order="published_at asc"}}
-                    {{#foreach posts}}{{> "card-tile"}}{{/foreach}}
-                {{/get}}
+                {{!-- notations: a hand-picked selection, in this order. Change the slugs to change the cards. --}}
+                {{#get "posts" filter="slug:a1-search" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
+                {{#get "posts" filter="slug:a2-comparison" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
+                {{#get "posts" filter="slug:s4-visibility" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
+                {{#get "posts" filter="slug:u2-closeness-of-mapping" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
+                {{#get "posts" filter="slug:c3-viscosity" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
             </div>
             <a class="nt-more" href="{{@site.url}}/cards/">See all the cards {{> "icons/arrow"}}</a>
         </section>
