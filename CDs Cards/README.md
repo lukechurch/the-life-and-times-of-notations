@@ -3,7 +3,7 @@
 This is a new set of 28 cards based on the Illustrator originals in `Cards/CDN Cards`. The vocabulary follows Part 1 in "Latest working" and Luke's answers to the catalog questions. The original files were not changed.
 
 ## What's in this folder
-- `All cards.pdf`: all 28 cards, one per page, in order.
+- `All cards.pdf`: all 28 cards, one per page, in order. `src/all_cards.py` rebuilds it from the SVGs and copies it into the theme, where the /cards/ page offers it as a download.
 - `svg/` and `pdf/`: one file per card. The SVGs embed their fonts, so they open correctly in Illustrator or a browser.
 - `Contact sheet.png`: every card on one page.
 - `src/`: the generator. `build.py` writes the SVGs and `render.py` writes the PDFs and PNGs. All the card wording is in the `CARDS` list in `build.py`.
