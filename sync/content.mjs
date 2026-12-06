@@ -119,6 +119,7 @@ export async function loadContent() {
         type,
         folder,
         canEmail: Boolean(conf.can_email),
+        pdfLabel: conf.pdf_label || 'Download as a PDF',
         source: rel,
         baseDir,
         slug: fm.slug || slugify(fileSlug),

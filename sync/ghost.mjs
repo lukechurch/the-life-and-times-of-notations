@@ -7,6 +7,11 @@ import path from 'node:path';
 
 const API_VERSION = 'v6.0';
 
+const MIME = {
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml',
+  '.webp': 'image/webp', '.avif': 'image/avif', '.pdf': 'application/pdf', '.zip': 'application/zip',
+};
+
 function b64url(input) {
   return Buffer.from(input).toString('base64url');
 }
@@ -105,7 +110,9 @@ export class Ghost {
     // kind: "images" or "files"
     const buf = await fs.readFile(filePath);
     const form = new FormData();
-    form.append('file', new Blob([buf]), uploadName || path.basename(filePath));
+    const name = uploadName || path.basename(filePath);
+    const type = MIME[path.extname(name).toLowerCase()] || 'application/octet-stream';
+    form.append('file', new Blob([buf], { type }), name);
     if (kind === 'images') form.append('purpose', 'image');
     const data = await this.request('POST', `/${kind}/upload/`, { form });
     return data[kind][0].url;
