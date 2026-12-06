@@ -56,4 +56,4 @@
 
 /* ---- Footer: site description under the title ---- */
 .nt-footer-brand { display: flex; flex-direction: column; gap: 0.6rem; max-width: 520px; }
-.nt-footer-description { margin: 0; font-size: 1.5rem; line-height: 1.5; color: var(--color-secondary-text); }
+.gh-footer-bar .nt-footer-description { margin: 0; font-weight: 400; font-size: 1.5rem; line-height: 1.5; color: var(--color-secondary-text); }
