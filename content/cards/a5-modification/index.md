@@ -47,5 +47,3 @@ Summary: Modification ideally requires few internal dependencies, low viscosity,
 
 *Bowman, J. H. (2005) Classification in British public libraries: a historical perspective. Library History, vol 21, November 2005.*
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

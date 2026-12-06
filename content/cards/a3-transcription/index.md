@@ -43,5 +43,3 @@ Sometimes material must be transcribed under time pressure. The heroic stenograp
 
 Summary: Transcription requires reasonable discriminability. It can create premature commitment and hard mental operations.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

@@ -25,5 +25,3 @@ Some components announce their purpose; others only reveal it when something goe
 
 In program code it’s easy to find examples of both high and low role-expressiveness. The instruction let x = y tells us almost nothing about the type of computation; let x = 0 suggests that x is going to be used to form a total; while let x = 3.1415926 strongly suggests that something to do with circles is going to be set up.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

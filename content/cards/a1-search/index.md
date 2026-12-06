@@ -37,5 +37,3 @@ Now a harder one. Under your desk there might possibly be a tangle of cables, pl
 
 Summary: fluent searching requires (at least) discriminability, a medium with persistence, a good field of view, lack of hidden dependencies, and traversability; helper devices can alleviate some of these possible problems. Search is not affected by viscosity or premature commitment because nothing is changed.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

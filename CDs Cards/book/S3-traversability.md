@@ -3,5 +3,3 @@ Sometimes you need to check every item in a structure: ‘count how many times t
 Search tools can stand in for traversal sometimes. Counting the number of ‘sixes’ in a book could be done by a search tool. But search tools are only sometimes sufficient; counting the number of felines mentioned in a book – the Bible, say, notoriously deficient in feline references – requires counting lions, leopards, and wildcats, and indirect references such as ‘mice-catchers’, going beyond the abilities of conventional search tools.
 
 Traversability is extra hard when the notational structure is spatially based, a point that’s given rise to light-hearted puzzle-games like spot-the-difference drawings but that becomes very important when, for instance, comparing different versions of blueprints or architect’s drawings.
-
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*

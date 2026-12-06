@@ -39,5 +39,3 @@ As usual there are tradeoffs. Shorthand involves memorising an extra set of symb
 
 There’s an intriguing relationship here with other dimensions, notably error-proneness. Long-winded commands like the COBOL example give more opportunities for mistypings, but very terse ones like the Forth full stop give opportunities for misreading.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

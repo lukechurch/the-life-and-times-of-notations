@@ -9,5 +9,3 @@ Incrementation we take to mean adding more of the same sort of things (or deleti
 Different structures make for different amounts of work, depending on the internal dependencies. If you’re designing a bookshelf, making it a bit wider is normally simple enough, but if you decide you need another shelf, then either you need taller sides or else you need to reduce the height of the other shelves – in which case, you’ve run into problems of knock-on viscosity, and you’re engaged in modification, not incrementation. In just the same way, adding a few sentences to a book is simple incrementation unless you’ve got something like an index. The internal dependencies linking headings to page numbers will be disturbed and you will find yourself doing modification, not incrementation.
 
 Summary: Incrementation benefits from low viscosity; low premature commitment; few internal dependencies, especially hidden ones; and, often, juxtaposability.
-
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*

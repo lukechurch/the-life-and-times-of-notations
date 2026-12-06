@@ -35,5 +35,3 @@ Things that make the notation more potent, such as secondary notation, often get
 
 Summary: Comparison requires everything from search, just more so, and good juxtaposition.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

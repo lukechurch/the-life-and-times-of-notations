@@ -27,5 +27,3 @@ One of the interactive demos, the ‘rhythm rings’, is a good example of progr
 
 In the programming context, different levels of ‘liveness’ were defined by Tanimoto, with spreadsheets at level 4, the highest level in the original set; most programming systems are at a lower level where after making some adjustments to the code, the programmer has to resubmit the code to the computer in some way before finding out whether the changes have had the right effect, creating a delay that will probably disrupt the programmer’s line of thought.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (November 2023), Part 1, “The Full CDs Framework”.*
-

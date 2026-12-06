@@ -11,5 +11,3 @@ Comparing sets of things is harder. Is this list of ingredients the same as that
 Things that make the notation more potent, such as secondary notation, often get in the way of comparison: are two calendar items the same, if they have the same date and text, but one has a hand written scrawl saying it’s important? Even harder: sometimes you need to compare the meaning, not the symbols. Comparing two sketch maps is hard, but it’s much harder to compare a sketch map of ‘how to get to my place’ to a written description of what turns to take, what landmarks to look for, etc.
 
 Summary: Comparison requires everything from search, just more so, and good juxtaposition.
-
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*

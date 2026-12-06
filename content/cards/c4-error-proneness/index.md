@@ -27,5 +27,3 @@ Many programming languages, including very popular ones like Python and Javascri
 
 A different kind of error is to start a sequence of actions and then to do the action you would normally do next, instead of the action you need on this unusual occasion. Results vary from the trivial (going to the shops, as you usually do, instead of turning off and going to where you meant to go) to the tragic.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-
