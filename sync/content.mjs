@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import matter from 'gray-matter';
 import yaml from 'js-yaml';
 import { marked } from 'marked';
+import { buildDownloads } from './downloads.mjs';
 
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 export const CONTENT = path.join(ROOT, 'content');
@@ -65,7 +66,8 @@ function isLocalRef(ref) {
 export async function loadContent() {
   const { sections } = await loadYaml('site/sections.yaml');
   const items = [];
-  const problems = [];
+  // Build the downloadable zips first, so pages can link to them like any other file.
+  const problems = await buildDownloads(ROOT, await loadYaml('site/downloads.yaml'));
 
   for (const [folder, conf] of Object.entries(sections)) {
     const type = conf.type === 'page' ? 'pages' : 'posts';

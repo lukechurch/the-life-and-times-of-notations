@@ -1,0 +1,10 @@
+# Files built from the repo every time the content is checked or synced, so they always
+# match what is in main. Each entry zips a folder; pages link to the zip by its "to" path
+# (for example ../../downloads/cognitive-dimensions.zip) and the sync uploads it to Ghost.
+# The zips are not committed (downloads/ is in .gitignore).
+
+downloads:
+  # The Cognitive Dimensions skill, ready to upload to Claude or unzip into a skills folder.
+  # The zip holds one folder, cognitive-dimensions/, as Claude's skill upload expects.
+  - from: CDs for Agents/cognitive-dimensions
+    to: downloads/cognitive-dimensions.zip
