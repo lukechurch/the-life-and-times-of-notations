@@ -13,6 +13,8 @@ primary:
   #   url: /chapters/
   - label: Cards
     url: /cards/
+  - label: For agents
+    url: /for-agents/
   - label: About
     url: /about/
 

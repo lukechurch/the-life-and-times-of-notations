@@ -6,9 +6,9 @@ name: Ghost sync
 on:
   push:
     branches: [main]
-    paths: ['content/**', 'site/**', 'sync/**', 'package*.json', '.github/workflows/ghost-sync.yml']
+    paths: ['content/**', 'site/**', 'sync/**', 'CDs for Agents/cognitive-dimensions/**', 'package*.json', '.github/workflows/ghost-sync.yml']
   pull_request:
-    paths: ['content/**', 'site/**', 'sync/**', 'package*.json', '.github/workflows/ghost-sync.yml']
+    paths: ['content/**', 'site/**', 'sync/**', 'CDs for Agents/cognitive-dimensions/**', 'package*.json', '.github/workflows/ghost-sync.yml']
   workflow_dispatch:
     inputs:
       force:
