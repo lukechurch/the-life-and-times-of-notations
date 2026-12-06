@@ -2,7 +2,7 @@
   "name": "notations",
   "description": "Theme for notations.life, based on Ghost's Source theme (1.7.7, MIT)",
   "demo": "https://source.ghost.io",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "engines": {
     "ghost": ">=5.0.0",
     "node": ">=22.12.0"
