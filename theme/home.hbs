@@ -1,14 +1,8 @@
 {{!< default}}
-{{!-- notations: the homepage. A short introduction, the cards, and the latest newsletter post (once there is one). --}}
+{{!-- notations: the homepage. The latest newsletter post (once there is one) and the cards. The site description is in the footer. --}}
 
 <main class="gh-main nt-home gh-outer">
     <div class="gh-inner">
-
-        {{#if @site.description}}
-            <section class="nt-home-intro">
-                <p class="nt-home-lede is-body">{{@site.description}}</p>
-            </section>
-        {{/if}}
 
         {{#get "posts" filter="tag:newsletter" limit="1" as |latest|}}
             {{#if latest}}
@@ -29,7 +23,7 @@
             <h2 class="nt-section-title is-title"><a href="{{@site.url}}/cards/">The Cognitive Dimensions cards</a></h2>
             <p class="nt-home-section-intro is-body">A deck of cards for thinking about notations: the properties that make them easy or hard to use, and the activities people use them for.</p>
             <div class="nt-card-grid nt-card-grid-preview">
-                {{#get "posts" filter="tag:card+tag:-activity" limit="4" order="published_at asc"}}
+                {{#get "posts" filter="tag:card+tag:activity" limit="4" order="published_at asc"}}
                     {{#foreach posts}}{{> "card-tile"}}{{/foreach}}
                 {{/get}}
             </div>
