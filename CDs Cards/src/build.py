@@ -568,7 +568,7 @@ CARDS = [
  dict(slug="U8-consistency", num="U8", group="understanding", title="Consistency",
       tagline="Are similar goals reached in similar ways?",
       body="A consistent notation lets you learn a few methods that generalise and guess the whole from the part. A watch that sets its alarm the same way it sets its time is consistent.",
-      footer="An earlier dimension, retired from the book’s main list (Part 3)", diagram=d_consistency),
+      footer=MM+"Exploratory understanding · Incrementation", diagram=d_consistency),
  # Changing the information
  dict(slug="C1-start-up-effort", num="C1", group="changing", title="Start-up effort",
       tagline="Work needed before you can begin",
