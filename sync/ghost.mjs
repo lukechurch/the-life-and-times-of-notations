@@ -151,3 +151,14 @@ export function ghostFromEnv() {
     token: process.env.GHOST_ADMIN_TOKEN,
   });
 }
+
+// Routes and menus are site settings, which Ghost only lets staff users change, not integrations.
+// They use a staff access token (GHOST_STAFF_ACCESS_TOKEN, same "id:secret" form) when one is set.
+// Returns null when there is no way to change them.
+export function siteGhostFromEnv() {
+  if (process.env.GHOST_STAFF_ACCESS_TOKEN) {
+    return new Ghost({ url: process.env.GHOST_API_URL, key: process.env.GHOST_STAFF_ACCESS_TOKEN });
+  }
+  if (process.env.GHOST_ADMIN_TOKEN) return ghostFromEnv(); // local runs with a staff JWT
+  return null;
+}

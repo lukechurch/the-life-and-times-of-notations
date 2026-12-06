@@ -53,6 +53,7 @@ The workflow refuses anything outside `content/newsletter/`, anything already pu
 2. In this repo on GitHub, go to **Settings → Secrets and variables → Actions**:
    - add a secret `GHOST_ADMIN_API_KEY` with that key;
    - add a variable `GHOST_API_URL` with `https://the-life-and-times-of-notations.ghost.io`.
-3. Optional but recommended: in **Settings → Environments**, create an environment `newsletter` with required reviewers, so every newsletter send needs a second click.
+3. For the sync to change routes and menus (`site/routes.yaml`, `site/navigation.yaml`), Ghost needs a staff user's token, because integrations aren't allowed to change site settings. In Ghost Admin, open **Settings → Staff**, click your own profile, and copy (or generate) the **Staff access token**. Add it as a secret `GHOST_STAFF_ACCESS_TOKEN`. Without it, the sync still publishes posts, and only skips routes and menus with a note in the run.
+4. Optional but recommended: in **Settings → Environments**, create an environment `newsletter` with required reviewers, so every newsletter send needs a second click.
 
 Never commit the key. To run the sync from your own machine, put the two values in your shell environment and run `npm run sync:dry`.
