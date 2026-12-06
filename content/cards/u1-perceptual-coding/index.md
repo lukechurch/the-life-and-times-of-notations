@@ -8,7 +8,7 @@ feature_image_alt: "Perceptual coding card: Can you see what kind of thing each 
 pdf: "../../../CDs Cards/pdf/U1-perceptual-coding.pdf"
 tags: ["Understanding"]
 group: dimension
-related: [a1-search]
+related: [a1-search, a7-exploratory-understanding]
 order: 6
 published_at: 2026-12-01T09:05:00
 ---
@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:05:00
 
 Colour, shape, size and spacing can tell you what kind of item each symbol is and how items relate. Delete the spaces between words and readingsuddenlygetsmuchharder.
 
-**Matters most for:** [Searching](/cards/a1-search/) · Understanding
+**Matters most for:** [Searching](/cards/a1-search/) · [Exploratory understanding](/cards/a7-exploratory-understanding/)
 
 ## In depth
 
