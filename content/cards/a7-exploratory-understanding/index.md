@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:27:00
 
 Studying an unfamiliar information structure to find out what it is about, how it works or how it is put together.
 
-**Needs:** Closeness of mapping · Visibility · few Hidden dependencies
+**Needs:** [Closeness of mapping](/cards/u2-closeness-of-mapping/) · [Visibility](/cards/s4-visibility/) · few [Hidden dependencies](/cards/u4-hidden-dependencies/)
 
 ## In depth
 

@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:16:00
 
 Some notations make slips easy and hard to spot. Where names need no declaring, a misspelt name quietly becomes a new variable instead of an error.
 
-**Matters most for:** Transcription
+**Matters most for:** [Transcription](/cards/a3-transcription/)
 
 ## In depth
 

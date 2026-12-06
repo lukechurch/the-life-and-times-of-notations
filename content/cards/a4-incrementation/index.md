@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:24:00
 
 Adding more of the same: another name on a list, another recipe in a collection, or, of course, taking one away.
 
-**Needs:** Juxtaposability · low Viscosity · low Premature commitment
+**Needs:** [Juxtaposability](/cards/s5-c8-juxtaposability/) · low [Viscosity](/cards/c3-viscosity/) · low [Premature commitment](/cards/c5-premature-commitment/)
 
 ## In depth
 

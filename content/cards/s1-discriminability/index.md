@@ -8,7 +8,7 @@ feature_image_alt: "Discriminability card: Can you tell the symbols apart?"
 pdf: "../../../CDs Cards/pdf/S1-discriminability.pdf"
 tags: ["Searching"]
 group: dimension
-related: [a2-comparison, a3-transcription]
+related: [a1-search, a2-comparison, a3-transcription]
 order: 1
 published_at: 2026-12-01T09:00:00
 ---
@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:00:00
 
 Easily confused symbols slow down search and comparison and invite copying errors. Familiarity matters too: we know where to look in letters we are used to.
 
-**Matters most for:** Searching · Comparison · Transcription
+**Matters most for:** [Searching](/cards/a1-search/) · [Comparison](/cards/a2-comparison/) · [Transcription](/cards/a3-transcription/)
 
 ## In depth
 

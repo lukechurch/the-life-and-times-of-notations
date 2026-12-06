@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:07:00
 
 Too many things to keep track of at once. “The dog the cat the man stroked scratched ate the bone” is grammatical, but suddenly very hard to parse.
 
-**Matters most for:** Transcription · Exploratory understanding
+**Matters most for:** [Transcription](/cards/a3-transcription/) · [Exploratory understanding](/cards/a7-exploratory-understanding/)
 
 ## In depth
 
