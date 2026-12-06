@@ -6,4 +6,4 @@ Sometimes one mental operation is okay, two is a bit harder, three is suddenly i
 
 Answer: *John, where Jack had had ‘had’, had had ‘had had’; ‘had had’ had had the teacher’s approval.*
 
-Multiple negatives cause similar difficulties, and in the world of programming languages there are related issues.
+Multiple negatives cause similar difficulties, and in the world of programming languages there are related issues.{{xref Deeper looks, Hard Mental Operations essay: We illustrate with a variety of examples in the essay on Hard Mental Operations, in the ‘deeper looks’ section.}}

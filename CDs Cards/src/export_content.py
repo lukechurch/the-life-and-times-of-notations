@@ -8,6 +8,8 @@ The card wording stays in the CARDS list in build.py; run this after changing it
 Each post uses the card's SVG (from ../svg) as its feature image and links its PDF (from ../pdf).
 Re-running overwrites content/cards/<slug>/index.md, so edit build.py rather than those files.
 If ../book/<card slug>.md exists, its text is added under an "In depth" heading.
+In that text, {{xref <target>: <text>}} marks a reference to part of the book that isn't on the site yet.
+The export leaves it out; once <target> has a page, it can become a link instead.
 """
 import os, re, sys, types, datetime
 
@@ -39,6 +41,14 @@ by_title = {c["title"].lower(): c for c in CARDS}
 
 # Footer names that differ from a card title.
 ALIASES = {"searching": "search"}
+
+
+XREF = re.compile(r"\s*\{\{xref [^:}]+:.*?\}\}", re.S)
+
+
+def hide_xrefs(text):
+    """Leave out {{xref <target>: <text>}} references to parts of the book not yet on the site."""
+    return XREF.sub("", text)
 
 
 def footer_card(part):
@@ -108,7 +118,7 @@ for i, c in enumerate(CARDS):
         body += [footer_md(c), ""]
     book = os.path.join(CARDS_DIR, "book", c["slug"] + ".md")
     if os.path.exists(book):
-        body += ["## In depth", "", open(book).read().strip(), ""]
+        body += ["## In depth", "", hide_xrefs(open(book).read()).strip(), ""]
     open(os.path.join(d, "index.md"), "w").write("\n".join(fm + body) + "\n")
     written.add(slug)
 
