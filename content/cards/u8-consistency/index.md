@@ -8,7 +8,7 @@ feature_image_alt: "Consistency card: Are similar goals reached in similar ways?
 pdf: "../../../CDs Cards/pdf/U8-consistency.pdf"
 tags: ["Understanding"]
 group: dimension
-related: []
+related: [a7-exploratory-understanding, a4-incrementation]
 order: 13
 published_at: 2026-12-01T09:12:00
 ---
@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:12:00
 
 A consistent notation lets you learn a few methods that generalise and guess the whole from the part. A watch that sets its alarm the same way it sets its time is consistent.
 
-**An earlier dimension, retired from the book’s main list (Part 3)**
+**Matters most for:** Exploratory understanding · Incrementation
 
 ## In depth
 
