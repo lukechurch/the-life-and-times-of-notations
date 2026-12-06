@@ -19,4 +19,3 @@ Adding more of the same: another name on a list, another recipe in a collection,
 
 **Needs:** Juxtaposability · low Viscosity · low Premature commitment
 
-Card A4.

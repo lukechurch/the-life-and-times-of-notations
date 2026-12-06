@@ -19,4 +19,3 @@ The goal is not well defined and is found along the way. It combines many of the
 
 **Needs:** Progressive evaluation · Provisionality · low Viscosity
 
-Card A6.

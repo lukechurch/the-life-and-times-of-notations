@@ -19,4 +19,3 @@ Too many things to keep track of at once. “The dog the cat the man stroked scr
 
 **Matters most for:** Transcription · Exploratory understanding
 
-Card U3.

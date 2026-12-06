@@ -19,4 +19,3 @@ A notation that groups related parts together and apart from the rest lets you t
 
 **Matters most for:** Exploratory understanding
 
-Card U5.

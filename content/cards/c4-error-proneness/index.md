@@ -19,4 +19,3 @@ Some notations make slips easy and hard to spot. Where names need no declaring, 
 
 **Matters most for:** Transcription
 
-Card C4.

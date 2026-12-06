@@ -19,4 +19,3 @@ Having to choose before enough information is to hand. Telephone menus ask you t
 
 **Matters most for:** Incrementation · Modification · Exploratory design
 
-Card C5.

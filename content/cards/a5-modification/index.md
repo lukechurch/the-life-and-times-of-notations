@@ -19,4 +19,3 @@ Reorganising the information while keeping its content: regrouping detective nov
 
 **Hurt most by:** Viscosity · Premature commitment · Hidden dependencies
 
-Card A5.

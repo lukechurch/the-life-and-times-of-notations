@@ -19,4 +19,3 @@ Finding something you know is there: a name in a list, a definition in a program
 
 **Needs:** Discriminability · Visibility · Field of view · Traversability
 
-Card A1.
