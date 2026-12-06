@@ -35,5 +35,3 @@ User-defined abstractions introduce an extra layer of complexity, because the to
 
 The most extreme form of this, perhaps only for the brave or foolhardy, and rarely found outside professional programming languages are tools that allow for the abstractions to be defined completely in terms of themselves. Languages such as Smalltalk are like this: if you want to redefine what it means to write in the language such as defining ‘true’ to be ‘false’ and vice versa you can. Or if you want to change the nature of what a verb is, you can. A great way of shooting yourself in the foot, though in practice it turns out to be a problem surprisingly infrequently and when you really need it, it’s essential.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

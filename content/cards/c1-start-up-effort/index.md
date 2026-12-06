@@ -29,5 +29,3 @@ If the domain of application includes a lot of new ideas, these sometimes have t
 
 All this need have nothing much to do with the next dimension, Verbosity.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

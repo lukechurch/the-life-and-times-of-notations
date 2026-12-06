@@ -33,5 +33,3 @@ Different structures make for different amounts of work, depending on the intern
 
 Summary: Incrementation benefits from low viscosity; low premature commitment; few internal dependencies, especially hidden ones; and, often, juxtaposability.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

@@ -13,5 +13,3 @@ What about searching a map? Try finding a route by car from Birmingham to Blackp
 Now a harder one. Under your desk there might possibly be a tangle of cables, plugs, sockets, distribution boards, and whatnot. A proper rat’s nest, with nothing labelled. You want to disconnect the reading lamp, not the computer; but if you pull out a random plug, what will get switched off? Who knows. You’d better search through the mess .... This is a problem of hidden dependencies. The same happens with spreadsheets; if you change the contents of one cell, what effect will it have? Hard to be sure, unless your spreadsheet has an audit system – which is another kind of helper device.
 
 Summary: fluent searching requires (at least) discriminability, a medium with persistence, a good field of view, lack of hidden dependencies, and traversability; helper devices can alleviate some of these possible problems. Search is not affected by viscosity or premature commitment because nothing is changed.
-
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*

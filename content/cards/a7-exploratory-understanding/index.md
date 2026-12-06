@@ -33,5 +33,3 @@ Exploratory understanding has a number of the same properties as exploratory des
 
 But understanding often can’t be built by looking at only one structure. It’s built out of combinations of understanding multiple structures at the same time. A lot of knowledge is built out of the comparison of multiple notations, and the way that changes affect these notations, so the ability to juxtapose notations becomes crucial.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

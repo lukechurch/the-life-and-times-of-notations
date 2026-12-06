@@ -31,5 +31,3 @@ Answer: *John, where Jack had had ‘had’, had had ‘had had’; ‘had had�
 
 Multiple negatives cause similar difficulties, and in the world of programming languages there are related issues.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

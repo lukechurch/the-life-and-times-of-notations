@@ -25,5 +25,3 @@ Notations have a structure: they are not just one symbol after another, and the 
 
 Colour is another widely-used perceptual cue to structure. Many notations, especially computer ones, include several types of item. A typical stretch of program code might read `if (x == "a")`. There are several different types of item here, although they look much the same. One way to make the different types clearer is to use syntax highlighting, where different types are differently coloured, eg <code><span style="color:#8250df">if</span> (<span style="color:#0550ae">x</span> == <span style="color:#a40e26">"a"</span>)</code>.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

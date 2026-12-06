@@ -19,5 +19,3 @@ Perhaps unexpectedly, premature commitment can be a problem in transcription. We
 Sometimes material must be transcribed under time pressure. The heroic stenographers who provide real-time TV subtitles must be quick thinkers, especially because some English words are fast to speak but slow to type, like Wednesday. The stenographers who take dictation or record court proceedings in short-hand have two transcription tasks: first, transcribing speech to shorthand symbols, and second, reading the short-hand back. The first task is hard because it’s paced in real time, so the target notation needs to be succinct rather than verbose. The second task is hard because under time pressure the symbols might be drawn sloppily; successful transcription needs good discriminability. (More on shorthand and stenography in Part 5.)
 
 Summary: Transcription requires reasonable discriminability. It can create premature commitment and hard mental operations.
-
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*

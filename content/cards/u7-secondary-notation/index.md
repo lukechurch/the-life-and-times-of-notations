@@ -27,5 +27,3 @@ The formal notation can sometimes be supplemented with informal additions which 
 
 Paper diaries and online diaries can both display the ‘official’ information about when an event is to take place and what it is; but only paper diaries let users use big letters to show that something is important, or draw lines between entries to show some kind of relationship, or even draw little pictures. Electronic forms typically present all entries in the same font and usually have no facilities for adding graphics, so they are unable to express as much ‘unofficial’ information – although they do usually allow different types of event to be shown in different colours.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

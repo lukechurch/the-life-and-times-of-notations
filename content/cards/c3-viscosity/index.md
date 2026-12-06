@@ -29,5 +29,3 @@ There is more than one kind of viscosity. Repetition viscosity means that one id
 
 Knock-on viscosity occurs when items are closely dependent on each other. If you’re designing a building and you change the floor plan, that will potentially change the cost of materials, the lighting, the structural support, and everything else, all the way up to changing whether you can still get a piano in. Knock-on viscosity has a way of growing over time as design grows, until making any but the most trivial change is too expensive or time-consuming to be considered, and the design has congealed or frozen.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

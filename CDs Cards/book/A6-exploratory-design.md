@@ -19,5 +19,3 @@ A similar problem applies to abstraction hunger – if you have to define a lot 
 The Slide Master can really help a lot with viscosity and modification, but it bakes in the concept of what is a ‘Title’ and an ‘nth level Bullet Point’. That’s the ontology; take it or leave it. If you’re trying to adjust a freeform design, with bullet points laid out differently on every slide, the Slide Master more gets in the way than it helps.
 
 Summary: Exploratory Design requires low premature commitment and low abstraction hunger, and is helped along by good progressive evaluation and low viscosity.
-
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*

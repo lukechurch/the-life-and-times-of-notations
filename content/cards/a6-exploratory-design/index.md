@@ -43,5 +43,3 @@ The Slide Master can really help a lot with viscosity and modification, but it b
 
 Summary: Exploratory Design requires low premature commitment and low abstraction hunger, and is helped along by good progressive evaluation and low viscosity.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

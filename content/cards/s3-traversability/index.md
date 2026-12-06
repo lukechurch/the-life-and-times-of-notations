@@ -27,5 +27,3 @@ Search tools can stand in for traversal sometimes. Counting the number of ‘six
 
 Traversability is extra hard when the notational structure is spatially based, a point that’s given rise to light-hearted puzzle-games like spot-the-difference drawings but that becomes very important when, for instance, comparing different versions of blueprints or architect’s drawings.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

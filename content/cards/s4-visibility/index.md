@@ -23,5 +23,3 @@ Something is visible if it is on show, not tucked away. A spreadsheet shows the 
 
 We have spoken as though all the items of information were equally visible, once you have located them by search. But that is not always the case. Suppose you have a list of your friends’ birthdays; you can list them either alphabetically by the names or in chronological order. The same information is available, of course, but differently visible. It’s a common problem when there are two kinds of information to be handled; quite often one kind of information is visible, but the other kind is hidden or latent, and needs to be dug out. In a spreadsheet the two kinds are the value and the formula, and the values of cells are visible, but the formulas inside them are not usually visible at the same time as the values, even less so the relationship between the cells and charts included in the sheet.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

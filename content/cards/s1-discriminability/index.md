@@ -25,5 +25,3 @@ This hardly needs discussion. Most notations use easily-discriminated symbols; b
 
 Of course, how easy it is to distinguish symbols depends partly on familiarity with the symbol system. If your native script is say roman, you’ll find it harder to discriminate between Arabic symbols (or Sinhalese, or Chinese) – and vice versa, of course. The same is true at the word level; in a classic example from elementary French, if you’re unfamiliar with French you may not notice that someone has written *les cheveux* (hairs) for *les chevaux* (horses).
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-

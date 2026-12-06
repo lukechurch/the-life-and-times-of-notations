@@ -27,5 +27,3 @@ Spreadsheets are a standard example of hidden dependencies. As noted under ‘Vi
 
 If there are relationships that aren’t apparent in the notation, it can be very difficult to find things. A common question with computer based notations is “why is the computer doing that”, there is often no visible indication in the interface or the notation as to why, especially in systems that involve combinations of local and global behaviours like styles in presentation packages.
 
-*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
-
