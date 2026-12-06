@@ -19,7 +19,7 @@ A spreadsheet has almost none: open it and type. A blog needs a name, an email, 
 
 **Matters most for newcomers and brief use**
 
-## From the book
+## In depth
 
 We have a cluster of terms denoting how much has to be done for what amounts to a single ‘idea in the head’: start-up effort, verbosity, and viscosity. We start with starting up.
 

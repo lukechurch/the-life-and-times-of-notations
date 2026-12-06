@@ -19,7 +19,7 @@ Some notations make slips easy and hard to spot. Where names need no declaring, 
 
 **Matters most for:** Transcription
 
-## From the book
+## In depth
 
 Some notations invite mistakes. We have already mentioned poor discriminability as an obvious source: confusions between capital letter I, lower case letter l, and figure 1 etc. But there are many routes to errors. Long words in a language you don’t speak are very commonly mistyped, because their structure isn’t apparent. If you don’t speak Welsh, or one of the related Celtic languages, you might find ‘Cwmystwyth’ a bit of a facer, even though it’s quite clear to a Welsh speaker (‘valley of the River Ystwyth’). Notations requiring lots of special symbols seem to invite errors, in our experience.
 

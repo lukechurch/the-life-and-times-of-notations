@@ -19,7 +19,7 @@ Adding more of the same: another name on a list, another recipe in a collection,
 
 **Needs:** Juxtaposability · low Viscosity · low Premature commitment
 
-## From the book
+## In depth
 
 Adding more of the same. Entering another name on a list, adding more code to a program, adding another recipe to a collection. And of course the opposite activity, removing a name, scrapping a recipe.
 

@@ -19,7 +19,7 @@ Reorganising the information while keeping its content: regrouping detective nov
 
 **Hurt most by:** Viscosity · Premature commitment · Hidden dependencies
 
-## From the book
+## In depth
 
 Changing the structure: deciding to organise your books by title instead of by author – a decision that might entail plenty of work if your books are real physical books. If you are designing a building and decide to rearrange the rooms, again there may be a substantial amount of work required. Modifying a spreadsheet or a program to solve a different problem usually involves a lot of work too.
 

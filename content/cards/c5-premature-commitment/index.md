@@ -19,7 +19,7 @@ Having to choose before enough information is to hand. Telephone menus ask you t
 
 **Matters most for:** Incrementation · Modification · Exploratory design
 
-## From the book
+## In depth
 
 “Dear word-processor, I wish to write a letter.”
 

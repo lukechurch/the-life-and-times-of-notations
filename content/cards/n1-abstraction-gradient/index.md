@@ -19,7 +19,7 @@ Abstraction-hating notations offer no way to group things; tolerant ones allow i
 
 **Matters most for:** Exploratory design (needs low abstraction hunger)
 
-## From the book
+## In depth
 
 Notations can be abstraction-hating, abstraction-tolerant, or abstraction-hungry.
 

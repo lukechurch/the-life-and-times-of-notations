@@ -19,7 +19,7 @@ Seeing two parts of the structure at the same time, even when they live far apar
 
 **Matters most for:** Comparison · Incrementation · Exploratory understanding
 
-## From the book
+## In depth
 
 Especially with comparison activities it’s very useful to be able to put two examples of a notation next to each other so you can track down them with your finger (mental or literal). It’s easy to take this for granted, mainly because it’s often fairly straightforward with notations on paper, but it’s surprising how many computer-based notational structures don’t support it – like wizards or forms that don’t allow you to look at the answers to a previous step when filling in the next one.
 

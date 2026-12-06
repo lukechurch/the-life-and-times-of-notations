@@ -21,7 +21,7 @@ Essential for collaboration, but a risk to consistency.
 
 **Helps understanding; can hinder Comparison**
 
-## From the book
+## In depth
 
 The formal notation can sometimes be supplemented with informal additions which have no official meaning, but which can be used to convey extra information to readers. The syntax highlighting used to improve perceptual coding is a form of secondary notation. Spacing is used to help make telephone numbers easier to read, although interestingly enough, conventions differ from country to country – in Britain we split numbers into threes and fours (inconsistently), but in France they split them into two-digit groups. Program code uses indentation.
 

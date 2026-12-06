@@ -19,7 +19,7 @@ How much work it takes to make what you see as a single change. With find-and-re
 
 **Matters most for:** Incrementation · Modification · Exploratory design
 
-## From the book
+## In depth
 
 While verbosity denotes how many symbols are needed to express an idea, viscosity denotes how many actions are needed to change something already created – a concept that depends heavily on the working environment. Readers who have enjoyed that extraordinary novel Catch-22 by Joseph Heller, or anyone else who has used the catch phrase ‘It’s a catch-22’, might be surprised to know that the original, pre-publication phrase and title was ‘Catch-18’ (Wanczyk, 2012). How much work would be needed to change the original title to the new one, given that the phrase is found quite often in the book? It depends on the editing environment and the medium. The word processor one of us is using right now has a remarkably good ‘find and replace’ feature, and changing every occurrence of ‘18’ to ‘22’ would be trivial, though possibly a source for errors; but for a novel written with pen and paper, it would be a long job.
 

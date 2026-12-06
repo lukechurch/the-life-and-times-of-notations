@@ -19,7 +19,7 @@ No information is added or taken away, at least ideally. Copying an address is e
 
 **Needs:** Discriminability · low Error-proneness · low Verbosity
 
-## From the book
+## In depth
 
 Copying information from one notation to another. No new information is added and none is taken away, at least ideally. Sometimes it can be harder than you expect. It’s easy to copy an address from your address book onto the front of an envelope; but finding all the doors in an architectural plan and copying the details into a spreadsheet to create a ‘bill of materials’ (how many doors of each kind to buy) is harder. First you have to find all doors, and then the details of their dimensions might be cross referenced in another table, so for each of the items you have to look in several places, and it’s hard to remember what you’ve looked at and what you haven’t.
 

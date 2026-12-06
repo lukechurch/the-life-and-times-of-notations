@@ -19,7 +19,7 @@ Easily confused symbols slow down search and comparison and invite copying error
 
 **Matters most for:** Searching · Comparison · Transcription
 
-## From the book
+## In depth
 
 This hardly needs discussion. Most notations use easily-discriminated symbols; but some don’t – the programming language Forth, a brilliant solution to the technical needs of its day, used period (full stop) to mean one thing, and the easily-confused comma to mean something entirely different. In some cases, especially where symbols are handwritten, there can be serious issues. I or l, 0 or O, 5 or S, etc. Shorthand is even worse.
 

@@ -19,7 +19,7 @@ From pin-hole to panorama. Searching is easiest when most of the structure is in
 
 **Matters most for:** Searching · Incrementation
 
-## From the book
+## In depth
 
 Searching is usually easiest if you can see most of the structure at once. Think of a classification tree or a family tree: you can see the whole thing. This is a complete field of view.
 

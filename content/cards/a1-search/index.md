@@ -19,7 +19,7 @@ Finding something you know is there: a name in a list, a definition in a program
 
 **Needs:** Discriminability · Visibility · Field of view · Traversability
 
-## From the book
+## In depth
 
 Hunting for a known target, such as a book about moths, or looking for ginger in the supermarket catalogue, or the place in a program where a function is called. Although that sounds easy enough at first blush, it depends very much on how the information is structured. Finding a word in a dictionary seems straightforward, because the dictionary is in alphabetic order. But suppose you’re a crossword addict, and want a word whose second letter is known? The dictionary is no use, because it’s ordered by the first letter. You are condemned to a lengthy search, unless you have a helper device of some sort.
 

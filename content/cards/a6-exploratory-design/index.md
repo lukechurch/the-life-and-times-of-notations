@@ -19,7 +19,7 @@ The goal is not well defined and is found along the way. It combines many of the
 
 **Needs:** Progressive evaluation · Provisionality · low Viscosity
 
-## From the book
+## In depth
 
 Sketching out a first draft of something – which might be a graphic design or a piece of software or a sonata or a poem; other cases where the final product cannot be envisaged and has to be discovered. This often involves going round in circles a lot more. You create the first draft of the poem, but then something isn’t quite right, so you do it again, but it’s still not quite right, so you do it again. And again ...
 
