@@ -1,0 +1,37 @@
+# Ghost dynamic routing. Uploaded to Ghost by the sync whenever it changes.
+# Docs: https://docs.ghost.org/themes/routing
+#
+# Every post belongs to the first collection whose filter matches it, and that
+# collection decides its URL. The sync tags each post with its section tag, so
+# each section folder maps to exactly one collection below.
+
+routes:
+  # Homepage: newest posts from every section except the cards.
+  # (A channel lists posts without owning their URLs; the collections below own those.)
+  /:
+    controller: channel
+    filter: tag:-card
+    template: index
+
+collections:
+  /newsletter/:
+    permalink: /newsletter/{slug}/
+    filter: tag:newsletter
+  /catalog/:
+    permalink: /catalog/{slug}/
+    filter: tag:catalog
+  /examples/:
+    permalink: /examples/{slug}/
+    filter: tag:example
+  /chapters/:
+    permalink: /chapters/{slug}/
+    filter: tag:chapter
+    order: published_at asc
+  /cards/:
+    permalink: /cards/{slug}/
+    filter: tag:card
+    order: published_at asc
+
+taxonomies:
+  tag: /tag/{slug}/
+  author: /author/{slug}/
