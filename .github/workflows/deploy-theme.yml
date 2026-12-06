@@ -1,0 +1,37 @@
+# Uploads theme/ to Ghost on every push to main that changes it.
+# While "notations" is the active theme, the change is live straight away.
+name: Deploy theme
+
+on:
+  push:
+    branches: [main]
+    paths: ['theme/**', '.github/workflows/deploy-theme.yml']
+  pull_request:
+    paths: ['theme/**', '.github/workflows/deploy-theme.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-theme
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check theme
+        run: npx -y gscan@latest --fatal theme
+      - name: Deploy to Ghost
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: TryGhost/action-deploy-theme@v2
+        with:
+          api-url: ${{ vars.GHOST_API_URL }}
+          api-key: ${{ secrets.GHOST_ADMIN_API_KEY }}
+          working-directory: theme
+          exclude: 'gulpfile.js'
