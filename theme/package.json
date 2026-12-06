@@ -1,0 +1,168 @@
+{
+  "name": "notations",
+  "description": "Theme for notations.life, based on Ghost's Source theme (1.7.7, MIT)",
+  "demo": "https://source.ghost.io",
+  "version": "1.0.0",
+  "engines": {
+    "ghost": ">=5.0.0",
+    "node": ">=22.12.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Ghost Foundation (original Source theme)",
+    "email": "hello@ghost.org",
+    "url": "https://ghost.org/"
+  },
+  "gpm": {
+    "type": "theme",
+    "categories": [
+      "Minimal",
+      "Magazine"
+    ]
+  },
+  "keywords": [
+    "ghost",
+    "theme",
+    "ghost-theme"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lukechurch/the-life-and-times-of-notations.git"
+  },
+  "bugs": "https://github.com/TryGhost/Source/issues",
+  "contributors": "https://github.com/TryGhost/Source/graphs/contributors",
+  "browserslist": [
+    "defaults"
+  ],
+  "config": {
+    "posts_per_page": 12,
+    "image_sizes": {
+      "xs": {
+        "width": 160
+      },
+      "s": {
+        "width": 320
+      },
+      "m": {
+        "width": 600
+      },
+      "l": {
+        "width": 960
+      },
+      "xl": {
+        "width": 1200
+      },
+      "xxl": {
+        "width": 2000
+      }
+    },
+    "card_assets": true,
+    "custom": {
+      "navigation_layout": {
+        "type": "select",
+        "options": [
+          "Logo in the middle",
+          "Logo on the left",
+          "Stacked"
+        ],
+        "default": "Stacked"
+      },
+      "site_background_color": {
+        "type": "color",
+        "default": "#ffffff"
+      },
+      "header_and_footer_color": {
+        "type": "select",
+        "options": [
+          "Background color",
+          "Accent color"
+        ],
+        "default": "Background color"
+      },
+      "title_font": {
+        "type": "select",
+        "options": [
+          "Modern sans-serif",
+          "Elegant serif",
+          "Consistent mono"
+        ],
+        "default": "Modern sans-serif"
+      },
+      "body_font": {
+        "type": "select",
+        "options": [
+          "Modern sans-serif",
+          "Elegant serif"
+        ],
+        "default": "Elegant serif"
+      },
+      "header_style": {
+        "type": "select",
+        "options": [
+          "Landing",
+          "Highlight",
+          "Magazine",
+          "Search",
+          "Off"
+        ],
+        "description": "Landing is recommended for all sites, Highlight & Magazine for those with more content",
+        "default": "Highlight",
+        "group": "homepage"
+      },
+      "show_featured_posts": {
+        "type": "boolean",
+        "default": false,
+        "group": "homepage",
+        "visibility": "header_style:[Highlight, Magazine]"
+      },
+      "post_feed_style": {
+        "type": "select",
+        "options": [
+          "List",
+          "Grid"
+        ],
+        "default": "Grid",
+        "group": "homepage"
+      },
+      "show_images_in_feed": {
+        "type": "boolean",
+        "default": true,
+        "group": "homepage",
+        "visibility": "post_feed_style:List"
+      },
+      "show_author": {
+        "type": "boolean",
+        "default": false,
+        "group": "homepage"
+      },
+      "show_publish_date": {
+        "type": "boolean",
+        "default": false,
+        "group": "homepage"
+      },
+      "show_publication_info_sidebar": {
+        "type": "boolean",
+        "default": false,
+        "group": "homepage"
+      },
+      "show_post_metadata": {
+        "type": "boolean",
+        "default": false,
+        "group": "post"
+      },
+      "enable_drop_caps_on_posts": {
+        "type": "boolean",
+        "default": false,
+        "group": "post"
+      },
+      "show_related_articles": {
+        "type": "boolean",
+        "default": false,
+        "group": "post"
+      }
+    }
+  },
+  "scripts": {
+    "test": "npx gscan@latest ."
+  }
+}

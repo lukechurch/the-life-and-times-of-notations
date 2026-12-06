@@ -6,17 +6,17 @@
 # each section folder maps to exactly one collection below.
 
 routes:
-  # Homepage: newest posts from every section except the cards.
-  # (A channel lists posts without owning their URLs; the collections below own those.)
+  # Homepage: theme/home.hbs (introduction, latest newsletter post, cards preview).
   /:
     controller: channel
     filter: tag:-card
-    template: index
+    template: home
 
 collections:
   /newsletter/:
     permalink: /newsletter/{slug}/
     filter: tag:newsletter
+    template: newsletter
   /catalog/:
     permalink: /catalog/{slug}/
     filter: tag:catalog
@@ -31,6 +31,7 @@ collections:
     permalink: /cards/{slug}/
     filter: tag:card
     order: published_at asc
+    template: cards
 
 taxonomies:
   tag: /tag/{slug}/

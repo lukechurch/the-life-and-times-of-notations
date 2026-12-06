@@ -1,0 +1,33 @@
+{{!< default}}
+{{!-- notations: the /cards/ page. Dimensions and activities in separate sections.
+      A card is an activity if it has the tag "Activity"; everything else in the Cards section is a dimension.
+      Order follows each card's publish date, which the sync sets from the card order in build.py. --}}
+
+<main class="gh-main nt-cards-page gh-outer">
+    <div class="gh-inner">
+
+        <header class="nt-page-header">
+            <h1 class="nt-page-title is-title">The Cognitive Dimensions cards</h1>
+            <p class="nt-page-intro is-body">Dimensions describe properties of a notation. Activities describe what people do with one. Pick a card to read more, or download it to print.</p>
+        </header>
+
+        <section class="nt-card-section" id="dimensions">
+            <h2 class="nt-section-title is-title">Dimensions</h2>
+            <div class="nt-card-grid">
+                {{#get "posts" filter="tag:card+tag:-activity" limit="100" order="published_at asc"}}
+                    {{#foreach posts}}{{> "card-tile"}}{{/foreach}}
+                {{/get}}
+            </div>
+        </section>
+
+        <section class="nt-card-section" id="activities">
+            <h2 class="nt-section-title is-title">Activities</h2>
+            <div class="nt-card-grid">
+                {{#get "posts" filter="tag:card+tag:activity" limit="100" order="published_at asc"}}
+                    {{#foreach posts}}{{> "card-tile"}}{{/foreach}}
+                {{/get}}
+            </div>
+        </section>
+
+    </div>
+</main>

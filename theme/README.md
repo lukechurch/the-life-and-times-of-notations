@@ -1,0 +1,26 @@
+# notations theme
+
+The Ghost theme for [notations.life](https://notations.life). It is a copy of Ghost's [Source](https://github.com/TryGhost/Source) theme (version 1.7.7, MIT licence, see `LICENSE`), with our changes marked `notations:` in the templates.
+
+Every push to `main` that changes this folder uploads the theme to Ghost (the **Deploy theme** workflow). While "notations" is the active theme, that makes the change live straight away.
+
+## Our changes
+
+- `home.hbs`: homepage with a short introduction, the latest newsletter post (once there is one) and a preview of the cards.
+- `cards.hbs` and `partials/card-tile.hbs`: the cards page, with Dimensions and Activities in separate sections and each card shown whole.
+- `newsletter.hbs`: the newsletter page.
+- `partials/components/navigation.hbs`: no "Sign in" link; just the Subscribe button.
+- `partials/components/footer.hbs` and `partials/components/cta.hbs`: no subscribe boxes.
+- `assets/css/notations.css`: all our styling, as plain CSS with no build step.
+
+Which template each page uses is set in `site/routes.yaml` (for example `template: cards`).
+
+## Editing
+
+Edit the `.hbs` templates and `assets/css/notations.css` directly. Source's own CSS is pre-built in `assets/built/`; leave it alone and override it in `notations.css` instead. (Rebuilding it needs Source's gulp toolchain, not set up here.)
+
+Check the theme before pushing with `npx gscan theme` from the repo root.
+
+## Going back to Source
+
+In Ghost Admin, **Settings → Design → Change theme**, pick **Source** and activate it. Source stays installed on the site.
