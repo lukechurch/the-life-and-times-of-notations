@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:04:00
 
 Seeing two parts of the structure at the same time, even when they live far apart. Wizards that hide your earlier answers have poor juxtaposability.
 
-**Matters most for:** Comparison · Incrementation · Exploratory understanding
+**Matters most for:** [Comparison](/cards/a2-comparison/) · [Incrementation](/cards/a4-incrementation/) · [Exploratory understanding](/cards/a7-exploratory-understanding/)
 
 ## In depth
 

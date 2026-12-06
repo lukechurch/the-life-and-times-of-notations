@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:08:00
 
 Change one thing and something seemingly unconnected changes too. Any spreadsheet cell may draw on any other, and the number does not say where it came from.
 
-**Matters most for:** Exploratory understanding · Modification
+**Matters most for:** [Exploratory understanding](/cards/a7-exploratory-understanding/) · [Modification](/cards/a5-modification/)
 
 ## In depth
 

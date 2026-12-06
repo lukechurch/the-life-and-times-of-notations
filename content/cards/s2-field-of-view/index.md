@@ -8,7 +8,7 @@ feature_image_alt: "Field of view card: How much can be seen at once"
 pdf: "../../../CDs Cards/pdf/S2-field-of-view.pdf"
 tags: ["Searching"]
 group: dimension
-related: [a4-incrementation]
+related: [a1-search, a4-incrementation]
 order: 2
 published_at: 2026-12-01T09:01:00
 ---
@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:01:00
 
 From pin-hole to panorama. Searching is easiest when most of the structure is in view; a wide field of view is hard to achieve in sound.
 
-**Matters most for:** Searching · Incrementation
+**Matters most for:** [Searching](/cards/a1-search/) · [Incrementation](/cards/a4-incrementation/)
 
 ## In depth
 

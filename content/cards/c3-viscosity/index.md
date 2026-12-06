@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:15:00
 
 How much work it takes to make what you see as a single change. With find-and-replace, turning Catch-18 into Catch-22 is trivial; in a handwritten manuscript it is a long job.
 
-**Matters most for:** Incrementation · Modification · Exploratory design
+**Matters most for:** [Incrementation](/cards/a4-incrementation/) · [Modification](/cards/a5-modification/) · [Exploratory design](/cards/a6-exploratory-design/)
 
 ## In depth
 

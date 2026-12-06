@@ -8,7 +8,7 @@ feature_image_alt: "Abstraction gradient card: Pressure to create and use abstra
 pdf: "../../../CDs Cards/pdf/N1-abstraction-gradient.pdf"
 tags: ["Changing the notation"]
 group: dimension
-related: []
+related: [a6-exploratory-design]
 order: 21
 published_at: 2026-12-01T09:20:00
 ---
@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:20:00
 
 Abstraction-hating notations offer no way to group things; tolerant ones allow it; hungry ones demand abstractions before you can begin. Abstractions cut viscosity but add start-up effort.
 
-**Matters most for:** Exploratory design (needs low abstraction hunger)
+**Matters most for:** [Exploratory design](/cards/a6-exploratory-design/) (needs low abstraction hunger)
 
 ## In depth
 

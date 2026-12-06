@@ -19,7 +19,7 @@ Comments, layout, colour and spacing that are not part of the formal meaning but
 
 Essential for collaboration, but a risk to consistency.
 
-**Helps understanding; can hinder Comparison**
+Helps understanding; can hinder Comparison
 
 ## In depth
 

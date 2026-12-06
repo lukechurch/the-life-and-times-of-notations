@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:21:00
 
 Finding something you know is there: a name in a list, a definition in a program, the place where the author explained who Mavis is.
 
-**Needs:** Discriminability · Visibility · Field of view · Traversability
+**Needs:** [Discriminability](/cards/s1-discriminability/) · [Visibility](/cards/s4-visibility/) · [Field of view](/cards/s2-field-of-view/) · [Traversability](/cards/s3-traversability/)
 
 ## In depth
 

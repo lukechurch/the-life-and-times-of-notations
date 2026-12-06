@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:13:00
 
 A spreadsheet has almost none: open it and type. A blog needs a name, an email, a password, a title and a theme before the first post.
 
-**Matters most for newcomers and brief use**
+Matters most for newcomers and brief use
 
 ## In depth
 

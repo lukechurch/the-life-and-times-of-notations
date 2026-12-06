@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:17:00
 
 Having to choose before enough information is to hand. Telephone menus ask you to press 1 before you have heard the other options.
 
-**Matters most for:** Incrementation · Modification · Exploratory design
+**Matters most for:** [Incrementation](/cards/a4-incrementation/) · [Modification](/cards/a5-modification/) · [Exploratory design](/cards/a6-exploratory-design/)
 
 ## In depth
 

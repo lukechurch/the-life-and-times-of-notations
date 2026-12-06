@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:19:00
 
 Allowing different degrees of commitment. Pencil sketches say ‘something like this goes about here’; a to-do list with only ‘done’ and ‘not done’ cannot say ‘started’.
 
-**Matters most for:** Exploratory design
+**Matters most for:** [Exploratory design](/cards/a6-exploratory-design/)
 
 ## In depth
 
