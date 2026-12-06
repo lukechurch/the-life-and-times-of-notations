@@ -15,19 +15,23 @@
         </div>
 
         <div class="gh-footer-bar">
-            <span class="gh-footer-logo is-title">
-                {{#if @site.logo}}
-                    <img src="{{@site.logo}}" alt="{{@site.title}}">
-                {{else}}
-                    {{@site.title}}
+            <div class="nt-footer-brand">
+                <span class="gh-footer-logo is-title">
+                    {{#if @site.logo}}
+                        <img src="{{@site.logo}}" alt="{{@site.title}}">
+                    {{else}}
+                        {{@site.title}}
+                    {{/if}}
+                </span>
+                {{!-- notations: the site description sits under the title in the footer --}}
+                {{#if @site.description}}
+                    <p class="nt-footer-description is-body">{{@site.description}}</p>
                 {{/if}}
-            </span>
+            </div>
             <nav class="gh-footer-menu">
                 {{navigation type="secondary"}}
             </nav>
-            <div class="gh-footer-copyright">
-                {{{t "Powered by {ghostlink}" ghostlink="<a href=\"https://ghost.org/\" target=\"_blank\" rel=\"noopener\">Ghost</a>"}}}
-            </div>
+            {{!-- notations: "Powered by Ghost" removed --}}
         </div>
 
     </div>
