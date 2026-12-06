@@ -8,7 +8,7 @@ feature_image_alt: "Traversability card: Can you visit every item at least once?
 pdf: "../../../CDs Cards/pdf/S3-traversability.pdf"
 tags: ["Searching"]
 group: dimension
-related: [a2-comparison]
+related: [a1-search, a2-comparison]
 order: 3
 published_at: 2026-12-01T09:02:00
 ---
@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:02:00
 
 How much work and memory it takes to go through everything methodically, leaving nothing out. A pile of address cards is traversable; Wikipedia is not.
 
-**Matters most for:** Searching · Comparison
+**Matters most for:** [Searching](/cards/a1-search/) · [Comparison](/cards/a2-comparison/)
 
 ## In depth
 

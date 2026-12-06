@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:06:00
 
 Just after 5 pm, about 71% of the day has gone. A clock face and a progress bar both show the time, but only one shows how much of the day is used up.
 
-**Matters most for:** Exploratory understanding · Comparison · Modification
+**Matters most for:** [Exploratory understanding](/cards/a7-exploratory-understanding/) · [Comparison](/cards/a2-comparison/) · [Modification](/cards/a5-modification/)
 
 ## In depth
 

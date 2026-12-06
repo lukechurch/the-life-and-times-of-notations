@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:25:00
 
 Reorganising the information while keeping its content: regrouping detective novelists by country instead of by genre. Also known as refactoring.
 
-**Hurt most by:** Viscosity · Premature commitment · Hidden dependencies
+**Hurt most by:** [Viscosity](/cards/c3-viscosity/) · [Premature commitment](/cards/c5-premature-commitment/) · [Hidden dependencies](/cards/u4-hidden-dependencies/)
 
 ## In depth
 

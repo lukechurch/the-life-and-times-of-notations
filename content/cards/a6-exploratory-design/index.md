@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:26:00
 
 The goal is not well defined and is found along the way. It combines many of the problems of search, incrementation and modification.
 
-**Needs:** Progressive evaluation · Provisionality · low Viscosity
+**Needs:** [Progressive evaluation](/cards/c6-progressive-evaluation/) · [Provisionality](/cards/c7-provisionality/) · low [Viscosity](/cards/c3-viscosity/)
 
 ## In depth
 

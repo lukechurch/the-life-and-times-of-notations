@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:09:00
 
 A notation that groups related parts together and apart from the rest lets you take it in a chunk at a time, like the stages of a well-drawn circuit diagram.
 
-**Matters most for:** Exploratory understanding
+**Matters most for:** [Exploratory understanding](/cards/a7-exploratory-understanding/)
 
 ## In depth
 
