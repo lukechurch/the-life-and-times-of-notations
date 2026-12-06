@@ -118,7 +118,7 @@ export class Ghost {
   async putRoutesYaml(yamlText) {
     const form = new FormData();
     form.append('routes', new Blob([yamlText], { type: 'text/yaml' }), 'routes.yaml');
-    return this.request('PUT', '/settings/routes/yaml/', { form });
+    return this.request('POST', '/settings/routes/yaml/', { form });
   }
 
   async getSettings() {
