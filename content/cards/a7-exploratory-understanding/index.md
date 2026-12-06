@@ -19,4 +19,3 @@ Studying an unfamiliar information structure to find out what it is about, how i
 
 **Needs:** Closeness of mapping · Visibility · few Hidden dependencies
 
-Card A7.

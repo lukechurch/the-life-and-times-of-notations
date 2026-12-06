@@ -19,4 +19,3 @@ How much work it takes to make what you see as a single change. With find-and-re
 
 **Matters most for:** Incrementation · Modification · Exploratory design
 
-Card C3.

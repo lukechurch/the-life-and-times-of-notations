@@ -19,4 +19,3 @@ Just after 5 pm, about 71% of the day has gone. A clock face and a progress bar 
 
 **Matters most for:** Exploratory understanding · Comparison · Modification
 
-Card U2.

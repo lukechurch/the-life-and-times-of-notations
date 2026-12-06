@@ -19,4 +19,3 @@ Allowing different degrees of commitment. Pencil sketches say ‘something like 
 
 **Matters most for:** Exploratory design
 
-Card C7.

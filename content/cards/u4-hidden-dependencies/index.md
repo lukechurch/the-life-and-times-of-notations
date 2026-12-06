@@ -19,4 +19,3 @@ Change one thing and something seemingly unconnected changes too. Any spreadshee
 
 **Matters most for:** Exploratory understanding · Modification
 
-Card U4.

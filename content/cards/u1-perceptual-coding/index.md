@@ -19,4 +19,3 @@ Colour, shape, size and spacing can tell you what kind of item each symbol is an
 
 **Matters most for:** Searching · Understanding
 
-Card U1.

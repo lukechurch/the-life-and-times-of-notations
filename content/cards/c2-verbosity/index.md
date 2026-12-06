@@ -19,4 +19,3 @@ How much has to be written, and how fast it can be written. Verbose notations ar
 
 **Matters most for:** Transcription · Exploratory design   (formerly ‘Diffuseness’)
 
-Card C2.

@@ -19,4 +19,3 @@ Some components announce their purpose; others only reveal it when something goe
 
 **Matters most for:** Modification · Exploratory understanding
 
-Card U6.

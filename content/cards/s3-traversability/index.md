@@ -19,4 +19,3 @@ How much work and memory it takes to go through everything methodically, leaving
 
 **Matters most for:** Searching · Comparison
 
-Card S3.
