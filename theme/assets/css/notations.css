@@ -1,0 +1,55 @@
+/* notations.life additions to the Source theme.
+   Plain CSS, loaded after Source's built stylesheet, so rules here win.
+   No build step: edit, commit, and the theme redeploys. */
+
+.nt-visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---- Cards page ---- */
+.nt-cards-page, .nt-home { padding-top: 4vmin; padding-bottom: 8vmin; }
+
+.nt-page-header { max-width: 720px; margin-bottom: 5vmin; }
+.nt-page-title { margin: 0 0 0.4em; font-size: clamp(3.2rem, 5vw, 4.8rem); line-height: 1.1; }
+.nt-page-intro { margin: 0; font-size: 1.9rem; color: var(--color-secondary-text); }
+
+.nt-card-section { margin-top: 6vmin; }
+.nt-section-title {
+    margin: 0 0 2.4rem; padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 1.4rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.nt-section-title a { color: inherit; }
+
+.nt-card-grid {
+    display: grid; gap: 2.4rem;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+/* A card is shown whole at its real proportions (148 x 105 mm), never cropped. */
+.nt-card {
+    display: block; position: relative;
+    aspect-ratio: 148 / 105;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 4px 14px rgb(0 0 0 / 0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.nt-card:hover { transform: translateY(-2px); box-shadow: 0 2px 6px rgb(0 0 0 / 0.1), 0 10px 24px rgb(0 0 0 / 0.1); }
+.nt-card-image { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
+.nt-card-fallback { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 2rem; }
+
+/* On a card's own page, show the whole card too. */
+.tag-card .gh-article-image img { width: 100%; height: auto; max-height: none; object-fit: contain; }
+
+/* ---- Homepage ---- */
+.nt-home-intro { max-width: 760px; margin-bottom: 4vmin; }
+.nt-home-lede { margin: 0; font-size: clamp(2rem, 2.6vw, 2.6rem); line-height: 1.4; }
+.nt-home-section { margin-top: 6vmin; }
+.nt-home-section-intro { max-width: 720px; margin: 0 0 2.4rem; font-size: 1.8rem; color: var(--color-secondary-text); }
+.nt-card-grid-preview { margin-bottom: 2.4rem; }
+.nt-home-post { display: block; max-width: 760px; color: inherit; }
+.nt-home-post-title { margin: 0 0 0.4em; font-size: clamp(2.4rem, 3.4vw, 3.4rem); line-height: 1.15; }
+.nt-home-post-excerpt { margin: 0 0 1.2rem; font-size: 1.8rem; color: var(--color-secondary-text); }
+.nt-more { display: inline-flex; align-items: center; gap: 0.4em; font-weight: 600; font-size: 1.5rem; }
+.nt-more svg { width: 1.2em; height: 1.2em; }

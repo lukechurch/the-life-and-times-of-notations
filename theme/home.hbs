@@ -1,0 +1,40 @@
+{{!< default}}
+{{!-- notations: the homepage. A short introduction, the cards, and the latest newsletter post (once there is one). --}}
+
+<main class="gh-main nt-home gh-outer">
+    <div class="gh-inner">
+
+        {{#if @site.description}}
+            <section class="nt-home-intro">
+                <p class="nt-home-lede is-body">{{@site.description}}</p>
+            </section>
+        {{/if}}
+
+        {{#get "posts" filter="tag:newsletter" limit="1" as |latest|}}
+            {{#if latest}}
+                <section class="nt-home-section">
+                    <h2 class="nt-section-title is-title"><a href="{{@site.url}}/newsletter/">From the newsletter</a></h2>
+                    {{#foreach latest}}
+                        <a class="nt-home-post" href="{{url}}">
+                            <h3 class="nt-home-post-title is-title">{{title}}</h3>
+                            {{#if custom_excerpt}}<p class="nt-home-post-excerpt is-body">{{custom_excerpt}}</p>{{else}}{{#if excerpt}}<p class="nt-home-post-excerpt is-body">{{excerpt words="40"}}</p>{{/if}}{{/if}}
+                            <span class="nt-more">Read it {{> "icons/arrow"}}</span>
+                        </a>
+                    {{/foreach}}
+                </section>
+            {{/if}}
+        {{/get}}
+
+        <section class="nt-home-section">
+            <h2 class="nt-section-title is-title"><a href="{{@site.url}}/cards/">The Cognitive Dimensions cards</a></h2>
+            <p class="nt-home-section-intro is-body">A deck of cards for thinking about notations: the properties that make them easy or hard to use, and the activities people use them for.</p>
+            <div class="nt-card-grid nt-card-grid-preview">
+                {{#get "posts" filter="tag:card+tag:-activity" limit="4" order="published_at asc"}}
+                    {{#foreach posts}}{{> "card-tile"}}{{/foreach}}
+                {{/get}}
+            </div>
+            <a class="nt-more" href="{{@site.url}}/cards/">See all the cards {{> "icons/arrow"}}</a>
+        </section>
+
+    </div>
+</main>
