@@ -19,3 +19,15 @@ How much work it takes to make what you see as a single change. With find-and-re
 
 **Matters most for:** Incrementation · Modification · Exploratory design
 
+## From the book
+
+While verbosity denotes how many symbols are needed to express an idea, viscosity denotes how many actions are needed to change something already created – a concept that depends heavily on the working environment. Readers who have enjoyed that extraordinary novel Catch-22 by Joseph Heller, or anyone else who has used the catch phrase ‘It’s a catch-22’, might be surprised to know that the original, pre-publication phrase and title was ‘Catch-18’ (Wanczyk, 2012). How much work would be needed to change the original title to the new one, given that the phrase is found quite often in the book? It depends on the editing environment and the medium. The word processor one of us is using right now has a remarkably good ‘find and replace’ feature, and changing every occurrence of ‘18’ to ‘22’ would be trivial, though possibly a source for errors; but for a novel written with pen and paper, it would be a long job.
+
+*Wanczyk, D. (2012) From ‘Catch-18’ to ‘Catch-22’ and other great moments in editing. The Atlantic, 22 August 2012.*
+
+There is more than one kind of viscosity. Repetition viscosity means that one idea in the head (‘change 18 to 22’) turns out to need many interactions – although, as always with CDs, you have to consider the system as a whole, not just the notation, because a good editor can make light work of such changes.
+
+Knock-on viscosity occurs when items are closely dependent on each other. If you’re designing a building and you change the floor plan, that will potentially change the cost of materials, the lighting, the structural support, and everything else, all the way up to changing whether you can still get a piano in. Knock-on viscosity has a way of growing over time as design grows, until making any but the most trivial change is too expensive or time-consuming to be considered, and the design has congealed or frozen.
+
+*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
+

@@ -19,3 +19,13 @@ Some notations make slips easy and hard to spot. Where names need no declaring, 
 
 **Matters most for:** Transcription
 
+## From the book
+
+Some notations invite mistakes. We have already mentioned poor discriminability as an obvious source: confusions between capital letter I, lower case letter l, and figure 1 etc. But there are many routes to errors. Long words in a language you don’t speak are very commonly mistyped, because their structure isn’t apparent. If you don’t speak Welsh, or one of the related Celtic languages, you might find ‘Cwmystwyth’ a bit of a facer, even though it’s quite clear to a Welsh speaker (‘valley of the River Ystwyth’). Notations requiring lots of special symbols seem to invite errors, in our experience.
+
+Many programming languages, including very popular ones like Python and Javascript, allow names to be used without being declared, which is a risky piece of design. A ‘declaration’ is a bit of program code that tells the computer “I am going to use this word as a name”, giving a way to catch various slips and mistypings. If all names have to be declared before being used, then if the programmer creates a variable called `accommodation` and then elsewhere misspells it `accomodation` it will be picked up by the computer, which will effectively say “Oy! You didn’t tell me about `accomodation`!” But if names don’t have to be declared, then a misspelling like `accomodation` will result in two unrelated variables looking quite similar – a hard bug to find by eye, although online checkers exist.
+
+A different kind of error is to start a sequence of actions and then to do the action you would normally do next, instead of the action you need on this unusual occasion. Results vary from the trivial (going to the shops, as you usually do, instead of turning off and going to where you meant to go) to the tragic.
+
+*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
+

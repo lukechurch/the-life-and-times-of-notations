@@ -19,3 +19,11 @@ Some components announce their purpose; others only reveal it when something goe
 
 **Matters most for:** Modification · Exploratory understanding
 
+## From the book
+
+“What’s that bit for?” In some notations, it is easy to see what the purpose of a particular component is, or what kind of component it is; while in others, it’s very hard. If it’s hard, then quite often the purpose might be to deal with some unusual circumstances. A fine UK example: in buildings built before 2000, a small pipe had to be fitted to the toilet cistern, leading to somewhere outside the walls. It had no obvious function: it was just there. Most people probably ignored it. But it was a warning device: if the ball valve in the cistern got stuck, so that the water input wasn’t cut off when the cistern was full, then water would flow through the pipe and be easily visible as it fell to the ground, alerting the householder and averting possible water damage to the household goods. So the role of the pipe was to deal with the unusual circumstance of a stuck valve.
+
+In program code it’s easy to find examples of both high and low role-expressiveness. The instruction let x = y tells us almost nothing about the type of computation; let x = 0 suggests that x is going to be used to form a total; while let x = 3.1415926 strongly suggests that something to do with circles is going to be set up.
+
+*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
+

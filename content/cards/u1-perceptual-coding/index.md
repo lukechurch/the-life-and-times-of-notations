@@ -19,3 +19,11 @@ Colour, shape, size and spacing can tell you what kind of item each symbol is an
 
 **Matters most for:** Searching · Understanding
 
+## From the book
+
+Notations have a structure: they are not just one symbol after another, and the structure can be helpfully revealed by perceptual cues. Spacing is one useful perceptual feature. Take ordinary text as an example; the basic structure is that letters are combined to form words, words combine to form sentences, sentences to form paragraphs. Try deleting the spaces between words – itgetssuddenlymuchhardertoreadalthoughpracticeprobablyhelpsanditcertainlyupsetsyourspellchecker. Old-fashioned typography used two spaces after a full stop (aka period) to help identify the sentence structure, and today it is usual to separate paragraphs either by a blank line, as here, or by indenting the first line.
+
+Colour is another widely-used perceptual cue to structure. Many notations, especially computer ones, include several types of item. A typical stretch of program code might read `if (x == "a")`. There are several different types of item here, although they look much the same. One way to make the different types clearer is to use syntax highlighting, where different types are differently coloured, eg <code><span style="color:#8250df">if</span> (<span style="color:#0550ae">x</span> == <span style="color:#a40e26">"a"</span>)</code>.
+
+*From the draft of* Notations: Their Lives and Times *by Thomas Green and Luke Church (June 2024), Part 1, “The Full CDs Framework”.*
+

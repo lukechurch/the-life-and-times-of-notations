@@ -7,6 +7,7 @@ The card wording stays in the CARDS list in build.py; run this after changing it
 
 Each post uses the card's SVG (from ../svg) as its feature image and links its PDF (from ../pdf).
 Re-running overwrites content/cards/<slug>/index.md, so edit build.py rather than those files.
+If ../book/<card slug>.md exists, its text is added under a "From the book" heading.
 """
 import os, re, sys, types, datetime
 
@@ -80,6 +81,9 @@ for i, c in enumerate(CARDS):
     if c.get("footer"):
         body += [f"**{c['footer']}**" if ":" not in c["footer"] else
                  "**" + c["footer"].split(":", 1)[0] + ":**" + c["footer"].split(":", 1)[1], ""]
+    book = os.path.join(CARDS_DIR, "book", c["slug"] + ".md")
+    if os.path.exists(book):
+        body += ["## From the book", "", open(book).read().strip(), ""]
     open(os.path.join(d, "index.md"), "w").write("\n".join(fm + body) + "\n")
     written.add(slug)
 
