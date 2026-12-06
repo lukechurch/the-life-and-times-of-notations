@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:12:00
 
 A consistent notation lets you learn a few methods that generalise and guess the whole from the part. A watch that sets its alarm the same way it sets its time is consistent.
 
-**Matters most for:** Exploratory understanding · Incrementation
+**Matters most for:** [Exploratory understanding](/cards/a7-exploratory-understanding/) · [Incrementation](/cards/a4-incrementation/)
 
 ## In depth
 

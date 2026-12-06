@@ -8,7 +8,7 @@ feature_image_alt: "Verbosity card: Succinctness of language, quickness of symbo
 pdf: "../../../CDs Cards/pdf/C2-verbosity.pdf"
 tags: ["Changing the information"]
 group: dimension
-related: [a3-transcription]
+related: [a3-transcription, a6-exploratory-design]
 order: 15
 published_at: 2026-12-01T09:14:00
 ---
@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:14:00
 
 How much has to be written, and how fast it can be written. Verbose notations are slow to write and fill working memory; very terse ones are easy to misread.
 
-**Matters most for:** Transcription · Exploratory design   (formerly ‘Diffuseness’)
+**Matters most for:** [Transcription](/cards/a3-transcription/) · [Exploratory design](/cards/a6-exploratory-design/)   (formerly ‘Diffuseness’)
 
 ## In depth
 

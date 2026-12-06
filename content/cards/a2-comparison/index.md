@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:22:00
 
 Checking whether two things are the same, or listing how they differ: this year’s timetable against last year’s, or which number is missing from your new phone.
 
-**Needs:** Juxtaposability · Discriminability
+**Needs:** [Juxtaposability](/cards/s5-c8-juxtaposability/) · [Discriminability](/cards/s1-discriminability/)
 
 ## In depth
 

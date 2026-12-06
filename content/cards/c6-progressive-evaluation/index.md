@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:18:00
 
 Spreadsheets recompute at every opportunity, so you can build a solution bit by bit; some systems only give feedback once everything is finished.
 
-**Matters most for:** Exploratory design · Modification
+**Matters most for:** [Exploratory design](/cards/a6-exploratory-design/) · [Modification](/cards/a5-modification/)
 
 ## In depth
 

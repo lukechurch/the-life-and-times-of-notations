@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:23:00
 
 No information is added or taken away, at least ideally. Copying an address is easy; finding every door in an architect’s plan and listing it is not.
 
-**Needs:** Discriminability · low Error-proneness · low Verbosity
+**Needs:** [Discriminability](/cards/s1-discriminability/) · low [Error-proneness](/cards/c4-error-proneness/) · low [Verbosity](/cards/c2-verbosity/)
 
 ## In depth
 

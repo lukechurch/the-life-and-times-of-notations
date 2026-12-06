@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:10:00
 
 Some components announce their purpose; others only reveal it when something goes wrong, like the overflow pipe on an old toilet cistern.
 
-**Matters most for:** Modification · Exploratory understanding
+**Matters most for:** [Modification](/cards/a5-modification/) · [Exploratory understanding](/cards/a7-exploratory-understanding/)
 
 ## In depth
 

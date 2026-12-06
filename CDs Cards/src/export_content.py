@@ -37,15 +37,41 @@ def post_slug(c):
 by_title = {c["title"].lower(): c for c in CARDS}
 
 
+# Footer names that differ from a card title.
+ALIASES = {"searching": "search"}
+
+
+def footer_card(part):
+    """The card a footer item names ("low Viscosity", "Searching", ...), or None."""
+    name = re.sub(r"\s*\(.*\)$", "", part.strip())
+    name = re.sub(r"^(low|few|high|good)\s+", "", name, flags=re.I).lower()
+    return by_title.get(ALIASES.get(name, name))
+
+
 def related(c):
     """Cards named in the footer ("Matters most for: …" / "Needs: …")."""
     text = c.get("footer", "").split(":", 1)[-1]
     out = []
     for part in re.split(r"[·;,]", text):
-        name = re.sub(r"^(low|few|high|good)\s+", "", part.strip(), flags=re.I).lower()
-        if name in by_title and by_title[name] is not c:
-            out.append(post_slug(by_title[name]))
+        card = footer_card(part)
+        if card and card is not c:
+            out.append(post_slug(card))
     return out
+
+
+def footer_md(c):
+    """The footer in Markdown, with each card it names linked to that card's page."""
+    label, _, text = c["footer"].rpartition(":")
+    items = []
+    for part in text.split("·"):
+        part = part.strip()
+        card = footer_card(part)
+        if card and card is not c:
+            # Link just the card's name, keeping words like "low" or a note in brackets outside the link.
+            m = re.match(r"^((?:low|few|high|good)\s+)?(.*?)(\s*\(.*\))?$", part, flags=re.I)
+            part = f"{m.group(1) or ''}[{m.group(2)}](/cards/{post_slug(card)}/){m.group(3) or ''}"
+        items.append(part)
+    return (f"**{label}:** " if label else "") + " · ".join(items)
 
 
 start = datetime.datetime(2026, 12, 1, 9, 0)
@@ -79,8 +105,7 @@ for i, c in enumerate(CARDS):
     if c.get("note"):
         body += [c["note"], ""]
     if c.get("footer"):
-        body += [f"**{c['footer']}**" if ":" not in c["footer"] else
-                 "**" + c["footer"].split(":", 1)[0] + ":**" + c["footer"].split(":", 1)[1], ""]
+        body += [footer_md(c), ""]
     book = os.path.join(CARDS_DIR, "book", c["slug"] + ".md")
     if os.path.exists(book):
         body += ["## In depth", "", open(book).read().strip(), ""]

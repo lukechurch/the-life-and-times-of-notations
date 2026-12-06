@@ -8,7 +8,7 @@ feature_image_alt: "Visibility card: Is it there to be seen, rather than hidden?
 pdf: "../../../CDs Cards/pdf/S4-visibility.pdf"
 tags: ["Searching"]
 group: dimension
-related: [a7-exploratory-understanding]
+related: [a1-search, a7-exploratory-understanding]
 order: 4
 published_at: 2026-12-01T09:03:00
 ---
@@ -17,7 +17,7 @@ published_at: 2026-12-01T09:03:00
 
 Something is visible if it is on show, not tucked away. A spreadsheet shows the values of its cells, but not, at the same time, the formulas inside them.
 
-**Matters most for:** Searching · Exploratory understanding
+**Matters most for:** [Searching](/cards/a1-search/) · [Exploratory understanding](/cards/a7-exploratory-understanding/)
 
 ## In depth
 
