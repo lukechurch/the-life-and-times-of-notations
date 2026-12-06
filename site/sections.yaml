@@ -25,11 +25,13 @@ sections:
     tag: Chapters
     slug: chapter
     description: Book chapters, each with a PDF for offline reading.
+    pdf_label: Download this chapter as a PDF
 
   cards:
     tag: Cards
     slug: card
     description: The cognitive dimensions cards.
+    pdf_label: Download this card as a PDF (A6, ready to print)
 
   pages:
     type: page               # standalone pages such as About; never listed or emailed

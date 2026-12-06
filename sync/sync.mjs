@@ -63,7 +63,7 @@ async function buildPayload(ghost, it, existing) {
   );
   const fm = it.fm;
   if (fm.pdf) {
-    html += `\n<p class="pdf-download"><a href="${urls.get(fm.pdf)}">Download this chapter as a PDF</a></p>`;
+    html += `\n<p class="pdf-download"><a href="${urls.get(fm.pdf)}">${it.pdfLabel}</a></p>`;
   }
 
   // Newsletter posts marked email: true stay drafts until someone runs "Send newsletter".
