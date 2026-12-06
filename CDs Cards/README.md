@@ -17,7 +17,7 @@ This is a new set of 28 cards based on the Illustrator originals in `Cards/CDN C
 
 ## The set (28 cards)
 - **Searching:** S1 Discriminability, S2 Field of view, S3 Traversability, S4 Visibility, S5 Juxtaposability (shared with Changing as C8, shown with both group tags on a single card)
-- **Understanding:** U1 Perceptual coding, U2 Closeness of mapping, U3 Hard mental operations, U4 Hidden dependencies, U5 Partitionability, U6 Role-expressiveness, U7 Secondary notation, U8 Consistency (the card notes that it was retired from the book's main list; the Understanding group is a **[GUESS]**, following the catalog)
+- **Understanding:** U1 Perceptual coding, U2 Closeness of mapping, U3 Hard mental operations, U4 Hidden dependencies, U5 Partitionability, U6 Role-expressiveness, U7 Secondary notation, U8 Consistency (the Understanding group is a **[GUESS]**, following the catalog)
 - **Changing the information:** C1 Start-up effort, C2 Verbosity, C3 Viscosity, C4 Error-proneness, C5 Premature commitment, C6 Progressive evaluation, C7 Provisionality, C8 Juxtaposability
 - **Changing the notation:** N1 Abstraction gradient
 - **Activities (Part 1's seven):** A1 Search, A2 Comparison, A3 Transcription, A4 Incrementation, A5 Modification, A6 Exploratory design, A7 Exploratory understanding

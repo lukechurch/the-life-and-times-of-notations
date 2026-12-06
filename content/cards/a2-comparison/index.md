@@ -19,3 +19,19 @@ Checking whether two things are the same, or listing how they differ: this year�
 
 **Needs:** Juxtaposability · Discriminability
 
+## In depth
+
+Comparing two or more things, to check if they’re the same. Is this list – of people, books, places, whatever – the same as that list? Did I just dial the right phone number, the one I meant to? In easy cases you can juxtapose two things, put them side by side; but sometimes they’re in different formats. Maybe you have a calendar or an electronic diary with a tabular layout and you want to compare the dates there with a simple list of dates. In an extreme case you can find yourself doing comparison by search, looking up the items one by one and checking them off.
+
+Or maybe you aren’t concerned with an exact match, but you do want to make sure you’re using the same method as before. Maybe you’re adding dates to a list; when I added the last one, did you write “1 April 1066” or “April 1st, 1066” or what? This happens a lot in repetitive, nearly-the-same-but-not-quite working.
+
+### What it needs
+
+Comparison is quite similar to search in some ways. Reminder: comparison means comparing two or more things, to check if they’re the same, or whether they’ve been treated in the same way. The easy case is when you just want to make sure that two simple items are the same – perhaps you want to make sure that the password you just typed is exactly the same as the password you should have typed. And it’s only slightly harder if you want to make sure that two simple items have been treated the same way – the example we used before was making sure that dates were formatted the same way. (Incidentally, you can make life harder for people using something like a form by insisting that similar information is entered in different ways. One of us uses an online banking system that sometimes requires sort codes to be entered with spaces, ‘12 34 56’, and sometimes requires them to be entered without spaces, ‘123456’. Grrr!)
+
+Comparing sets of things is harder. Is this list of ingredients the same as that list? If the lists aren’t sorted you’re left with no choice but to compare A to B by searching for every element of A in B, and then every element of B in A and keeping a note of what you find. Clearly if this is what you’re doing all the properties of search apply, but in a big way as you now need to do as many searches as you have elements in both lists! It’s much, much easier if the lists are sorted alphabetically.
+
+Things that make the notation more potent, such as secondary notation, often get in the way of comparison: are two calendar items the same, if they have the same date and text, but one has a hand written scrawl saying it’s important? Even harder: sometimes you need to compare the meaning, not the symbols. Comparing two sketch maps is hard, but it’s much harder to compare a sketch map of ‘how to get to my place’ to a written description of what turns to take, what landmarks to look for, etc.
+
+Summary: Comparison requires everything from search, just more so, and good juxtaposition.
+

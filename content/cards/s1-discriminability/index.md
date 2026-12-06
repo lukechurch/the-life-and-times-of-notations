@@ -19,3 +19,9 @@ Easily confused symbols slow down search and comparison and invite copying error
 
 **Matters most for:** Searching · Comparison · Transcription
 
+## In depth
+
+This hardly needs discussion. Most notations use easily-discriminated symbols; but some don’t – the programming language Forth, a brilliant solution to the technical needs of its day, used period (full stop) to mean one thing, and the easily-confused comma to mean something entirely different. In some cases, especially where symbols are handwritten, there can be serious issues. I or l, 0 or O, 5 or S, etc. Shorthand is even worse.
+
+Of course, how easy it is to distinguish symbols depends partly on familiarity with the symbol system. If your native script is say roman, you’ll find it harder to discriminate between Arabic symbols (or Sinhalese, or Chinese) – and vice versa, of course. The same is true at the word level; in a classic example from elementary French, if you’re unfamiliar with French you may not notice that someone has written *les cheveux* (hairs) for *les chevaux* (horses).
+

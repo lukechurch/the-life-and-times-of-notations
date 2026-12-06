@@ -19,3 +19,11 @@ How much work and memory it takes to go through everything methodically, leaving
 
 **Matters most for:** Searching · Comparison
 
+## In depth
+
+Sometimes you need to check every item in a structure: ‘count how many times the word ’six’ is used in a book’, for instance. A ‘traversable’ structure is one where you can methodically visit each item at least once, leaving none of them out. A book can be traversed by looking at every word in turn. A garden maze, without loops, can be traversed by always turning left until you reach a dead end, then backing up to the last fork at which you turned left and going right instead. The pile of address cards that you dropped on the floor may now be in random order, but at least it’s still traversable, because you can turn them over one by one. Whereas Wikipedia is not traversable by the normal user, so far as we know; there is no way to go through it from one end to the other, unless you have special access tools.
+
+Search tools can stand in for traversal sometimes. Counting the number of ‘sixes’ in a book could be done by a search tool. But search tools are only sometimes sufficient; counting the number of felines mentioned in a book – the Bible, say, notoriously deficient in feline references – requires counting lions, leopards, and wildcats, and indirect references such as ‘mice-catchers’, going beyond the abilities of conventional search tools.
+
+Traversability is extra hard when the notational structure is spatially based, a point that’s given rise to light-hearted puzzle-games like spot-the-difference drawings but that becomes very important when, for instance, comparing different versions of blueprints or architect’s drawings.
+
