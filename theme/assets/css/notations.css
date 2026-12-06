@@ -57,3 +57,10 @@
 /* ---- Footer: site description under the title ---- */
 .nt-footer-brand { display: flex; flex-direction: column; gap: 0.6rem; max-width: 520px; }
 .gh-footer-bar .nt-footer-description { margin: 0; font-weight: 400; font-size: 1.5rem; line-height: 1.5; color: var(--color-secondary-text); }
+
+/* ---- Separator between a post and its comments (same line as the footer and section titles) ---- */
+.gh-comments {
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--color-border);
+}
