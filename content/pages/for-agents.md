@@ -12,15 +12,13 @@ It's packaged as a *skill*: a small folder of instructions that Claude, and othe
 
 **[Download the skill (cognitive-dimensions.zip)](../../downloads/cognitive-dimensions.zip)**
 
-The download is built from [the files on GitHub](https://github.com/lukechurch/the-life-and-times-of-notations/tree/main/CDs%20for%20Agents) every time they change, so it's always the current version.
-
 ## What it does
 
 Language models already know the names of the dimensions from the published papers. What they tend to drop is the stance behind them. The skill gives the agent:
 
 - **The stance.** Decide which activities matter before judging anything. Judge the whole system (the notation, its tools, its medium), never the notation alone. No dimension is good or bad in itself. Every fix moves a problem somewhere else. No scores.
 - **The book's current list.** Seven activities and 21 dimensions in four groups, each phrased as a question. The codes match the [cards](/cards/).
-- **The standard trade-offs**, so that every suggestion says what it costs.
+- **The standard trade-offs**, so that every suggestion says what the implications are.
 - **A way to critique**: frame the users and activities, pick the three to six dimensions that matter, find a concrete case for each, then suggest changes and their costs. A critique doesn't turn into a 21-item checklist.
 
 It comes in two parts. `SKILL.md` (about 2,100 tokens) is the core, read whenever the skill is used. `reference.md` (about 6,300 tokens) has each dimension with the book's examples, a reading in software terms, deeper trade-offs and worked examples; the agent reads it only when it needs more.
@@ -69,6 +67,6 @@ A longer paragraph (about 150 tokens) is in [pocket.md](https://github.com/lukec
 
 ## Where it comes from
 
-Almost everything in the skill is condensed from the unfinished book *Notations: Their Lives and Times* by Thomas Green and Luke Church: its stance, the activities, the description of each dimension, the design manoeuvres and the worked examples. A few parts are new, and are marked as such in the files: the readings of each dimension in software terms (drafted by Claude, then reviewed and edited by Luke), the step-by-step critique procedure, and the return of consistency, which the book's draft had retired but which Luke kept because asking an agent to improve consistency has worked well in practice. The [notes on GitHub](https://github.com/lukechurch/the-life-and-times-of-notations/blob/main/CDs%20for%20Agents/README.md) list the sources in detail.
+Almost everything in the skill is condensed from the book text *Notations: Their Lives and Times* by Thomas Green and Luke Church: its stance, the activities, the description of each dimension, the design manoeuvres and the worked examples. A few parts are new, and are marked as such in the files: the readings of each dimension in software terms (drafted by Claude, then reviewed and edited by Luke), the step-by-step critique procedure, and the return of consistency, which the book's draft had retired but which Luke kept because asking an agent to improve consistency has worked well in practice. The [notes on GitHub](https://github.com/lukechurch/the-life-and-times-of-notations/blob/main/CDs%20for%20Agents/README.md) list the sources in detail.
 
 Not covered yet: agents as *users* of notations, meaning what makes a notation easy for a model to read and write, and notations for working with agents, such as prompts, specifications and tool schemas.
