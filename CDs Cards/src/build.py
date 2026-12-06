@@ -540,7 +540,7 @@ CARDS = [
  dict(slug="U1-perceptual-coding", num="U1", group="understanding", title="Perceptual coding",
       tagline="Can you see what kind of thing each symbol is?",
       body="Colour, shape, size and spacing can tell you what kind of item each symbol is and how items relate. Delete the spaces between words and readingsuddenlygetsmuchharder.",
-      footer=MM+"Searching · Understanding", diagram=d_perceptual),
+      footer=MM+"Searching · Exploratory understanding", diagram=d_perceptual),
  dict(slug="U2-closeness-of-mapping", num="U2", group="understanding", title="Closeness of mapping",
       tagline="How close is the representation to what it represents?",
       body="Just after 5 pm, about 71% of the day has gone. A clock face and a progress bar both show the time, but only one shows how much of the day is used up.",
