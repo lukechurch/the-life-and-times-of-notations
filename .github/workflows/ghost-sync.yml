@@ -1,0 +1,53 @@
+# Publishes content/ and site/ to Ghost on every push to main.
+# Pull requests get an offline check plus a read-only dry run that lists what would change.
+# This workflow never emails members (see send-newsletter.yml for that).
+name: Ghost sync
+
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'site/**', 'sync/**', 'package*.json', '.github/workflows/ghost-sync.yml']
+  pull_request:
+    paths: ['content/**', 'site/**', 'sync/**', 'package*.json', '.github/workflows/ghost-sync.yml']
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Overwrite posts that were edited directly in Ghost
+        type: boolean
+        default: false
+      adopt:
+        description: Take over existing Ghost posts with the same slug
+        type: boolean
+        default: false
+
+concurrency:
+  group: ghost-sync-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GHOST_API_URL: ${{ vars.GHOST_API_URL }}
+      GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check content
+        run: npm run check
+      - name: Dry run (pull requests)
+        if: github.event_name == 'pull_request' && env.GHOST_ADMIN_API_KEY != ''
+        run: npm run sync:dry
+      - name: Sync to Ghost
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: >-
+          node sync/sync.mjs
+          ${{ inputs.force && '--force' || '' }}
+          ${{ inputs.adopt && '--adopt' || '' }}
