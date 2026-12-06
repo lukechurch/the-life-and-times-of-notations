@@ -13,5 +13,8 @@ primary:
   #   url: /chapters/
   - label: Cards
     url: /cards/
+  # Add once content/pages/about.md is published:
+  # - label: About
+  #   url: /about/
 
 secondary: []

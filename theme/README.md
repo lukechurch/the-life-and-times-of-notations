@@ -6,11 +6,12 @@ Every push to `main` that changes this folder uploads the theme to Ghost (the **
 
 ## Our changes
 
-- `home.hbs`: homepage with a short introduction, the latest newsletter post (once there is one) and a preview of the cards.
-- `cards.hbs` and `partials/card-tile.hbs`: the cards page, with Dimensions and Activities in separate sections and each card shown whole.
+- `home.hbs`: homepage with the latest newsletter post (once there is one) and a preview of the cards.
+- `cards.hbs` and `partials/card-tile.hbs`: the cards page, with Activities then Dimensions in separate sections and each card shown whole.
 - `newsletter.hbs`: the newsletter page.
 - `partials/components/navigation.hbs`: no "Sign in" link; just the Subscribe button.
-- `partials/components/footer.hbs` and `partials/components/cta.hbs`: no subscribe boxes.
+- `partials/components/footer.hbs`: site description under the title, no subscribe box, no "Powered by Ghost".
+- `partials/components/cta.hbs`: no in-page subscribe box.
 - `assets/css/notations.css`: all our styling, as plain CSS with no build step.
 
 Which template each page uses is set in `site/routes.yaml` (for example `template: cards`).
