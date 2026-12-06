@@ -19,4 +19,3 @@ Spreadsheets recompute at every opportunity, so you can build a solution bit by 
 
 **Matters most for:** Exploratory design · Modification
 
-Card C6.

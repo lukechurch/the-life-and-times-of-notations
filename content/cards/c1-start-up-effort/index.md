@@ -19,4 +19,3 @@ A spreadsheet has almost none: open it and type. A blog needs a name, an email, 
 
 **Matters most for newcomers and brief use**
 
-Card C1.

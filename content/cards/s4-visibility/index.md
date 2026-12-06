@@ -19,4 +19,3 @@ Something is visible if it is on show, not tucked away. A spreadsheet shows the 
 
 **Matters most for:** Searching · Exploratory understanding
 
-Card S4.

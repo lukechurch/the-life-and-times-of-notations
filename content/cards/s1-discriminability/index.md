@@ -19,4 +19,3 @@ Easily confused symbols slow down search and comparison and invite copying error
 
 **Matters most for:** Searching · Comparison · Transcription
 
-Card S1.

@@ -19,4 +19,3 @@ Abstraction-hating notations offer no way to group things; tolerant ones allow i
 
 **Matters most for:** Exploratory design (needs low abstraction hunger)
 
-Card N1.

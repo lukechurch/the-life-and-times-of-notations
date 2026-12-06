@@ -21,4 +21,3 @@ Essential for collaboration, but a risk to consistency.
 
 **Helps understanding; can hinder Comparison**
 
-Card U7.

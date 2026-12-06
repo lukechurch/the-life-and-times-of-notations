@@ -19,4 +19,3 @@ No information is added or taken away, at least ideally. Copying an address is e
 
 **Needs:** Discriminability · low Error-proneness · low Verbosity
 
-Card A3.
