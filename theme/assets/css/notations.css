@@ -48,7 +48,7 @@
 .nt-home-lede { margin: 0; font-size: clamp(2rem, 2.6vw, 2.6rem); line-height: 1.4; }
 .nt-home-section { margin-top: 6vmin; }
 .nt-home-section-intro { max-width: 720px; margin: 0 0 2.4rem; font-size: 1.8rem; color: var(--color-secondary-text); }
-.nt-card-grid-preview { margin-bottom: 2.4rem; }
+.nt-card-grid-preview { margin-bottom: 2.4rem; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2rem; }
 .nt-home-post { display: block; max-width: 760px; color: inherit; }
 .nt-home-post-title { margin: 0 0 0.4em; font-size: clamp(2.4rem, 3.4vw, 3.4rem); line-height: 1.15; }
 .nt-home-post-excerpt { margin: 0 0 1.2rem; font-size: 1.8rem; color: var(--color-secondary-text); }
