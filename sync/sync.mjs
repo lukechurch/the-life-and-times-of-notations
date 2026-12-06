@@ -10,7 +10,7 @@
 // Emailing is done only by sync/send-newsletter.mjs, started by hand.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { ghostFromEnv } from './ghost.mjs';
+import { ghostFromEnv, siteGhostFromEnv } from './ghost.mjs';
 import { loadContent, loadYaml, ROOT, sha, slugify } from './content.mjs';
 
 const args = new Set(process.argv.slice(2));
@@ -155,6 +155,10 @@ async function syncItems(ghost) {
 }
 
 async function syncSite(ghost) {
+  if (!ghost) {
+    log('skip routes and menus: no GHOST_STAFF_ACCESS_TOKEN set (Ghost only lets staff users change them)');
+    return;
+  }
   const routes = await fs.readFile(path.join(ROOT, 'site/routes.yaml'), 'utf8');
   const current = await ghost.getRoutesYaml();
   if (current.trim() !== routes.trim()) {
@@ -180,7 +184,7 @@ async function main() {
   const ghost = ghostFromEnv();
   log(DRY ? 'Dry run: nothing will be changed in Ghost.' : 'Syncing to Ghost.');
   await syncItems(ghost);
-  if (!errors.length) await syncSite(ghost);
+  if (!errors.length) await syncSite(siteGhostFromEnv());
   if (report.length === 1 && !errors.length) log('Everything is already up to date.');
 
   if (errors.length) {
