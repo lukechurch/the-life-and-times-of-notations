@@ -19,4 +19,3 @@ Seeing two parts of the structure at the same time, even when they live far apar
 
 **Matters most for:** Comparison · Incrementation · Exploratory understanding
 
-Card S5 · C8.

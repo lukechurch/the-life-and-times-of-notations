@@ -19,4 +19,3 @@ A consistent notation lets you learn a few methods that generalise and guess the
 
 **An earlier dimension, retired from the book’s main list (Part 3)**
 
-Card U8.

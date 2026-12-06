@@ -80,7 +80,6 @@ for i, c in enumerate(CARDS):
     if c.get("footer"):
         body += [f"**{c['footer']}**" if ":" not in c["footer"] else
                  "**" + c["footer"].split(":", 1)[0] + ":**" + c["footer"].split(":", 1)[1], ""]
-    body += [f"Card {c['num']}."]
     open(os.path.join(d, "index.md"), "w").write("\n".join(fm + body) + "\n")
     written.add(slug)
 

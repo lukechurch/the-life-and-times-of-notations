@@ -19,4 +19,3 @@ Checking whether two things are the same, or listing how they differ: this yearâ
 
 **Needs:** Juxtaposability Â· Discriminability
 
-Card A2.

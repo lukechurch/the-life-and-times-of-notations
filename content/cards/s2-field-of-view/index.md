@@ -19,4 +19,3 @@ From pin-hole to panorama. Searching is easiest when most of the structure is in
 
 **Matters most for:** Searching · Incrementation
 
-Card S2.
