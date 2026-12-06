@@ -1,0 +1,16 @@
+# The site's menus. Uploaded to Ghost by the sync whenever they change.
+primary:
+  - label: Home
+    url: /
+  - label: Newsletter
+    url: /newsletter/
+  - label: Catalog
+    url: /catalog/
+  - label: Worked examples
+    url: /examples/
+  - label: Chapters
+    url: /chapters/
+  - label: Cards
+    url: /cards/
+
+secondary: []

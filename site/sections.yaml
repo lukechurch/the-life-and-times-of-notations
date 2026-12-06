@@ -1,0 +1,35 @@
+# Each folder under content/ is a section of the site.
+# The sync gives every post in a folder that section's tag (as its primary tag),
+# and site/routes.yaml gives each section its own URL.
+#
+# To add a section: add an entry here, a folder under content/, and a collection
+# in site/routes.yaml (plus a menu entry in site/navigation.yaml if wanted).
+
+sections:
+  newsletter:
+    tag: Newsletter          # tag name in Ghost; its slug is "newsletter"
+    description: Opinion pieces and announcements. The only section that can email members.
+    can_email: true
+    # ghost_newsletter: default-newsletter   # which Ghost newsletter to send to; defaults to the first active one
+
+  catalog:
+    tag: Catalog
+    description: Catalogues of properties of notations.
+
+  examples:
+    tag: Worked examples
+    slug: example
+    description: Narrative worked examples.
+
+  chapters:
+    tag: Chapters
+    slug: chapter
+    description: Book chapters, each with a PDF for offline reading.
+
+  cards:
+    tag: Cards
+    slug: card
+    description: The cognitive dimensions cards.
+
+  pages:
+    type: page               # standalone pages such as About; never listed or emailed
