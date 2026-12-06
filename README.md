@@ -45,6 +45,7 @@ The workflow refuses anything outside `content/newsletter/`, anything already pu
 - Posts and pages are matched to Ghost by slug. The sync marks the ones it manages with the internal tag `#github` and touches nothing else in Ghost.
 - Deleting a file unpublishes its post (it becomes a draft); nothing is ever deleted from Ghost.
 - If a managed post was edited in Ghost since the last sync, the sync stops for that post rather than overwrite the edit. Copy the edit into the repo, or run the **Ghost sync** workflow by hand with **force**.
+- Downloadable zips listed in `site/downloads.yaml` are built from the repo on every check and sync, into `downloads/` (not committed). Pages link to them with a relative path, such as `../../downloads/cognitive-dimensions.zip`, and the sync uploads them like any other file. The zips are reproducible, so they're only uploaded again when the zipped files change. The Cognitive Dimensions skill in `CDs for Agents/cognitive-dimensions/` is published this way, on the page /for-agents/.
 - `site/routes.yaml` (the sections and their URLs), `site/navigation.yaml` (the menus) and `site/sections.yaml` (which folder is which section) are part of the site too, and are uploaded when they change.
 
 ## Setup (once)
