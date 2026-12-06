@@ -19,7 +19,7 @@ How much has to be written, and how fast it can be written. Verbose notations ar
 
 **Matters most for:** Transcription · Exploratory design   (formerly ‘Diffuseness’)
 
-## From the book
+## In depth
 
 When lots of symbols are needed to give expression to a single ‘idea in the head’ the notation is verbose rather than succinct. That might be because it requires many symbols or because each symbol takes long to write (or speak, etc). So roman numerals are usually verbose compared to arabic because they use more symbols: XVIII is five characters, 18 is only two; MCMXXXIV is eight characters, 1934 is only four. Shorthand systems are designed to be succinct, using symbols that can be written quickly so that it can be a high-velocity notation.
 

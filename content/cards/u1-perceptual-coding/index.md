@@ -19,7 +19,7 @@ Colour, shape, size and spacing can tell you what kind of item each symbol is an
 
 **Matters most for:** Searching · Understanding
 
-## From the book
+## In depth
 
 Notations have a structure: they are not just one symbol after another, and the structure can be helpfully revealed by perceptual cues. Spacing is one useful perceptual feature. Take ordinary text as an example; the basic structure is that letters are combined to form words, words combine to form sentences, sentences to form paragraphs. Try deleting the spaces between words – itgetssuddenlymuchhardertoreadalthoughpracticeprobablyhelpsanditcertainlyupsetsyourspellchecker. Old-fashioned typography used two spaces after a full stop (aka period) to help identify the sentence structure, and today it is usual to separate paragraphs either by a blank line, as here, or by indenting the first line.
 

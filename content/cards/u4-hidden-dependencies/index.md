@@ -19,7 +19,7 @@ Change one thing and something seemingly unconnected changes too. Any spreadshee
 
 **Matters most for:** Exploratory understanding · Modification
 
-## From the book
+## In depth
 
 A hidden dependency occurs when one entity A is dependent on another one, B, but the relationship is not fully visible. Thus changing B may have unexpected repercussions. This is what happens when some items depend on others, but the visibility is poor.
 

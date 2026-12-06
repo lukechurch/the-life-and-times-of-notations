@@ -19,7 +19,7 @@ Just after 5 pm, about 71% of the day has gone. A clock face and a progress bar 
 
 **Matters most for:** Exploratory understanding · Comparison · Modification
 
-## From the book
+## In depth
 
 Do the things in the notation look – and where relevant, behave – like the things they refer to in the real world (at least as conceived by the user)? Or do their names suggest what they mean? Contrast the traditional clock, with three hands, and a simple progress bar. The progress bar is obviously a much closer mapping, and unsurprisingly children have to learn how to tell the time from a traditional clock.
 

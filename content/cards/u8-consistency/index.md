@@ -19,7 +19,7 @@ A consistent notation lets you learn a few methods that generalise and guess the
 
 **An earlier dimension, retired from the book’s main list (Part 3)**
 
-## From the book
+## In depth
 
 When a notation is consistent, once you have learnt part of it you can guess the rest.
 

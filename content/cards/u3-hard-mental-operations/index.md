@@ -19,7 +19,7 @@ Too many things to keep track of at once. “The dog the cat the man stroked scr
 
 **Matters most for:** Transcription · Exploratory understanding
 
-## From the book
+## In depth
 
 Ok, you ask, what’s a ‘mental operation’? An old and much-discussed concept, ably set forth in Wikipedia, capable of many very different interpretations. For our purposes let’s just say, keeping something in your head and deciding how it’s related to something else; or doing something simple with it, like adding 2.
 

@@ -19,7 +19,7 @@ Checking whether two things are the same, or listing how they differ: this year�
 
 **Needs:** Juxtaposability · Discriminability
 
-## From the book
+## In depth
 
 Comparing two or more things, to check if they’re the same. Is this list – of people, books, places, whatever – the same as that list? Did I just dial the right phone number, the one I meant to? In easy cases you can juxtapose two things, put them side by side; but sometimes they’re in different formats. Maybe you have a calendar or an electronic diary with a tabular layout and you want to compare the dates there with a simple list of dates. In an extreme case you can find yourself doing comparison by search, looking up the items one by one and checking them off.
 

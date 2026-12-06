@@ -19,7 +19,7 @@ Spreadsheets recompute at every opportunity, so you can build a solution bit by 
 
 **Matters most for:** Exploratory design · Modification
 
-## From the book
+## In depth
 
 As you create an information structure, it’s often helpful to know how you’re getting on, especially if you’re a novice, an idea sometimes easier to understand than to achieve. It’s simple enough if you’re using a graphics program to make digital artwork, where you can see perfectly well how you’re getting on, but it’s much harder to arrange progressive evaluation for users giving instructions, such as a programming language or the like. One reason why people like using spreadsheets rather than formal programming languages is that spreadsheets recompute at every opportunity, so that the user can develop a solution bit by bit.
 
