@@ -21,7 +21,7 @@ Language models already know the names of the dimensions from the published pape
 - **The standard trade-offs**, so that every suggestion says what the implications are.
 - **A way to critique**: frame the users and activities, pick the three to six dimensions that matter, find a concrete case for each, then suggest changes and their costs. A critique doesn't turn into a 21-item checklist.
 
-It comes in two parts. `SKILL.md` (about 2,100 tokens) is the core, read whenever the skill is used. `reference.md` (about 6,300 tokens) has each dimension with the book's examples, a reading in software terms, deeper trade-offs and worked examples; the agent reads it only when it needs more.
+It comes in two parts. `SKILL.md` (about 2,200 tokens) is the core, read whenever the skill is used. `reference.md` (about 6,300 tokens) has each dimension with the book's examples, a reading in software terms, deeper trade-offs and worked examples; the agent reads it only when it needs more.
 
 ## Using it with Claude
 

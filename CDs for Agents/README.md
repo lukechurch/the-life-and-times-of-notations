@@ -7,7 +7,7 @@ A condensed form of the Cognitive Dimensions of Notations (CDs) framework, writt
 | File | Size (approx.) | What it is for |
 |---|---|---|
 | `pocket.md` | 40, 90 or 150 tokens | One line in a chat, or a standing line in a CLAUDE.md or system prompt |
-| `cognitive-dimensions/SKILL.md` | 2,100 tokens | The core: the stance, the seven activities, the 21 dimensions as questions, the standard trade-offs, and how to critique |
+| `cognitive-dimensions/SKILL.md` | 2,200 tokens | The core: the stance, the seven activities, the 21 dimensions as questions, the standard trade-offs, and how to critique |
 | `cognitive-dimensions/reference.md` | 6,300 tokens | Read only when needed: each dimension with the book's examples and a reading in software terms, design manoeuvres in depth, ways to generate alternative designs, worked examples |
 
 The dimension codes (S1 to S5, U1 to U8, C1 to C8, N1) match the cards in [`CDs Cards`](../CDs%20Cards).
@@ -40,7 +40,7 @@ The reference is kept out of the core so that its 6,300 tokens are spent only wh
 - **Readings in software terms.** Each dimension in `reference.md` has an *In software:* line. These were drafted by Claude, then reviewed and edited by Luke Church (6 December 2026).
 - **Consistency (U8).** The book's draft retired consistency from its main list. It is included here at Luke's request, because asking an agent to improve consistency has worked well in practice.
 - **The "Hardly cares about" column** in the activity table. It records only what the book states outright, but the table form is new.
-- **The critique procedure.** It follows the book's three steps (classify the activities, analyse the dimensions, decide) and its approaches to design. The limit of three to six dimensions and the report shape are additions.
+- **The critique procedure.** It follows the book's three steps (classify the activities, analyse the dimensions, decide) and its approaches to design. The limit of three to six dimensions, the report shape, and the rule that a report names each dimension and activity (never by its code or a paraphrase) are additions.
 - **The recipe for "improve X"**, including the steps for consistency.
 - **Two rows of the trade-off table** (a second route for search; overview plus detail). They come from the book's examples, not from its table of manoeuvres.
 - **The list of failure modes** at the end of the reference. It gathers cautions the book makes in different places.
