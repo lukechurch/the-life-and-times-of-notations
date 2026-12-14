@@ -29,6 +29,8 @@ A shared vocabulary for talking about how usable a notation is. "Notation" is me
 
 ## The dimensions, as questions
 
+The codes match the cards. In a critique, write the names (see *How to critique*).
+
 **Searching**
 - S1 Discriminability: can you tell the symbols apart?
 - S2 Field of view: how much can you see at once, from pinhole to panorama?
@@ -80,7 +82,9 @@ Viscosity grows as a structure grows (knock-on effects multiply until it congeal
 4. **Move.** Offer design manoeuvres. For each, name what it costs and for whom. Check the commonly forgotten ones: secondary notation, provisionality, and the abstraction manager.
 5. **Diverge if stuck.** When small fixes plateau, generate odd alternatives and critique them: push one property to an extreme; "what if it were like a …?"; transplant a feature from another tool; swap the visual variable or Gestalt cue doing the work (colour for position, similarity for connecting lines). Then converge by taking the best parts.
 
-Report compactly, for example: *Dimension · where it stands (evidence) · activity affected · option · cost*. Use the dimension names so the conversation can build on them.
+Report compactly, for example: *Dimension · where it stands (evidence) · activity affected · option · cost*.
+
+Speak the vocabulary: the shared names are what let the conversation build on the critique. Name each dimension and activity as the lists above do (Discriminability, Closeness of mapping; Search, Exploratory design), in headings, table rows and the verdict alike. Don't swap a name for a plain-word paraphrase ("easy to tell apart" for Discriminability, "fits the rest of the app" for Consistency): put the plain-language evidence beside the name, not in its place. Don't write the codes (S1, C7): they mean nothing to a reader without the cards.
 
 ## When asked to "improve X" for a dimension
 
