@@ -20,7 +20,7 @@ These are all big changes – taken together it seems necessary to re-examine pr
 
 The biggest assumption that has shifted is the one caused by the economics of changing software. Software development used to be so expensive that for the past decades we orientated much of the discipline of computer science to the conquest of [*viscosity*](/cards/c3-viscosity/). The standard manoeuvre was: changing something is too expensive because it has to be done in too many places, so introduce a unifying [abstraction](/cards/n1-abstraction-gradient/), then mitigate the cognitive burden you’ve just placed on the users of the notation, the [start-up cost](/cards/c1-start-up-effort/), the [premature commitment](/cards/c5-premature-commitment/) to the design of the notation, etc.
 
-Much fancy language design thinking (object schemes, function composition systems, type systems, etc.) has gone into producing abstractions that offer [closer alignments](/cards/u2-closeness-of-mapping/) to the conventions of what software engineers commonly want to say, whilst allowing easy change and [catching mistakes](/cards/c4-error-proneness/). Together with these elaborate notational edifices we’ve built professional practices and aphorisms like “Don’t Repeat Yourself” (DRY). Almost all of this has been done towards managing the consequences of the abstractions that we had to impose to be able to make changes to software in a reasonable time.
+Much fancy language design thinking (object schemes, function composition systems, type systems, etc.) has gone into producing abstractions that offer closer alignments to the conventions of what software engineers commonly want to say, whilst allowing easy change and [catching mistakes](/cards/c4-error-proneness/). Together with these elaborate notational edifices we’ve built professional practices and aphorisms like “Don’t Repeat Yourself” (DRY). Almost all of this has been done towards managing the consequences of the abstractions that we had to impose to be able to make changes to software in a reasonable time.
 
 None of this seems so important if, instead of a person having to go through and update a thousand callsites, we can have computers reliably do it for us, and also have the computers check their work as they go. Not to say abstractions will disappear overnight, they clearly won’t, but it no longer seems like everything we do has to guard against future changes. Instead it’s resolved by the deployment of essentially unlimited amounts of basic reasoning at the cost of little beyond energy and silicon.
 
@@ -54,7 +54,7 @@ Take for example a recent project where I was explaining to a robot how to rearr
 
 Previously this would have involved thinking about the future use of the notation, but now I built it and used it to instruct the arm to perform a single movement, picking only trade-offs that match today’s particular problem. Once the notation was settled, the rest of the work pretty much did itself.
 
-## What about the rest of this site then?
+## What about this booksite then?
 
 The material here really covers three things:
 
