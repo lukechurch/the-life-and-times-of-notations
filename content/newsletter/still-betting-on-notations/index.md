@@ -4,7 +4,6 @@ slug: still-betting-on-notations
 status: published          # with email: true, the sync holds it as a Ghost draft until "Send newsletter" is run
 email: true
 tags: [ai]
-excerpt: "AI has changed the economics of software, and with it which parts of the study of notations matter. Designing notations is becoming what most of us do every day."
 ---
 
 > “I’m still betting on notations”
