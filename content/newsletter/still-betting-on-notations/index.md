@@ -26,13 +26,13 @@ None of this seems so important if, instead of a person having to go through and
 
 ## Notations
 
-This site is about notations. It collects the material that [Thomas](/about/) and I have worked on, with others’ help, over the years.
+This site is about notations. It collects the material that Thomas and I have worked on, with others’ help, over the years.
 
 It represents a lot of accumulated knowledge of the study of notations in computing from well before I was born. So given everything happening at the moment, which parts of that knowledge stay the same, which change, and which are now of only historical interest?
 
 Some things are less important now for sure. There is now much less need to learn obscure notations in order to access information. People who know little about software can build tools for themselves in their own language; people who know little about radars (like me) can build basic ones. This goes both ways: AI systems can explain hard-to-access knowledge from a specialist representation in natural language, and we can express intent in natural language and have it translated back into the specialist representation to integrate with the existing knowledge. So the AI is acting as the translation bridge from the precise specialist understanding to the approximate general one, and vice versa. This means that the properties of usability associated with specialist domains, e.g. [partitionability](/cards/u5-partitionability/), are significantly less important.
 
-As mentioned before, perhaps one of the most profound changes is to the nature of [viscosity](/cards/c3-viscosity/). If the changes being considered can be reliably delegated to an agent, then the cost of enacting a change in the head is pretty much the cost of expressing it – and then a bit of delay and CO2. Human labour is the most important cost, and that has shrunk from O(number of items to be changed) or greater to O(description of the change in natural language).
+As mentioned before, perhaps one of the most profound changes is to the nature of viscosity. If the changes being considered can be reliably delegated to an agent, then the cost of enacting a change in the head is pretty much the cost of expressing it – and then a bit of delay and CO2. Human labour is the most important cost, and that has shrunk from O(number of items to be changed) or greater to O(description of the change in natural language).
 
 On the other hand, some things have been made more important. So far we’ve been casually talking about the conversation between the person and the agent being in natural language, so job done. Not really.
 
@@ -62,7 +62,7 @@ The material here really covers three things:
 2. A discussion of the emergent consequences of those properties of notations interacting with time and people
 3. A collection of interesting things for the notationally curious that we (mostly Thomas) noticed along the way
 
-Thomas’ long-term goal has been to elevate the standard of discourse about trade-offs in notational spaces, by giving a vocabulary for the otherwise unsayable. It’s a lot easier to point at something and say ‘it has a [viscosity](/cards/c3-viscosity/) problem’ than ‘it has a problem that when you make one change over here, you then need to go and change this other thing, and then another thing, and this all takes too long and you get lost’.
+Thomas’ long-term goal has been to elevate the standard of discourse about trade-offs in notational spaces, by giving a vocabulary for the otherwise unsayable. It’s a lot easier to point at something and say ‘it has a viscosity problem’ than ‘it has a problem that when you make one change over here, you then need to go and change this other thing, and then another thing, and this all takes too long and you get lost’.
 
 We had originally thought that this discussion of notations might happen in everyday speech, or in critical reflection between designers about notations they’re working on. That has certainly happened to some extent, as seen by the broad adoption of CDs as a theoretical framework.
 
@@ -76,7 +76,7 @@ Another would be to provide a draft of a notation and ask an agent to draw on th
 
 <figure><img src="./cd-long-term-consequences.png" alt="Claude's verdict: Round has the highest Discriminability and its own Perceptual coding, so it serves Search and Modification best. Its costs: low Closeness of mapping, a mild Consistency clash, and little Notational space if a planned change brings a third kind of yarn."><figcaption>A model with the Cognitive Dimensions skill being used to explore long-term consequences of a design option</figcaption></figure>
 
-The third part, the collection of notational curiosities, is perhaps less likely to be of immediate utility. But not everything has to be of immediate instrumental value to be worth preserving: they may inspire, intrigue or delight. We will continue to include them in the hope that you enjoy them as much as we do.
+The third part, the collection of notational curiosities, is perhaps less likely to be of immediate utility. But not everything has to be of instrumental value to be worth preserving: they may inspire, intrigue or delight. We will continue to include them in the hope that you enjoy them as much as we do.
 
 ## Betting on notations
 
