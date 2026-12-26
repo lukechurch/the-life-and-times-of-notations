@@ -1,9 +1,9 @@
 ---
 title: Aerobatics notation
 status: published
-excerpt: "How a way of drawing stunt flying turned into a catalogue of numbers, and then into a single line of letters."
+excerpt: "A good example of notation evolution from iconic to abstract and from verbose to succinct."
 feature_image: ./hero.png
-feature_image_alt: "A flight path drawn as one line, with the letters d, iv.s, c and o beside its four figures"
+feature_image_alt: "A flight path of four aerobatic figures, drawn as one continuous line that climbs diagonally, dives vertically, and curves into two different types of loops. The figures are also labelled with their notation shorthand d, iv.s, c and o."
 ---
 
 Aerobatics is the art of making an aeroplane dance: “loops, rolls, and other feats of spectacular flying performed in one or more aircraft to entertain an audience on the ground”, says the online dictionary.
@@ -89,7 +89,7 @@ Here is our characterisation of Stage 3:
 >
 
 Unfortunately, although the Aresti catalogue numbers succeed in their aim of supplying a well-defined vocabulary, they do so at a cost.
-The strings of digits are long-winded – [verbose](/cards/c2-verbosity/), in the terms of the [cognitive dimensions](/cards/) – and hard to distinguish: they are not easily discriminable.
+The strings of digits are long-winded – [verbose](/cards/c2-verbosity/) – and hard to distinguish: they are not easily discriminable.
 There is no provision for [abstraction](/cards/n1-abstraction-gradient/), so there is no way to reduce the verbosity.
 Far from having a high closeness of mapping, there is no apparent relationship at all between the catalogue number for a figure, and the actual figure; and as there is no [secondary notation](/cards/u7-secondary-notation/) of any sort, there is no possibility of helping the reader.
 In these conditions, we would expect that specifying a sequence by means solely of the catalogue numbers, without accompanying diagrams, would be unacceptably [error-prone](/cards/c4-error-proneness/); and as the notation contains no self-description of any kind (such as a check digit) errors will not automatically be detected.

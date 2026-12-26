@@ -1,7 +1,7 @@
 ---
 title: Heraldic Blazonry
 status: published
-excerpt: "The language that describes coats of arms has barely changed in centuries. Neither has the job it does."
+excerpt: "The language that describes coats of arms has barely changed in centuries. And the job that it does hasn’t changed much either."
 feature_image: ./hero.png
 feature_image_alt: "Four identical gold and blue shields dated 1400, 1600, 1800 and 2000, above the words Or, a fess azure"
 ---

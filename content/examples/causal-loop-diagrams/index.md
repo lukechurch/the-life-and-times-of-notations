@@ -1,7 +1,7 @@
 ---
 title: Causal Loop Diagrams
 status: published
-excerpt: "Rabbits, lettuces and restaurant queues: why a deliberately loose notation is so good for exploring how things affect each other."
+excerpt: "This is a good example of sloppy, casual notation, with excellent secondary notation; only possible because the ontology is weak."
 feature_image: ./hero.png
 feature_image_alt: "Rabbits and lettuces joined in a loop by two arrows, one marked O and one marked S, with a B in the middle"
 ---
