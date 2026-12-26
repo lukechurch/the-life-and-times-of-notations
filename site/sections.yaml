@@ -30,7 +30,7 @@ sections:
   cards:
     tag: Cards
     slug: card
-    description: The cognitive dimensions cards.
+    description: The Cognitive Dimensions cards.
     pdf_label: Download this card as a PDF (A6, ready to print)
 
   pages:
