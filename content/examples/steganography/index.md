@@ -49,7 +49,7 @@ The recipient decodes it, and – more work for the blacksmith at Gretna Green.
 (Just in case you didn’t know, marriage laws in Scotland used to be different from those in England, and a couple could be married without parental permission, encouraging a trade in English elopements, an early form of wedding tourism.
 The blacksmith’s anvil was a symbol of permanent joining, of making fast.)
 
-What can the [cognitive dimensions](/cards/) tell us about designing notations for steganography?
+What can the [Cognitive Dimensions](/cards/) tell us about designing notations for steganography?
 Knitting is, in some ways, quite a good medium for hidden messages.
 It has no self-description, no redundancy, no [premature commitment](/cards/c5-premature-commitment/), and no long-range dependencies, so that the [transcription](/cards/a3-transcription/) activity is straightforward, though laborious.
 Perceptual parsing would probably be risky because it might reveal the presence of a hidden message.

@@ -64,7 +64,7 @@ Putting everything in a canonical form makes it far easier, both for humans and 
 
 ## Why has blazonry not evolved?
 
-In terms of the [cognitive dimensions](/cards/) and their activities, then, the chief activity is [search](/cards/a1-search/).
+In terms of the [Cognitive Dimensions](/cards/) and their activities, then, the chief activity is [search](/cards/a1-search/).
 Once awarded or recognised, your blazon was unlikely to change.
 No questions of [viscosity](/cards/c3-viscosity/) are likely to arise.
 Nor are there any issues of [hidden dependencies](/cards/u4-hidden-dependencies/), [premature commitment](/cards/c5-premature-commitment/), etc. Discriminability, as mentioned above, is the most important requirement for a shield.

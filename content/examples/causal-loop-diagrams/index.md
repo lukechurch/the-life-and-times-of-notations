@@ -80,7 +80,7 @@ Figure 5 shows how one set of researchers chose to story-board their findings.
 
 ## Assessment of Causal Loop Diagrams
 
-CLDs have found their niche as tools for exploratory understanding of complex systems, and especially as discussion tools rather than as precise description tools – just like the [cognitive dimensions](/cards/) themselves.
+CLDs have found their niche as tools for exploratory understanding of complex systems, and especially as discussion tools rather than as precise description tools – just like the [Cognitive Dimensions](/cards/) themselves.
 They are an informal, sloppy notation rather than a pedantic one, easy to draw with hand tools like pencils or markers, and because of the informality they can support many different styles of presentation and admit copious avenues for [secondary notation](/cards/u7-secondary-notation/) to be used, without which their poor perceptual parsing tends to make them look like a ball of string.
 They have no [premature commitment](/cards/c5-premature-commitment/) and no problems of [viscosity](/cards/c3-viscosity/) apart from the usual diagrammatic issues, so they are fairly quick to construct.
 They are [abstraction-hating](/cards/n1-abstraction-gradient/) and have a very low ontological level, so that higher-level ontologies cannot be created.
