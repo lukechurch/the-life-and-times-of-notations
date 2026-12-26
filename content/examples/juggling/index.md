@@ -22,14 +22,21 @@ What happens in juggling?
 We’ve all seen people throwing balls up and down, catching them, throwing them again; but what are they actually doing?
 
 One of the simplest juggling patterns is known as the ‘3-ball shower’.
-Here each ball goes round in a circle, all the balls going in the same direction, looking like this: [3-ball shower animation](https://tgworkshop.me.uk/bookdemos/juggling/51-shower.html).
+Here each ball goes round in a circle, all the balls going in the same direction, as in the animation below.
 The right hand throws a ball and receives the next ball from the left hand; the left catches a ball and passes it across the body to the right hand.
 The shower pattern works with any number of balls, because they just go round and round.
 
+<!--kg-card-begin: html-->
+<figure class="juggle" data-throws="R5 L1" data-step="1" data-beat="0.5" data-colours="red green blue" data-outside="R" data-label="Animation of the three-ball shower: the right hand throws each ball high to the left hand, which passes it straight back across"><figcaption>The three-ball shower, slowed down</figcaption></figure>
+<!--kg-card-end: html-->
+
 Another simple pattern is the ‘3-ball cascade’, where the balls are thrown alternately from right to left and left to right.
 This will be very familiar to anyone who has watched jugglers, and it’s the one we shall use repeatedly as an example.
-Follow this link to see it happen: [3-ball cascade animation](https://tgworkshop.me.uk/bookdemos/juggling/3-cascade.html).
 This needs an odd number of balls.
+
+<!--kg-card-begin: html-->
+<figure class="juggle" data-throws="R3 L3" data-step="1" data-beat="0.6" data-colours="red green blue" data-label="Animation of the three-ball cascade: the hands take turns to throw, and the balls cross in the middle"><figcaption>The three-ball cascade, slowed down</figcaption></figure>
+<!--kg-card-end: html-->
 
 | Shower | Cascade |
 | --- | --- |
@@ -47,7 +54,10 @@ This needs an odd number of balls.
 Figure 2. Juggling movements described in informal English: left column, the three-ball ‘shower’; right column, three-ball ‘cascade’.
 
 Moving on to four balls, the simplest pattern is the four-ball ‘fountain’, where the left hand juggles two of the balls while the right hand juggles the other two.
-Animation: [4-ball fountain](https://tgworkshop.me.uk/bookdemos/juggling/4-fountain.html).
+
+<!--kg-card-begin: html-->
+<figure class="juggle" data-throws="R4 L4" data-step="1" data-beat="0.55" data-colours="red green blue yellow" data-label="Animation of the four-ball fountain: each hand juggles two balls of its own, and no ball changes hands"><figcaption>The four-ball fountain, slowed down</figcaption></figure>
+<!--kg-card-end: html-->
 
 | Fountain |
 | --- |
@@ -235,7 +245,178 @@ Beever shows how new juggling patterns can easily be developed using siteswap.
 The easiest way is to start with an existing valid sequence of numbers for a pattern, and then generate a new pattern by simple changes – for example, if the sequence abc is a valid siteswap pattern, such as 663, then the sequence a(c+1)(b-1) is also a valid pattern, eg 645.
 He gives several more ways, some of which allow patterns to be designed to exhibit particular features.
 Here is an impressive five ball display, unusual because one ball, the red one, is never properly thrown, but merely passed from hand to hand to increase the éclat.
-The other balls need to be thrown extra high to allow time for the pass: [Five-ball display](https://tgworkshop.me.uk/bookdemos/juggling/%288,2x%29%2A-5ball.html)
+The other balls need to be thrown extra high to allow time for the pass.
+
+<!--kg-card-begin: html-->
+<figure class="juggle" data-throws="L8+R2x L2x+R8" data-step="2" data-beat="0.24" data-colours="blue red green yellow purple" data-label="Animation of a five-ball pattern: the red ball is passed from hand to hand while the other four are thrown high"><figcaption>A five-ball display, written (8,2x)* in siteswap</figcaption></figure>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<style>
+.juggle { margin: 0 0 3.2rem; text-align: center; }
+.juggle svg { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; }
+.juggle button { margin: 0.8rem 0 0; padding: 0.4rem 1.6rem; font: inherit; font-size: 1.4rem; color: inherit; background: none; border: 1px solid currentColor; border-radius: 4px; cursor: pointer; }
+</style>
+<script>
+// Juggling animations, worked out from siteswap notation.
+// Each <figure class="juggle"> says what to show in its data attributes:
+//   data-throws  one entry per throw. "R5" means the right hand throws a 5. An x means the ball
+//                changes hands in a simultaneous pattern. Entries joined by + happen together.
+//   data-step    how many beats there are between entries (1 if the hands alternate, 2 if they throw together)
+//   data-beat    how many seconds a beat lasts
+//   data-colours ball colours, in the order in which the balls are first thrown
+//   data-outside a hand that throws from its outer side instead of its inner side
+(function () {
+  var W = 320, H = 300, HAND_Y = 250, PEAK = 205, HOLD = 1.1;
+  var COLOURS = { red: '#d62f2f', green: '#2c9a4b', blue: '#2f6fd6', yellow: '#e5b400', purple: '#8e4cc0' };
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function make(tag, attrs, parent) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return parent.appendChild(el);
+  }
+  function mix(a, b, u) { return a + (b - a) * u; }
+  function ease(u) { return u * u * (3 - 2 * u); }
+
+  function start(figure) {
+    var data = figure.dataset, step = +data.step, beat = +data.beat;
+    var pattern = data.throws.split(' ').map(function (entry) {
+      return entry.split('+').map(function (s) {
+        var n = parseInt(s.slice(1), 10);
+        var crosses = step === 2 ? s.slice(-1) === 'x' : n % 2 === 1;
+        return { hand: s[0], n: n, to: crosses ? (s[0] === 'R' ? 'L' : 'R') : s[0] };
+      });
+    });
+    var period = pattern.length * step;
+
+    function throwAt(t, hand) {
+      return pattern[(t % period) / step].filter(function (x) { return x.hand === hand; })[0];
+    }
+    // A ball is held for HOLD beats before it is thrown again, or less if it arrives on a very low throw.
+    function holdAfter(n) { return Math.min(HOLD, n / 2); }
+    function x(hand, where) {
+      var side = hand === 'R' ? 1 : -1;
+      return W / 2 + side * (where === 'in' ? 62 : 108);
+    }
+    function throwX(hand) { return x(hand, data.outside === hand ? 'out' : 'in'); }
+    function catchX(from, hand, n) { return x(hand, from !== hand && n <= 2 ? 'in' : 'out'); }
+
+    // Follow each ball from its first throw until it is back where it began.
+    var balls = [], seen = {}, colours = data.colours.split(' ');
+    for (var t = 0; balls.length < colours.length; t += step) {
+      pattern[(t % period) / step].forEach(function (first) {
+        if (seen[t + first.hand]) return;
+        var flights = [], at = t, hand = first.hand;
+        do {
+          var th = throwAt(at, hand);
+          flights.push({ start: at, n: th.n, from: hand, to: th.to });
+          at += th.n;
+          hand = th.to;
+          seen[at + hand] = true;
+        } while ((at - t) % period !== 0 || hand !== first.hand);
+        // Mark the later throws of this ball, so that it is not counted as a new one.
+        for (var k = 0; k < 20; k++) {
+          flights.forEach(function (f) { seen[f.start + k * (at - t) + f.from] = true; });
+        }
+        balls.push({ first: t, loop: at - t, flights: flights, colour: colours[balls.length] });
+      });
+    }
+
+    var longest = 0;
+    balls.forEach(function (b) {
+      b.flights.forEach(function (f) { longest = Math.max(longest, f.n - holdAfter(f.n)); });
+    });
+
+    // Every hand catches, dips while it holds the ball, throws, and moves back to catch the next one.
+    function carry(fromX, toX, u) {
+      return { x: mix(fromX, toX, ease(u)), y: HAND_Y + 16 * Math.sin(Math.PI * u) };
+    }
+    function ballAt(ball, now) {
+      var t = (((now - ball.first) % ball.loop) + ball.loop) % ball.loop + ball.first;
+      var f = ball.flights.filter(function (g) { return t >= g.start && t < g.start + g.n; })[0];
+      var air = f.n - holdAfter(f.n), u = (t - f.start) / air;
+      var landing = catchX(f.from, f.to, f.n);
+      if (u >= 1) return carry(landing, throwX(f.to), (t - f.start - air) / (f.n - air));
+      return {
+        x: mix(throwX(f.from), landing, u),
+        y: HAND_Y - PEAK * Math.pow(air / longest, 2) * 4 * u * (1 - u)
+      };
+    }
+    // Where each hand is: with its ball, or on its way to the next catch.
+    var catches = { L: [], R: [] };
+    balls.forEach(function (b) {
+      b.flights.forEach(function (f) {
+        catches[f.to].push({ x: catchX(f.from, f.to, f.n), at: f.start + f.n - holdAfter(f.n), out: f.start + f.n, loop: b.loop });
+      });
+    });
+    function handAt(hand, now) {
+      var next = null, wait = Infinity;
+      for (var i = 0; i < catches[hand].length; i++) {
+        var c = catches[hand][i], hold = c.out - c.at;
+        var since = (((now - c.at) % c.loop) + c.loop) % c.loop;
+        if (since < hold) return carry(c.x, throwX(hand), since / hold);
+        if (c.loop - since < wait) { wait = c.loop - since; next = c; }
+      }
+      var gap = 2 - (next.out - next.at);
+      return { x: mix(next.x, throwX(hand), ease(Math.min(1, wait / gap))), y: HAND_Y };
+    }
+
+    var svg = make('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': data.label }, document.createDocumentFragment());
+    figure.insertBefore(svg, figure.firstChild);
+    var hands = ['L', 'R'].map(function (h) {
+      make('text', { x: x(h, 'in') / 2 + x(h, 'out') / 2, y: H - 4, 'text-anchor': 'middle', 'font-size': 13, fill: 'currentColor' }, svg)
+        .textContent = h === 'L' ? 'left hand' : 'right hand';
+      return { hand: h, el: make('path', { d: 'M-17 3 Q0 22 17 3', fill: 'none', stroke: 'currentColor', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg) };
+    });
+    balls.forEach(function (b) { b.el = make('circle', { r: 10, fill: COLOURS[b.colour] }, svg); });
+
+    function draw(now) {
+      hands.forEach(function (h) {
+        var p = handAt(h.hand, now);
+        h.el.setAttribute('transform', 'translate(' + p.x.toFixed(2) + ' ' + p.y.toFixed(2) + ')');
+      });
+      balls.forEach(function (b) {
+        var p = ballAt(b, now);
+        b.el.setAttribute('cx', p.x.toFixed(2));
+        b.el.setAttribute('cy', p.y.toFixed(2));
+      });
+    }
+
+    var clock = 0.4, last = null, playing = !still, visible = true, frame = null;
+    function tick(ms) {
+      // Long gaps, such as a hidden tab, do not make the balls jump.
+      if (last !== null) clock += Math.min(0.1, (ms - last) / 1000) / beat;
+      last = ms;
+      draw(clock);
+      frame = requestAnimationFrame(tick);
+    }
+    function update() {
+      var run = playing && visible;
+      if (run && frame === null) { last = null; frame = requestAnimationFrame(tick); }
+      if (!run && frame !== null) { cancelAnimationFrame(frame); frame = null; }
+      button.textContent = playing ? 'Pause' : 'Play';
+    }
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.addEventListener('click', function () { playing = !playing; update(); });
+    figure.insertBefore(button, svg.nextSibling);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[entries.length - 1].isIntersecting;
+        update();
+      }).observe(figure);
+    }
+    draw(clock);
+    update();
+  }
+
+  function startAll() { document.querySelectorAll('figure.juggle').forEach(start); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startAll);
+  else startAll();
+})();
+</script>
+<!--kg-card-end: html-->
 
 In fact, with the invention of siteswap jugglers have become very prolific in their inventions.
 The page of [animated juggling demos](https://tgworkshop.me.uk/bookdemos/juggling/) also has other examples of patterns developed since siteswap became well-known.
