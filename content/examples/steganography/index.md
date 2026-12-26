@@ -1,7 +1,7 @@
 ---
 title: Steganography
 status: published
-excerpt: "How to hide a date in a scarf, and what makes a good notation for messages that nobody is supposed to notice."
+excerpt: "Most notations try to make their meaning plain. Here the meaning has to go unnoticed by everyone except the person it is for."
 feature_image: ./hero.png
 feature_image_alt: "A knitting chart in which a few purl stitches spell out the first letters of a hidden message"
 ---

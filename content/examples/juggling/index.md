@@ -1,7 +1,7 @@
 ---
 title: Juggling Notations
 status: published
-excerpt: "In under a decade, juggling notation went from something like sheet music to a single number, and jugglers used it to find new tricks."
+excerpt: "The more abstract the notation became, the more jugglers could do with it. Once a pattern was just a few numbers, they could work out new tricks on paper."
 feature_image: ./hero.png
 feature_image_alt: "The same three-ball pattern shown three ways: balls in the air, a ladder diagram, and the number 3"
 ---
