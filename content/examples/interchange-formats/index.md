@@ -1,6 +1,9 @@
 ---
 title: "Interchange Formats: Competition and Repurposing"
-status: draft
+status: published
+excerpt: "Notations that live between other notations, and get repurposed in ways nobody anticipated."
+feature_image: ./hero.png
+feature_image_alt: "One small table of crumpets and jam, and the same table written out as CSV, as JSON and as XML"
 ---
 
 A lingua franca, as we all know, is a simplified language used as a medium for barter and other exchanges.
@@ -23,8 +26,8 @@ In this essay we shall skim over some examples, including the CSV format already
 Like other notations, these interchange formats are subject to pressures from their surroundings, and their evolution has often been influenced by pressures from one or both of the formats that they bridge between.
 Like lingua francas, interchange formats exist in the spaces where one political entity meets another, and the comparison goes deeper.
 Below the atlas’s apparently well-ordered maps of ‘states’ lies much seething: tradition, pride, prestige, class, greed, power-hunger, repression, resentment, hatred, envy, nostalgia – all these and more stir the politics of language.
-Interchange notations have some similarities with that turbulent world, because they are to be found in the spaces between proprietary notations: the proprietors of ecosystem X might not want to make it easy for customers to to move to Y, and have been known to steps which at least on the face of things are intended to thwart such moves.
-But we shall consign those manoeuvrings to an essay which I’m still hoping we can write on notational economics.
+Interchange notations have some similarities with that turbulent world, because they are to be found in the spaces between proprietary notations: the proprietors of ecosystem X might not want to make it easy for customers to move to Y, and have been known to take steps which at least on the face of things are intended to thwart such moves.
+But we shall leave those manoeuvrings aside here.
 
 ## Interchanging numbers: CSV, a grassroots format
 
@@ -32,33 +35,34 @@ But we shall consign those manoeuvrings to an essay which I’m still hoping we 
 
 Way back when, before personal computers, data entry to those colossal mainframes used punched cards; and the format required the data to be placed in exactly specified locations (‘fields’).
 One group of columns, for example, might be used for the date.
-(Programs were also entered on punched cards but it’s the data entry that ‘s relevant here.)
-Such a notation is highly pedantic and error-prone – it was easy to enter the date into not quite the right group of columns; and the the result would be gibberish.
+(Programs were also entered on punched cards but it’s the data entry that’s relevant here.)
+Such a notation is highly pedantic and [error-prone](/cards/c4-error-proneness/) – it was easy to enter the date into not quite the right group of columns; and the result would be gibberish.
 
 | 2 | 3 | 4 | 5 | 7 | 6 | 0 | 2 | 0 | 6 | 2 | 2 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 The table above could be interpreted as:
 
-item 234
-
-price £5.76
-
-date 2nd June 1922
+- item 234
+- price £5.76
+- date 2nd June 1922
 
 But if one of the numbers got omitted by mistake (maybe the punched-card operator’s finger mis-hit a key so it didn’t register) the remaining numbers would be in the wrong columns and the data would be corrupt.
 
 The comma-separated field notation addressed the issue by using commas to separate fields, thus:
 
+```
 234, 5.76, 02, 06, 22
+```
 
 Clearly an improvement.
 Successive lines of data are interpreted as successive records.
 Also, some versions allowed a first line to be interpreted as a header record:
 
+```
 item,price,day,month,year
-
-5.76, 02, 06, 22
+234, 5.76, 02, 06, 22
+```
 
 (Notice that the fields do not have to be aligned.)
 
@@ -66,7 +70,9 @@ Problem: what if we want to output a wider range of characters, not just digits 
 The solution: wrap fields that contain commas in quotation marks.
 A list of Shakespeare plays in CSV format might look like this:
 
+```
 Twelfth Night, Hamlet, "Henry IV, Part 1", The Tempest
+```
 
 (If the data also contains quotation marks, there is a special convention for dealing with them.)
 CSV quickly became, and remains, an important and widespread format for exchanging many kinds of data.
@@ -78,15 +84,15 @@ Historically, CSV was not a creation by any particular person or company; it eme
 As a result it has never been successfully codified, although attempts have been made.
 Some versions of CSV are not comma-separated at all, but use tabs or other characters to separate fields.
 Some versions include quotation marks around every field, not just those containing commas.
-Some versions allow a space between consecutive quoted fields,  as in "part 1", "part 2", others don’t.
+Some versions allow a space between consecutive quoted fields, as in "part 1", "part 2", others don’t.
 And so on.
-Wikipedia has this to say:
+When we looked, Wikipedia had this to say:
 
 > The term "CSV" is widely used to refer to a large family of formats that differ in many ways.
 > Some implementations allow or require single or double quotation marks around some or all fields; and some reserve the first record as a header containing a list of field names.
 > The character set being used is undefined .... Other implementation differences include the handling of more commonplace field separators (such as space or semicolon) and newline characters inside text fields.
 >
-> [https://en.wikipedia.org/wiki/Comma-separated_values#Standardization](https://en.wikipedia.org/wiki/Comma-separated_values#Standardization)
+> ([Wikipedia, ‘Comma-separated values’](https://en.wikipedia.org/wiki/Comma-separated_values))
 
 ### CSV’s developments
 
@@ -115,7 +121,7 @@ Date,Time,CO2,Temp,RH
 12-01-2022,11:15,0608,24.3,12
 ```
 
-Figure 128.  A domestic CO2 monitor (left) that generates a CSV file of its sensor data (right)
+Figure 1. A domestic CO2 monitor that generates a CSV file of its sensor data, and part of the file
 
 This rich eco-system, a host of gadgets of different sorts, would be impossible without an interchange format that is independent of any particular device – and indeed, is human-readable, and therefore can be used with no device at all if needs be.
 We shall see this pattern repeated.
@@ -127,14 +133,14 @@ We shall see this pattern repeated.
 In early-ish days (the 1980s) computers, word processing programs, image processing programs and various types of printer made up a patchwork landscape, the more so as affordable home printers were usually dot matrix ones while high quality printers used very expensive laser technology.
 What were called phototypesetting or prepress systems were the norm; extremely expensive systems that required users to be trained to work them, and that were ‘closed’ – everything in a system came from the same manufacturer, so that users couldn’t incrementally upgrade, making it nearly impossible to change from one system to another except at very high cost.
 
-Printing high-quality images lay outside the ambit of amateur computer users, so producing a document with high-quality illustrations was a a bit more of an adventure then than now.
+Printing high-quality images lay outside the ambit of amateur computer users, so producing a document with high-quality illustrations was a bit more of an adventure then than now.
 PostScript changed that.
-Arriving at the same time that affordable laser printers became available, PostScript made it possible to create high-resolution images, as sharp sharp could be, from ordinary personal computers.
+Arriving at the same time that affordable laser printers became available, PostScript made it possible to create high-resolution images, as sharp as sharp could be, from ordinary personal computers.
 A PostScript version of an image moves the ‘pen’ to the right place and then makes a mark or draws a line, and with a high-resolution printer nothing more is needed.
 In this way the computer generated a ‘page description’ and it was up to the printer to interpret that properly – in other words, this was another device-independent format.
 More accurately, PostScript was device-independent *as long as* the target device could interpret a PostScript file.
-Some computing power had to be built into the printer or other device, therefore, so that a PostScript file could be interpreted according the printer’s resolution, whether coarse or fine, and so that the PotsScript commands could be interpreted.
-(It has been said that in early days, PostScript-capable printers were more powerful than the computers they were attached to).
+Some computing power had to be built into the printer or other device, therefore, so that a PostScript file could be interpreted according to the printer’s resolution, whether coarse or fine, and so that the PostScript commands could be interpreted.
+(It has been said that in early days, PostScript-capable printers were more powerful than the computers they were attached to.)
 
 At the very simplest level, a PostScript program looks like this:
 
@@ -142,17 +148,15 @@ At the very simplest level, a PostScript program looks like this:
 newpath
 144 144 moveto
 288 288 lineto
+stroke
 ```
 
-| stroke | ![A page with one diagonal line](./postscript-line.png) |
-| --- | --- |
-
-Figure 129.  A very simple PostScript program (left), and the resulting page (right). Notice that PostScript programs describe a complete page.
+<figure><img src="./postscript-line.png" alt="A page with one diagonal line"><figcaption>Figure 2. A very simple PostScript program, and the resulting page. Notice that PostScript programs describe a complete page</figcaption></figure>
 
 What do those commands mean?
-The newpath command, which obviously starts a new path, is rather like picking up a pen to start drawing.
-The next command, moveto, is like holding your pen over a particular spot on the paper; then you add a line to your path with the lineto command.
-To make the path visible you use the stroke command.
+The `newpath` command, which obviously starts a new path, is rather like picking up a pen to start drawing.
+The next command, `moveto`, is like holding your pen over a particular spot on the paper; then you add a line to your path with the `lineto` command.
+To make the path visible you use the `stroke` command.
 PostScript notation is a sort of programming language, in fact a very powerful one, but we shan’t go into it beyond a very simple level.
 Here’s one more example, showing how text can be created.
 
@@ -160,15 +164,13 @@ Here’s one more example, showing how text can be created.
 /Palatino-Roman 40 selectfont
 200 400 moveto
 (Hello, World!) show
+showpage
 ```
 
-| showpage | ![A page with the words Hello, World!](./postscript-text.png) |
-| --- | --- |
+<figure><img src="./postscript-text.png" alt="A page with the words Hello, World!"><figcaption>Figure 3. A PostScript program that prints some text, and the resulting page</figcaption></figure>
 
-Figure 130.   bbb
-
-As a notation, PostScript has much to recommend it: no hidden dependencies, very little premature commitment, no hard mental operations for simple cases, and very good closeness of mapping for maths-based graphs and images.
-If, for instance, you want to construct a nomogram did we keep that bit? then writing a PostScript has much to commend it; the equations required can transferred into Postscript almost trivially, whereas drawing the same image using a standard graphics package and using the mouse to drag lines into the right place is certain to produce small inaccuracies.
+As a notation, PostScript has much to recommend it: no [hidden dependencies](/cards/u4-hidden-dependencies/), very little [premature commitment](/cards/c5-premature-commitment/), no [hard mental operations](/cards/u3-hard-mental-operations/) for simple cases, and very good [closeness of mapping](/cards/u2-closeness-of-mapping/) for maths-based graphs and images.
+If, for instance, you want to construct a nomogram (a chart for doing calculations with a ruler), then writing PostScript has much to commend it; the equations required can be transferred into PostScript almost trivially, whereas drawing the same image using a standard graphics package and using the mouse to drag lines into the right place is certain to produce small inaccuracies.
 
 ### Developments in PostScript and PDF
 
@@ -182,15 +184,15 @@ No more sending off text and graphics to a commercial enterprise to be printed, 
 But take note: PostScript had been repurposed.
 Desktop publishing had not been the intention.
 High-quality image printing had been the intention, but when PDF arrived it became the standard format for creating finished documents for sharing.
-Three important reasons: first, the PDF files could be read on any platform that had a copy of Adobe’s free pdf-reading program; second, when A sent a file to B, B no longer had to have the exact same fonts as A; and third, a PDF file is much harder to rewrite than a standard word-processor file, and therefore less liable inadvertent (or malicious) changes.
+Three important reasons: first, the PDF files could be read on any platform that had a copy of Adobe’s free pdf-reading program; second, when A sent a file to B, B no longer had to have the exact same fonts as A; and third, a PDF file is much harder to rewrite than a standard word-processor file, and therefore less liable to inadvertent (or malicious) changes.
 
 By the same token, a new genre of useful office aids was required, programs that would edit PDF files.
-For a while it was difficult to dit a PDF file at all, then it became possible to do so using rather pricey software, and today there is plenty of reasonably-priced software to edit PDFs in various ways.
+For a while it was difficult to edit a PDF file at all, then it became possible to do so using rather pricey software, and today there is plenty of reasonably-priced software to edit PDFs in various ways.
 PDF has also become useful as more than a format for printing.
 Files can be password-protected and made unprintable and unshareable (or at least, much harder to print or share).
 They can be digitally signed and they can be turned into forms that can be filled online.
 Non-destructive comments, annotations and graphics can be added to existing files.
-And they can even be purposed as a file--exchange format; one way to transfer staff-notation music between incompatible notation editors is to export a score from editor A in PDF and then to use a specialised program to scan the score and convert into the notation used by editor B.
+And they can even be repurposed as a file-exchange format; one way to transfer staff-notation music between incompatible notation editors is to export a score from editor A in PDF and then to use a specialised program to scan the score and convert into the notation used by editor B.
 
 ## Interchanging binary data: XML and JSON
 
@@ -203,7 +205,7 @@ Historically memory was expensive and storage space mattered a lot, so people wh
 This made the files very compact, but it had a few downsides.
 Firstly it was a lot of work, it was easy to make mistakes which meant that people lost their work as the files became corrupted.
 Secondly it’s really hard to write code that reads these super-compact files quickly without making assumptions – and those assumptions often turn into security problems when some unscrupulous person sends you a file that makes the application do things it shouldn’t when loading the file.
-Thirdly and most importantly here - the files are incomprehensible.
+Thirdly and most importantly here, the files are incomprehensible.
 Here’s an example from an image file one of us had lying around:
 
 ```
@@ -214,7 +216,7 @@ Here’s an example from an image file one of us had lying around:
 ??
 ```
 
-Figure 131.  A fragment of an image file, unprocessed
+Figure 4. A fragment of an image file, unprocessed
 
 Not so clear.
 This means that there’s no get-out clause; everything that happens with this data has to happen through a specialised, commercial tool for reading files in that particular format.
@@ -224,7 +226,8 @@ Such ‘data rot’ can happen surprisingly fast.
 One of us has a small collection of interesting-looking files that are only a decade old, but are now unreadable using standard software.
 
 These problems, especially the difficulty of reading and writing data, led to the development of serialisers using standard interchange formats, just as it did in the other contexts described above.
-There were a bunch of these, SGML, ASN1, XML, YAML, JSON etc. Here let’s compare the destiny of two of these, XML and JSON.
+There were a bunch of these, SGML, ASN.1, XML, YAML, JSON etc.
+Here let’s compare the destiny of two of these, XML and JSON.
 
 ### Structure of XML
 
@@ -237,7 +240,7 @@ It ends up looking something like:
 <food>
 <name> crumpets </name>
 <description> English muffin with fluffy holes </description>
-<served colour=”lightbrown”> toasted </served>
+<served colour="lightbrown"> toasted </served>
 <depends_on>
 <OneOf>
 <decoration> butter </decoration>
@@ -248,26 +251,26 @@ It ends up looking something like:
 </menu>
 ```
 
-Figure 132.  An XML descriptin of the data for a toasted crumpet. Will foreign people will know what a crumpet is? Might a more universal object be better?
+Figure 5. An XML description of the data for a toasted crumpet (a small, round, spongy bread, cooked on a griddle, and full of holes for the butter to run into)
 
-This is just about human-readable, but it’s certainly not light and fluffy as crumpets should be;  the format is highly verbose, but it is certainly a lot more comprehensible than the binary format.
-*To write it you typically get yourself a serialiser, add custom logic to each of your objects that talks to the serialiser feed in your objects and get the string out afterwards.* Seems to me this sentence may be hard for some of our readers.
-Me, for example.
+This is just about human-readable, but it’s certainly not light and fluffy as crumpets should be; the format is highly [verbose](/cards/c2-verbosity/), but it is certainly a lot more comprehensible than the binary format.
+You don’t usually write it by hand.
+Instead you use a serialiser: you add some code that tells it how to describe each kind of object in your program, feed in your objects, and get the text out afterwards.
 
 Whilst XML looks pretty similar to HTML, it doesn’t look much like a format that people write when they’re writing other code.
 The definition of the rules of XML is a ‘mere’ 33 pages of techno-legalese; if that seems a lot, compare it to the 155 pages that define SGML.
 Nevertheless the advent of XML was a moment.
-For a year or so in the late nineties it seemed that everyone wanted to define a set of XML tags for their own particular sphere of operations, and it is still very popular in a vey wide variety of contexts; for example, according to W3C (the World Wide Web Consortium):
+For a year or so in the late nineties it seemed that everyone wanted to define a set of XML tags for their own particular sphere of operations, and it is still very popular in a very wide variety of contexts; for example, according to W3C (the World Wide Web Consortium):
 
 > If you double-click an icon on your computer desktop (the icon may well have been drawn with SVG), chances are that an XML message is sent from one component of the desktop to another.
 > If you take your car to be repaired, the engine's computer sends XML to the mechanic's diagnostic systems.
 > It is the age of XML: it is everywhere.
 >
-> [https://www.w3.org/standards/xml/core](https://www.w3.org/standards/xml/core)
+> ([W3C, ‘XML Essentials’, archived in 2022](https://web.archive.org/web/20221129151543/http://www.w3.org/standards/xml/core))
 
 This universality comes from several factors.
 
-- It is extensible, so that an ontology can defined to suit the domain where it’s being used;
+- It is extensible, so that an ontology can be defined to suit the domain where it’s being used;
 - it has the equivalent of device-independence, in that any XML document can be read and processed by any XML tool whatsoever;
 - it is to some degree self-descriptive, because each tag requires a closing tag, meaning that while it might be verbose, it is not very error-prone – slips are easily caught;
 - and it is human-readable, even if laboriously so.
@@ -275,7 +278,7 @@ This universality comes from several factors.
 ### Structure of JSON
 
 JSON takes the opposite approach.
-It’s very similar to the format that is used to declare objects in Javascript, and indeed the acronym stands for JavaScript Object Notation.
+It’s very similar to the format that is used to declare objects in JavaScript, and indeed the acronym stands for JavaScript Object Notation.
 The crumpet above would look something like:
 
 ```
@@ -283,7 +286,7 @@ The crumpet above would look something like:
 "menu" : [ {
 "crumpets" :{
 "description" : "English muffin with fluffy holes",
-"colour: "lightbrown",
+"colour" : "lightbrown",
 "served" : "toasted",
 "with" : [ "butter", "jam" ]
 }
@@ -292,18 +295,19 @@ The crumpet above would look something like:
 ```
 
 Using JSON is even easier than XML; if your data is stored in maps and lists, then typically all you need to do is to call a simple library function.
-(In JavaScript, for example, the call json.stringify(map)converts the data held in map into a simple string.)
+(In JavaScript, for example, the call `JSON.stringify(map)` converts the data held in `map` into a simple string.)
 The definition of the language is just 5 diagrams across 5 pages.
 Like XML, JSON is independent of any programming language and is a common API output in a wide variety of applications.
 One common use of JSON is to exchange data to/from a web server, because when sending data to a web server, the data has to be a string.
 
-JSON is a lot less diffuse than XML, with better perceptual parsing and has lower knock-on viscosity; there isn’t a lot of fixing up to do after every change that gets made.
+JSON is a lot less diffuse than XML, with better perceptual parsing and lower knock-on [viscosity](/cards/c3-viscosity/); there isn’t a lot of fixing up to do after every change that gets made.
 For an initial ‘quick bit of data’ the useful awkwardness of XML isn’t useful enough, so consequently JSON has been repurposed, and been increasingly adopted as a way of quickly loading and saving small bits of data.
-Consequently it has often been used as a way of loading configuration for systems where the user is expected to be a developer. could that be explained slightly?
+Consequently it has often been used as a way of loading configuration for systems where the user is expected to be a developer.
+(‘Configuration’ here means the settings that a program reads when it starts up, which developers often keep in a small file and edit by hand.)
 
 However, this has resulted in a problem: JSON doesn’t support comments.
-According to its creator this is because it was never intended to be a user interface.
-It was ‘just’ supposed to load and store information.
+Its creator, Douglas Crockford, [has explained](https://web.archive.org/web/2015/https://plus.google.com/+DouglasCrockfordEsq/posts/RK8qyGVaGSr) that he took comments out because people were using them to hold instructions for the parser, and that would have stopped different programs from reading the same file in the same way.
+That suits a format that is ‘just’ supposed to load and store information; it is less helpful when people are writing and reading the files themselves.
 
 People obviously don’t leave it there.
 There are a set of ways of smuggling comments into the notation, including preprocessing JSON to remove them, or using special names:
@@ -314,7 +318,7 @@ There are a set of ways of smuggling comments into the notation, including prepr
 "menu" : [ {
 "crumpets" :{
 "description" : "English muffin with fluffy holes",
-"colour: "lightbrown",
+"colour" : "lightbrown",
 "served" : "toasted",
 "with" : [ "butter", "jam" ]
 }
@@ -330,13 +334,13 @@ If you load this into an object, it’ll now have the comment floating around ev
 All the interchange formats we have looked at have been device-independent, which is hardly surprising – an interchange format can only be useful if it can plug into anything that comes its way.
 They have also all been human-readable, at least to a degree.
 We believe that readability is an important feature, allowing far easier debugging.
-In each case the arrival of the interchange format led to greatly increased usage and repurposing to unanticipated types of usage – we have this the ‘flowering’ phase in our essay on ‘ow notations change over time’ XREF.
+In each case the arrival of the interchange format led to greatly increased usage and repurposing to unanticipated types of usage – this is the ‘flowering’ stage of the [lifecycle that we think many notations go through](/case-studies/aerobatics/).
 Their patterns of development exemplify different possible trajectories.
 CSV emerged from widespread practice and is rather messy, leading to small but sometimes crucial differences between versions.
 PostScript was defined by a company, Adobe Systems, and the specification is complete enough to avoid differences of interpretation.
 PDF likewise.
 XML was defined by a committee of the W3C and has worked well, but been too verbose for some purposes.
-JSON was defined by a single individual, but was defined tightly enough to avoid the messiness of CSV – but because secondary notation was overlooked, comment mechanisms have been smuggled in, with the concomitant risk of dialect divergence.
+JSON was defined by a single individual, but was defined tightly enough to avoid the messiness of CSV – but because [secondary notation](/cards/u7-secondary-notation/) was overlooked, comment mechanisms have been smuggled in, with the concomitant risk of dialect divergence.
 
 The JSON story shows how a notation that is designed for one use (storage of data), might have different usability properties when applied to a different context (configuration help).
-The use of the design methods outlined in the book might not be able to predict these changes before they happen, but they might be help you to provide features for coping with the changes (abstraction mechanisms, secondary notation).
+Thinking about the Cognitive Dimensions while designing a notation might not predict these changes before they happen, but it might help you to provide features for coping with the changes (abstraction mechanisms, secondary notation).
