@@ -5,7 +5,7 @@ primary:
   - label: Newsletter
     url: /newsletter/
   - label: Case studies
-    url: /examples/
+    url: /case-studies/
   # Hidden until they have content:
   # - label: Catalog
   #   url: /catalog/
