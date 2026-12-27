@@ -6,9 +6,9 @@ Every push to `main` that changes this folder uploads the theme to Ghost (the **
 
 ## Our changes
 
-- `home.hbs`: homepage with the latest newsletter post (once there is one) and a preview of the cards.
+- `home.hbs`: homepage with the latest newsletter post (once there is one), the three newest case studies (`partials/study-tile.hbs`) and a preview of the cards.
 - `cards.hbs` and `partials/card-tile.hbs`: the cards page, with Activities then Dimensions in separate sections and each card shown whole.
-- `newsletter.hbs`: the newsletter page.
+- `newsletter.hbs` and `case-studies.hbs`: the newsletter and case studies pages.
 - `partials/components/navigation.hbs`: no "Sign in" link; just the Subscribe button.
 - `partials/components/footer.hbs`: site description under the title, no subscribe box, no "Powered by Ghost".
 - `partials/components/cta.hbs`: no in-page subscribe box.

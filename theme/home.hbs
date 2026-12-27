@@ -1,5 +1,5 @@
 {{!< default}}
-{{!-- notations: the homepage. The latest newsletter post (once there is one) and the cards. The site description is in the footer. --}}
+{{!-- notations: the homepage. The latest newsletter post, the newest case studies (once there are any) and the cards. The site description is in the footer. --}}
 
 <main class="gh-main nt-home gh-outer">
     <div class="gh-inner">
@@ -15,6 +15,18 @@
                             <span class="nt-more">Read it {{> "icons/arrow"}}</span>
                         </a>
                     {{/foreach}}
+                </section>
+            {{/if}}
+        {{/get}}
+
+        {{#get "posts" filter="tag:case-study" limit="3" order="published_at desc" as |studies|}}
+            {{#if studies}}
+                <section class="nt-home-section">
+                    <h2 class="nt-section-title is-title"><a href="{{@site.url}}/case-studies/">Case studies</a></h2>
+                    <div class="nt-study-grid">
+                        {{#foreach studies}}{{> "study-tile"}}{{/foreach}}
+                    </div>
+                    <a class="nt-more" href="{{@site.url}}/case-studies/">See all the case studies {{> "icons/arrow"}}</a>
                 </section>
             {{/if}}
         {{/get}}
