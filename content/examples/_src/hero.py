@@ -79,7 +79,60 @@ def knit():
         if i<3: b+=P(f'M1060 {y-34}V{y+34}',UN,6)+T(1180,y+32,92,l,UN)
         else: b+=P(f'M1060 {y-34}V{y+34}',FAINT,6)+P(f'M1158 {y}H1202',FAINT,8)
     return f'<g transform="translate(120 0)">{b}</g>'
-DRAW={'aerobatics':aero,'causal-loop-diagrams':cld,'heraldic-blazonry':herald,'juggling':juggle,'steganography':knit}
+def digits():
+    b='';good='9781781574041';bad='9781781754041';x=lambda i:128+i*112
+    for i,(g,z) in enumerate(zip(good,bad)):
+        sw=i in(7,8);last=i==12
+        if last: b+=f'<rect x="{x(i)-50}" y="190" width="100" height="150" rx="14" fill="{AC}"/><rect x="{x(i)-50}" y="570" width="100" height="150" rx="14" fill="{CH}"/>'
+        b+=T(x(i),308,120,g,'#fff' if last else NO if sw else INK)+T(x(i),688,120,z,'#fff' if last else NO if sw else INK)
+        if not sw and not last: b+=P(f'M{x(i)} 360V545',FAINT,5)
+    b+=P(f'M{x(7)} 360C{x(7)} 450 {x(8)} 450 {x(8)} 545M{x(8)} 360C{x(8)} 450 {x(7)} 450 {x(7)} 545',NO,9)
+    k=x(12); return b+P(f'M{k-24} 130l16 18l34 -40',AC,11)+P(f'M{k-20} 770l40 40m0 -40l-40 40',CH,11)
+def strata():
+    A,B_,Z=SE,'#e2b33c','#8d8a84'
+    b='<clipPath id="mp"><rect x="200" y="70" width="1200" height="400" rx="6"/></clipPath><g clip-path="url(#mp)">'
+    b+=f'<rect x="200" y="70" width="1200" height="400" fill="{B_}"/><path d="M200 70H470C530 170 440 210 500 270C540 330 470 400 520 470H200Z" fill="{Z}"/>'
+    b+=f'<ellipse cx="730" cy="270" rx="90" ry="70" fill="{A}"/><path d="M1400 110C1240 90 1010 170 980 270C960 370 1110 440 1220 430C1300 425 1330 400 1400 400Z" fill="{A}"/></g>'
+    b+=P('M200 270H1400',INK,5,'stroke-dasharray="4 18"')
+    prof='M200 735C260 755 330 760 380 745C440 728 470 735 500 725C560 700 590 640 640 610C700 585 770 585 820 610C870 650 920 650 980 610C1060 545 1160 520 1230 525C1300 530 1350 540 1400 555V840H200Z'
+    b+=f'<clipPath id="pr"><path d="{prof}"/></clipPath><g clip-path="url(#pr)"><rect x="200" y="480" width="1200" height="130" fill="{A}"/><rect x="200" y="610" width="1200" height="115" fill="{B_}"/><rect x="200" y="725" width="1200" height="120" fill="{Z}"/></g>'
+    b+=P('M500 270V725M640 270V610M820 270V610M980 270V610',INK,3,'stroke-dasharray="2 12"')+P(prof,INK,7)+f'<rect x="200" y="70" width="1200" height="400" rx="6" fill="none" stroke="{INK}" stroke-width="7"/>'
+    return b+T(150,288,56,'A')+T(1450,288,56,'B')
+def formats():
+    b='';rows=(('item','price'),('crumpet','2'),('jam','5'))
+    for r,(u,v) in enumerate(rows):
+        y=60+r*82
+        b+=f'<rect x="530" y="{y}" width="340" height="82" fill="{LIGHT if r==0 else '#fff'}" stroke="{INK}" stroke-width="4"/><rect x="870" y="{y}" width="200" height="82" fill="{LIGHT if r==0 else '#fff'}" stroke="{INK}" stroke-width="4"/>'+T(700,y+56,44,u)+T(970,y+56,44,v)
+    b+=P('M700 330C700 390 270 350 270 425M800 330V425M900 330C900 390 1310 350 1310 425',FAINT,6)
+    def code(x,s,lines,c):
+        o=''
+        for i,l in enumerate(lines):
+            t=''.join(f'<tspan fill="{INK if k%2 else c}">{w.replace('&','&amp;').replace('<','&lt;')}</tspan>' for k,w in enumerate(l.split('|')))
+            o+=f'<text x="{x}" y="{500+i*58}" font-size="{s}" font-family="M" xml:space="preserve">{t}</text>'
+        return o
+    b+=code(150,38,('|item|,|price','|crumpet|,|2','|jam|,|5'),CH)
+    b+=code(500,38,('[ {"|item|": "|crumpet|",','    "|price|": |2|},','  {"|item|": "|jam|",','    "|price|": |5|} ]'),UN)
+    b+=code(1110,38,('<|item|>|crumpet','  <|price|>|2|</|price|>','</|item|>','<|item|>|jam','  <|price|>|5|</|price|>','</|item|>'),SE)
+    return b
+def shorthand():
+    b=''
+    for y,t in((230,'be'),(490,'by'),(750,'but')):
+        b+=T(330,y+45,190,t)+P(f'M520 {y}C760 {y} 780 450 960 450',FAINT,7)
+    return b+head(1000,450,0,FAINT,24)+P('M1330 150C1160 330 1100 540 1150 760',CH,20)
+def sheet():
+    b='';cw,rh,x0,y0=250,104,190,110
+    for c in range(5): b+=f'<rect x="{x0+c*cw}" y="{y0-64}" width="{cw}" height="64" fill="{LIGHT}"/>'+T(x0+c*cw+cw/2,y0-18,36,'ABCDE'[c],MUTED)
+    for r in range(7): b+=f'<rect x="{x0-90}" y="{y0+r*rh}" width="90" height="{rh}" fill="{LIGHT}"/>'+T(x0-45,y0+r*rh+66,36,r+1,MUTED)
+    b+=''.join(P(f'M{x0+c*cw} {y0-64}V{y0+7*rh}',FAINT,3) for c in range(6))+''.join(P(f'M{x0-90} {y0+r*rh}H{x0+5*cw}',FAINT,3) for r in range(8))
+    cols=((12,7,31,4,18,9,26),(3,14,8,21,5,46,11),(40,2,17,33,6,25,13),(5,19,28,1,37,10,22),(16,8,3,24,15,30,9))
+    for c,col in enumerate(cols):
+        for r,v in enumerate(col):
+            if (c,r)!=(1,5): b+=T(x0+(c+1)*cw-28,y0+r*rh+70,50,v,INK if c==1 and 1<=r<=3 else '#a3a09a',a='end')
+    b+=f'<rect x="{x0+cw+5}" y="{y0+rh+5}" width="{cw-10}" height="{3*rh-10}" rx="8" fill="{SE}" fill-opacity=".1" stroke="{SE}" stroke-width="9"/>'
+    b+=P(f'M{x0+cw*1.3} {y0+4*rh+6}V{y0+5*rh-26}',SE,9)+head(x0+cw*1.3,y0+5*rh-6,90,SE,20)
+    b+=f'<rect x="{x0+cw}" y="{y0+5*rh}" width="{cw*2}" height="{rh}" fill="#fff" stroke="{CH}" stroke-width="10"/>'
+    return b+T(x0+cw+26,y0+5*rh+70,52,'=SUM(',CH,'start')+T(x0+cw+182,y0+5*rh+70,52,'B2:B4',SE,'start')+T(x0+cw+338,y0+5*rh+70,52,')',CH,'start')
+DRAW={'codings':digits,'geology':strata,'interchange-formats':formats,'shorthands':shorthand,'spreadsheets':sheet,'aerobatics':aero,'causal-loop-diagrams':cld,'heraldic-blazonry':herald,'juggling':juggle,'steganography':knit}
 CSS=f"<meta charset=utf-8><style>@font-face{{font-family:M;src:url('{(FONTS/'Mono.woff2').as_uri()}')}}@font-face{{font-family:I;src:url('{(FONTS/'Inter-Medium.woff2').as_uri()}')}}body{{margin:0}}</style>"
 for slug in sys.argv[1:] or DRAW:
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
