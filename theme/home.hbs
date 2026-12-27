@@ -1,49 +1,88 @@
 {{!< default}}
-{{!-- notations: the homepage. The latest newsletter post, the newest case studies (once there are any) and the cards. The site description is in the footer. --}}
+{{!-- notations: the homepage, "marked up" by hand in red. Each red note is a Cognitive Dimension and links to its card.
+     In order: the title, the latest newsletter post, the newest case studies (once there are any), the cards, and the skill for agents.
+     The site description is in the footer. Styles are under "Homepage" in assets/css/notations.css. --}}
 
-<main class="gh-main nt-home gh-outer">
-    <div class="gh-inner">
+<main class="gh-main nt-home">
 
-        {{#get "posts" filter="tag:newsletter" limit="1" as |latest|}}
-            {{#if latest}}
-                <section class="nt-home-section">
-                    <h2 class="nt-section-title is-title"><a href="{{@site.url}}/newsletter/">From the newsletter</a></h2>
-                    {{#foreach latest}}
-                        <a class="nt-home-post" href="{{url}}">
-                            <h3 class="nt-home-post-title is-title">{{title}}</h3>
-                            {{#if custom_excerpt}}<p class="nt-home-post-excerpt is-body">{{custom_excerpt}}</p>{{else}}{{#if excerpt}}<p class="nt-home-post-excerpt is-body">{{excerpt words="40"}}</p>{{/if}}{{/if}}
-                            <span class="nt-more">Read it {{> "icons/arrow"}}</span>
-                        </a>
-                    {{/foreach}}
-                </section>
-            {{/if}}
-        {{/get}}
+    <section class="nt-band nt-hero">
+        <div class="nt-hero-marks">
+            {{!-- Written out rather than taken from the site title, so that two of its words can carry marks. --}}
+            <h1 class="nt-hero-title">
+                <span class="nt-hero-line">The <span class="nt-marked">Life<svg class="nt-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 10C55 -4 98 8 99 48C100 88 60 99 38 96C8 92 -2 66 3 42C8 18 34 4 70 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span></span>
+                <span class="nt-hero-line">and Times</span>
+                <span class="nt-hero-line">of <span class="nt-marked">Notations<svg class="nt-wave nt-wide-only" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8q8 -10 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span></span>
+            </h1>
+            {{!-- Arrows: from Secondary notation to "Life", then from Discriminability to "Life" and to "Notations". --}}
+            <svg class="nt-hero-arrows nt-wide-only" viewBox="0 0 760 340" aria-hidden="true"><path d="M442 36C424 30 406 36 390 50M390 50l17 -2M390 50l5 -15M518 172C490 136 430 108 382 94M382 94l18 -4M382 94l12 14M604 206C650 244 630 312 562 320M562 320l15 -11M562 320l17 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+            <a class="nt-note nt-note-secondary" href="{{@site.url}}/cards/u7-secondary-notation/">Extra meaning outside the formal syntax<br><span class="nt-note-name">Secondary notation</span></a>
+            <a class="nt-note nt-note-discriminability nt-wide-only" href="{{@site.url}}/cards/s1-discriminability/">Can you tell the symbols apart?<br><span class="nt-note-name">Discriminability</span></a>
+        </div>
+    </section>
 
-        {{#get "posts" filter="tag:case-study" limit="3" order="published_at desc" as |studies|}}
-            {{#if studies}}
-                <section class="nt-home-section">
-                    <h2 class="nt-section-title is-title"><a href="{{@site.url}}/case-studies/">Case studies</a></h2>
-                    <div class="nt-study-grid">
-                        {{#foreach studies}}{{> "study-tile"}}{{/foreach}}
+    {{#get "posts" filter="tag:newsletter" limit="1" as |latest|}}
+        {{#if latest}}
+            <section class="nt-band nt-band-tint nt-annotated">
+                {{#foreach latest}}
+                    <a class="nt-home-post" href="{{url}}">
+                        <span class="nt-home-kicker">From the newsletter</span>
+                        <h2 class="nt-home-post-title">{{title}}</h2>
+                        {{!-- The post's own excerpt would show under its title, so a post can use its meta description here instead. --}}
+                        {{#if custom_excerpt}}<p class="nt-home-text">{{custom_excerpt}}</p>{{else if meta_description}}<p class="nt-home-text">{{meta_description}}</p>{{else}}<p class="nt-home-text">{{excerpt words="40"}}</p>{{/if}}
+                    </a>
+                {{/foreach}}
+                <div class="nt-annotation">
+                    <svg class="nt-arrow nt-arrow-up nt-wide-only" viewBox="0 0 182 52" aria-hidden="true"><path d="M178 42C128 51 48 46 6 6M6 6l27 3M6 6l10 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+                    <a class="nt-note" href="{{@site.url}}/cards/c2-verbosity/">Succinctness of language, quickness of symbol-shapes<br><span class="nt-note-name">Verbosity</span></a>
+                </div>
+            </section>
+        {{/if}}
+    {{/get}}
+
+    {{#get "posts" filter="tag:case-study" limit="5" order="published_at desc" as |studies|}}
+        {{#if studies}}
+            <section class="nt-band">
+                <div class="nt-home-heading">
+                    <h2 class="nt-home-title">Case studies</h2>
+                    <div class="nt-annotation nt-wide-only">
+                        <svg class="nt-arrow nt-arrow-flat" viewBox="0 0 92 28" aria-hidden="true"><path d="M88 5C62 3 34 13 6 19M6 19l14 -13M6 19l18 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+                        <a class="nt-note" href="{{@site.url}}/cards/s5-c8-juxtaposability/">Can I put related things side by side?<br><span class="nt-note-name">Juxtaposability</span></a>
                     </div>
-                    <a class="nt-more" href="{{@site.url}}/case-studies/">See all the case studies {{> "icons/arrow"}}</a>
-                </section>
-            {{/if}}
-        {{/get}}
+                </div>
+                <div class="nt-study-grid">
+                    {{#foreach studies}}{{> "study-tile"}}{{/foreach}}
+                    <div class="nt-study-more">
+                        <a class="nt-note" href="{{@site.url}}/cards/u5-partitionability/">Can I understand something bit by bit?<br><span class="nt-note-name">Partitionability</span></a>
+                        <a class="nt-home-link" href="{{@site.url}}/case-studies/">See all the case studies</a>
+                    </div>
+                </div>
+            </section>
+        {{/if}}
+    {{/get}}
 
-        <section class="nt-home-section">
-            <h2 class="nt-section-title is-title"><a href="{{@site.url}}/cards/">The Cognitive Dimensions cards</a></h2>
-            <p class="nt-home-section-intro is-body">A deck of cards for thinking about notations: the properties that make them easy or hard to use, and the activities people use them for.</p>
-            <div class="nt-card-grid nt-card-grid-preview">
-                {{!-- notations: a hand-picked selection, in this order. Change the slugs to change the cards. --}}
-                {{#get "posts" filter="slug:a1-search" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
-                {{#get "posts" filter="slug:a2-comparison" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
-                {{#get "posts" filter="slug:s4-visibility" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
-                {{#get "posts" filter="slug:u2-closeness-of-mapping" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
-                {{#get "posts" filter="slug:c3-viscosity" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
-            </div>
-            <a class="nt-more" href="{{@site.url}}/cards/">See all the cards {{> "icons/arrow"}}</a>
-        </section>
+    <section class="nt-band nt-band-red">
+        <h2 class="nt-home-title">The Cognitive Dimensions cards</h2>
+        <p class="nt-home-text">A deck of cards for thinking about notations: the properties that make them easy or hard to use, and the activities people use them for.</p>
+        <div class="nt-card-grid nt-card-grid-preview">
+            {{!-- notations: a hand-picked selection, in this order. Change the slugs to change the cards. --}}
+            {{#get "posts" filter="slug:u7-secondary-notation" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
+            {{#get "posts" filter="slug:c2-verbosity" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
+            {{#get "posts" filter="slug:s1-discriminability" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
+            {{#get "posts" filter="slug:c3-viscosity" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
+            {{#get "posts" filter="slug:s5-c8-juxtaposability" limit="1"}}{{#foreach posts}}{{> "card-tile"}}{{/foreach}}{{/get}}
+        </div>
+        <a class="nt-home-link" href="{{@site.url}}/cards/">See all the cards</a>
+    </section>
 
-    </div>
+    <section class="nt-band nt-band-tint nt-annotated">
+        <div>
+            <h2 class="nt-home-title">For agents</h2>
+            <p class="nt-home-text">A skill that teaches Claude and other AI agents to critique and design notations with the Cognitive Dimensions.</p>
+            <a class="nt-home-link" href="{{@site.url}}/for-agents/">Get the skill</a>
+        </div>
+        <div class="nt-annotation">
+            <span class="nt-circled"><a class="nt-note" href="{{@site.url}}/cards/c3-viscosity/">How resistant<br>to change is it?<br><span class="nt-note-name">Viscosity</span></a><svg class="nt-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 10C55 -4 98 8 99 48C100 88 60 99 38 96C8 92 -2 66 3 42C8 18 34 4 70 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>
+        </div>
+    </section>
+
 </main>
