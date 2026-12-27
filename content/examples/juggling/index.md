@@ -232,7 +232,7 @@ The patterns are short enough that [transcription](/cards/a3-transcription/) is 
 Finally, [exploratory design](/cards/a6-exploratory-design/) turns out to be surprisingly well supported by siteswap notation, and for working jugglers, that is the important property: siteswap facilitates reasoning about juggling patterns.
 Ben Beever says that “its discovery made the number of known (practical) juggling patterns increase about ten-fold overnight”, which is quite remarkable given that juggling has been a well-known practice for many thousands of years.
 Beever shows how new juggling patterns can easily be developed using siteswap.
-The easiest way is to start with an existing valid sequence of numbers for a pattern, and then generate a new pattern by simple changes – for example, if the sequence abc is a valid siteswap pattern, and b and c are the same or differ by a multiple of 3, such as 663, then the sequence a(b+1)(c-1) is also a valid pattern, eg 672.
+The easiest way is to start with an existing valid sequence of numbers for a pattern, and then generate a new pattern by simple changes – for example, if the sequence abc is a valid siteswap pattern, such as 663, then the sequence a(c+1)(b-1) is also a valid pattern, eg 645.
 He gives several more ways, some of which allow patterns to be designed to exhibit particular features.
 Here is an impressive five ball display, unusual because one ball, the red one, is never properly thrown, but merely passed from hand to hand to increase the éclat.
 The other balls need to be thrown extra high to allow time for the pass: [Five-ball display](https://tgworkshop.me.uk/bookdemos/juggling/%288,2x%29%2A-5ball.html)
