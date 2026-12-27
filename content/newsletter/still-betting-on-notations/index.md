@@ -70,7 +70,7 @@ However, it’s still a niche activity – there aren’t all that many people w
 
 In practical terms, one immediate way to use Cognitive Dimensions at the moment is to load the definitions of the dimensions into an agent as a [skill](/for-agents/), and then use it to critique a proposed design as well as ask for improvements to the design.
 
-<figure><img src="./cd-critique-yarn-marks.png" alt="A chat with Claude. Asked to critique and compare four designs using cognitive dimensions, Claude frames the users, environment and ranked activities, and concludes that Round has the highest Discriminability and Borders the highest Closeness of mapping."><figcaption>Cognitive Dimensions being used to enable a succinct evaluation of four designs for describing yarns</figcaption></figure>
+<figure><img src="./cd-critique-yarn-marks.png" alt="A chat with Claude. Asked to critique and compare four designs using Cognitive Dimensions, Claude frames the users, environment and ranked activities, and concludes that Round has the highest Discriminability and Borders the highest Closeness of mapping."><figcaption>Cognitive Dimensions being used to enable a succinct evaluation of four designs for describing yarns</figcaption></figure>
 
 Another would be to provide a draft of a notation and ask an agent to draw on the repository of experience to suggest what the longer-term consequences of the decisions might be, for example:
 

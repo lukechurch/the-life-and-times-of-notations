@@ -32,11 +32,18 @@ To check your files locally before pushing: `npm install` then `npm run check`.
 
 ## Sending a newsletter
 
-Pushing to `main` never emails anyone. To email a newsletter post:
+Pushing to `main` never emails anyone. Newsletter posts (`email: true`) go into Ghost as drafts, and someone publishes them by hand:
 
-1. Give it `email: true` and merge it. It goes into Ghost as a draft, not yet public.
-2. In GitHub, go to **Actions → Send newsletter → Run workflow**. Enter the slug, choose mode **test**, and give your address to receive a test email.
-3. Run it again with mode **send**. This publishes the post and emails it to members.
+1. Give the post `email: true` and merge it. It goes into Ghost as a draft, not yet public.
+2. The sync run lists it under **Waiting for you to publish in Ghost**, with a link straight to the post in Ghost's editor.
+3. Open the link, check the post, and click **Publish** in Ghost (choosing whether to email it there).
+
+The next sync sees that the post was published in Ghost and accepts it; it isn't treated as an edit made in Ghost. Edits made in Ghost after publishing still are.
+
+To send from GitHub instead (only while the post is still a draft):
+
+1. In GitHub, go to **Actions → Send newsletter → Run workflow**. Enter the slug, choose mode **test**, and give your address to receive a test email.
+2. Run it again with mode **send**. This publishes the post and emails it to members.
 
 The workflow refuses anything outside `content/newsletter/`, anything already published or emailed, and anything whose Ghost copy doesn't match the repo. Ghost never emails the same post twice.
 
