@@ -21,6 +21,8 @@ const MANAGED_TAG = 'hash-github';
 const DRIFT_GRACE_MS = 2 * 60 * 1000;
 
 const report = [];
+// Newsletter drafts waiting for someone to publish them by hand in Ghost.
+const waiting = [];
 const errors = [];
 const log = (line) => {
   report.push(line);
@@ -31,6 +33,17 @@ function readMarker(item) {
   const m = /<!-- ghost-sync (.*?) -->/.exec(item?.codeinjection_head || '');
   if (!m) return null;
   return Object.fromEntries(m[1].split(' ').map((kv) => kv.split('=')));
+}
+
+// Ghost Admin's editor for a post: where the Publish button is.
+function editorUrl(id) {
+  return `${(process.env.GHOST_API_URL || '').replace(/\/+$/, '')}/ghost/#/editor/post/${id}`;
+}
+
+// A held newsletter post that someone published by hand in Ghost, with no edit after the publish.
+function publishedByHand(it, existing) {
+  if (it.fm.email !== true || existing.status !== 'published' || !existing.published_at) return false;
+  return Math.abs(new Date(existing.updated_at) - new Date(existing.published_at)) <= DRIFT_GRACE_MS;
 }
 
 function marker(it) {
@@ -66,7 +79,8 @@ async function buildPayload(ghost, it, existing) {
     html += `\n<p class="pdf-download"><a href="${urls.get(fm.pdf)}">${it.pdfLabel}</a></p>`;
   }
 
-  // Newsletter posts marked email: true stay drafts until someone runs "Send newsletter".
+  // Newsletter posts marked email: true stay drafts until someone publishes them by hand in Ghost
+  // (or runs "Send newsletter"). Once published in Ghost, they stay published.
   let status = it.status;
   let held = false;
   if (fm.email === true && status === 'published' && existing?.status !== 'published') {
@@ -117,21 +131,38 @@ async function syncItems(ghost) {
           }
           const m = readMarker(existing);
           if (managed && m) {
-            const drift = new Date(existing.updated_at) - new Date(m.synced) > DRIFT_GRACE_MS;
+            let drift = new Date(existing.updated_at) - new Date(m.synced) > DRIFT_GRACE_MS;
+            if (drift && publishedByHand(it, existing)) {
+              // Publishing a held newsletter post in Ghost is the intended last step, not an edit.
+              drift = false;
+              if (m.hash === it.hash) {
+                log(`accept ${label} ${it.slug}: published in Ghost on ${existing.published_at}`);
+                // Refresh the marker so later syncs measure edits from now.
+                if (!DRY) await ghost.update(type, existing.id, { codeinjection_head: marker(it), updated_at: existing.updated_at });
+                continue;
+              }
+            }
             if (drift && !FORCE) {
               errors.push(`${it.source}: "${it.slug}" was edited in Ghost after the last sync. Copy those edits into the repo, or re-run with --force to overwrite them`);
               continue;
             }
-            if (m.hash === it.hash && !drift) continue; // unchanged
+            if (m.hash === it.hash && !drift) {
+              if (it.fm.email === true && it.status === 'published' && existing.status === 'draft') {
+                waiting.push({ title: existing.title, slug: it.slug, url: editorUrl(existing.id) });
+              }
+              continue; // unchanged
+            }
           }
           const { payload, held } = await buildPayload(ghost, it, existing);
           payload.updated_at = existing.updated_at;
-          log(`update ${label} ${it.slug} (${payload.status})${held ? ' — held as draft until "Send newsletter"' : ''}`);
+          log(`update ${label} ${it.slug} (${payload.status})${held ? ' — held as draft until it is published in Ghost' : ''}`);
           if (!DRY) await ghost.update(type, existing.id, payload);
+          if (held) waiting.push({ title: payload.title, slug: it.slug, url: editorUrl(existing.id) });
         } else {
           const { payload, held } = await buildPayload(ghost, it, null);
-          log(`create ${label} ${it.slug} (${payload.status})${held ? ' — held as draft until "Send newsletter"' : ''}`);
-          if (!DRY) await ghost.create(type, payload);
+          log(`create ${label} ${it.slug} (${payload.status})${held ? ' — held as draft until it is published in Ghost' : ''}`);
+          const made = DRY ? null : await ghost.create(type, payload);
+          if (held) waiting.push({ title: payload.title, slug: it.slug, url: made ? editorUrl(made.id) : '(created on the real run)' });
         }
       } catch (e) {
         errors.push(`${it.source}: ${e.message}`);
@@ -186,13 +217,23 @@ async function main() {
   await syncItems(ghost);
   if (!errors.length) await syncSite(siteGhostFromEnv());
   if (report.length === 1 && !errors.length) log('Everything is already up to date.');
+  if (waiting.length) {
+    log(`Waiting to be published by hand in Ghost (${waiting.length}):`);
+    for (const w of waiting) log(`  publish "${w.title}" (${w.slug}): ${w.url}`);
+  }
 
   if (errors.length) {
     console.error('\nProblems:');
     for (const e of errors) console.error(`- ${e}`);
   }
   if (process.env.GITHUB_STEP_SUMMARY) {
-    const md = [`### Ghost sync${DRY ? ' (dry run)' : ''}`, '', ...report.map((r) => `- ${r}`)];
+    const md = [`### Ghost sync${DRY ? ' (dry run)' : ''}`, ''];
+    if (waiting.length) {
+      md.push('**Waiting for you to publish in Ghost.** Open each one, check it, and click Publish:', '');
+      for (const w of waiting) md.push(`- [${w.title}](${w.url})`);
+      md.push('');
+    }
+    md.push(...report.filter((r) => !r.startsWith('Waiting') && !r.startsWith('  publish')).map((r) => `- ${r}`));
     if (errors.length) md.push('', '**Problems**', '', ...errors.map((e) => `- ${e}`));
     await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, md.join('\n') + '\n');
   }
