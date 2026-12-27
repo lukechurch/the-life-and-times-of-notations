@@ -4,11 +4,11 @@ primary:
     url: /
   - label: Newsletter
     url: /newsletter/
+  - label: Case studies
+    url: /case-studies/
   # Hidden until they have content:
   # - label: Catalog
   #   url: /catalog/
-  # - label: Worked examples
-  #   url: /examples/
   # - label: Chapters
   #   url: /chapters/
   - label: Cards

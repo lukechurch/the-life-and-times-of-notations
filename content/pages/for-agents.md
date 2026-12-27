@@ -37,7 +37,7 @@ That makes it available in every project. To share it with everyone working on o
 
 You don't need to name the skill. Claude uses it when you ask for a critique, a comparison of designs, or an improvement to a design. You can also ask for it directly, for example:
 
-- *Critique the config file format in this repo with cognitive dimensions.*
+- *Critique the config file format in this repo with Cognitive Dimensions.*
 - *We're redesigning the timetable at a bus station. Which activities matter most, and which dimensions do they hinge on?*
 - *Improve the consistency of this API, and tell me what each change costs.*
 - *Compare these two form layouts for someone who has to fill them in from a paper record.*

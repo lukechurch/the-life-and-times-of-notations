@@ -17,9 +17,9 @@ sections:
     description: Catalogues of properties of notations.
 
   examples:
-    tag: Worked examples
-    slug: example
-    description: Narrative worked examples.
+    tag: Case studies
+    slug: case-study
+    description: Case studies of notations.
 
   chapters:
     tag: Chapters
@@ -30,7 +30,7 @@ sections:
   cards:
     tag: Cards
     slug: card
-    description: The cognitive dimensions cards.
+    description: The Cognitive Dimensions cards.
     pdf_label: Download this card as a PDF (A6, ready to print)
 
   pages:

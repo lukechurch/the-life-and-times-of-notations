@@ -20,9 +20,10 @@ collections:
   /catalog/:
     permalink: /catalog/{slug}/
     filter: tag:catalog
-  /examples/:
-    permalink: /examples/{slug}/
-    filter: tag:example
+  /case-studies/:
+    permalink: /case-studies/{slug}/
+    filter: tag:case-study
+    template: case-studies
   /chapters/:
     permalink: /chapters/{slug}/
     filter: tag:chapter
