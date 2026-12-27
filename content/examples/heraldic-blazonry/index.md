@@ -72,7 +72,7 @@ Nor are there any issues of [hidden dependencies](/cards/u4-hidden-dependencies/
 
 Above all, there is no requirement for *reasoning* about blazons.
 They are not used in any way that requires reasoning in the way that, say, geometry does.
-Inventing a new shield is a trivial matter compared to, say, [juggling](/examples/juggling/), where inventing a workable new pattern is not easy.
+Inventing a new shield is a trivial matter compared to, say, [juggling](/case-studies/juggling/), where inventing a workable new pattern is not easy.
 Combining two shields (or more) is a simple process of quartering them, totally unlike the complexities of joining two electrical circuits into one.
 Shields are not classified into genera, unlike plants and animals.
 They do not change over time, so there is no need to reason out behaviour over time.
