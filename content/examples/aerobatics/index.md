@@ -3,7 +3,7 @@ title: Aerobatics notation
 status: published
 excerpt: "A good example of notation evolution from iconic to abstract and from verbose to succinct."
 feature_image: ./hero.png
-feature_image_alt: "A flight path of four aerobatic figures, drawn as one continuous line that climbs diagonally, dives vertically, and curves into two different types of loops. The figures are also labelled with their notation shorthand d, iv.s, c and o."
+feature_image_alt: "A flight path of four aerobatic figures, drawn as one line that climbs diagonally, dives vertically and curves into two types of loop. Each is labelled with its shorthand: d, iv.s, c and o."
 ---
 
 Aerobatics is the art of making an aeroplane dance: “loops, rolls, and other feats of spectacular flying performed in one or more aircraft to entertain an audience on the ground”, says the online dictionary.

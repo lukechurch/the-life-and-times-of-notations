@@ -83,6 +83,7 @@ export async function loadContent() {
 
       for (const k of Object.keys(fm)) if (!ALLOWED_KEYS.has(k)) where(`unknown front matter field "${k}"`);
       if (!fm.title) where('missing "title"');
+      if (fm.feature_image_alt?.length > 191) where(`feature_image_alt is ${fm.feature_image_alt.length} characters; Ghost allows at most 191`);
       const status = fm.status || 'published';
       if (!['draft', 'published'].includes(status)) where(`status must be draft or published, not "${status}"`);
       if (fm.email !== undefined && !conf.can_email) where(`"email" is only allowed in sections that can email (not ${folder}/)`);
