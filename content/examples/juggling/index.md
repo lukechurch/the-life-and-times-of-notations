@@ -78,14 +78,14 @@ Here is what Dave Storer wrote:
 > In the process I developed a complete notation for all the ball variations I can do (30 to 40) *and a lot that I can't*.”
 > (Our emphasis.)
 
-*Newsletter of the International Juggler’s Association, 1978 March-April, v. 30 (2), p7.*
+Dave Storer, [‘A Written Notation for Describing Ball Juggling Tricks’](https://www.juggle.org/history/archives/jugmags/30-2/30-2,p7.htm), *Newsletter* of the International Jugglers’ Association, vol. 30, no. 2, March–April 1978, p. 7.
 
 Storer’s notation is quasi-pictorial, appropriating some of the conventions of music notation (Figure 4), including the idea that time is divided into beats, like music: “One beat is the time it takes to throw or catch a ball.
 An exchange takes two beats.
 The vertical lines mark the beats.
 In one beat one hand can throw or catch, but not both.”
 
-<figure><img src="./storer-notation.png" alt="A handwritten stave with lines and numbers above and below it"><figcaption>Figure 4. Notation for a three-ball trick, by Dave Storer: possibly the first published notation for juggling.</figcaption></figure>
+<figure><img src="./storer-notation.png" alt="A handwritten stave with lines and numbers above and below it"><figcaption>Figure 4. Notation for a three-ball trick, by Dave Storer: possibly the first published notation for juggling. From <a href="https://www.juggle.org/history/archives/jugmags/30-2/30-2,p7.htm">‘A Written Notation for Describing Ball Juggling Tricks’</a>, <em>Newsletter</em> of the International Jugglers’ Association, vol. 30, no. 2, March–April 1978, p. 7.</figcaption></figure>
 
 Unfortunately we have not been able to find anyone to explain this notation to us!
 Never mind; it makes the point that the first version (a) was devised to assist the inventor in reasoning about juggling, and (b) was quasi-pictorial.
