@@ -4,6 +4,8 @@ slug: still-betting-on-notations
 status: published          # with email: true, the sync holds it as a Ghost draft until "Send newsletter" is run
 email: true
 tags: [ai]
+# Shown on the homepage and in search results, but not on the post itself (an excerpt would be).
+meta_description: "The change in information work, especially software development, brought about by the latest round of generative AI is a change of category, not an increment."
 ---
 
 > “I’m still betting on notations”
