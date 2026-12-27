@@ -23,6 +23,7 @@ collections:
   /examples/:
     permalink: /examples/{slug}/
     filter: tag:example
+    template: examples
   /chapters/:
     permalink: /chapters/{slug}/
     filter: tag:chapter

@@ -17,9 +17,9 @@ sections:
     description: Catalogues of properties of notations.
 
   examples:
-    tag: Worked examples
+    tag: Case studies
     slug: example
-    description: Narrative worked examples.
+    description: Case studies of notations.
 
   chapters:
     tag: Chapters
