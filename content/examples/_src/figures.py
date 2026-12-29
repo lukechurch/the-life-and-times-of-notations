@@ -7,7 +7,8 @@
 These replace pictures we had no permission to publish, or that were too small.
 Needs Google Chrome, which renders each drawing to PNG at twice its size.
 """
-import pathlib,re,subprocess,sys,tempfile
+import datetime,pathlib,re,subprocess,sys,tempfile,zipfile
+import xml.etree.ElementTree as ET
 HERE=pathlib.Path(__file__).resolve()
 FONTS=HERE.parents[3]/'CDs Cards/src'
 CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
@@ -135,17 +136,31 @@ def steno():
 
 # ---- spreadsheets
 def layout():
-    cw,rh=54,21;b='';cols,rows=19,20
-    for c in range(cols+1): b+=L(f'M{10+c*cw} 10V{10+rows*rh}',1,'#e4e2dd')
-    for r in range(rows+1): b+=L(f'M10 {10+r*rh}H{10+cols*cw}',1,'#e4e2dd')
-    def cell(c,r,w=.7,col='#9a978f',h=7): return f'<rect x="{10+c*cw+cw*(1-w)/2:.1f}" y="{10+r*rh+(rh-h)/2}" width="{cw*w:.1f}" height="{h}" rx="3" fill="{col}"/>'
-    def table(c0,r0,w,n,seed,total=None):
-        o=''.join(cell(c0+i,r0,.8,INK,9) for i in range(w))
-        for r in range(n): o+=''.join(cell(c0+i,r0+1+r,.35+((r*7+i*5+seed)%5)*.1) for i in range(w))
-        if total is not None: o+=cell(c0,total,.7,INK,9)+cell(c0+w-1,total,.7,RED,9)+L(f'M{10+c0*cw} {10+total*rh}H{10+(c0+w)*cw}',2)
-        return o
-    b+=table(0,1,3,15,1,18)+table(4,1,3,6,3,18)+table(8,1,3,9,2,18)+table(14,1,5,4,4)+table(14,16,4,3,1)
-    return 1046,440,b
+    """A picture of spreadsheet-layout-demo.xlsx, whose accounts are all invented."""
+    ns='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+    with zipfile.ZipFile(HERE.parent/'spreadsheet-layout-demo.xlsx') as z: sheet=ET.fromstring(z.read('xl/worksheets/sheet1.xml'))
+    names='ABCDEFGHIJKLMNOPQRSTUVW';X={};x=34;top=24;rh=22
+    for c in sheet.iter(ns+'col'):
+        for i in range(int(c.get('min')),int(c.get('max'))+1): w=float(c.get('width'))*6.6;X[names[i-1]]=(x,w);x+=w
+    W=x+1;H=top+29*rh+1
+    b=R(0,0,W,top,'#f1f0ed','none',0)+R(0,0,34,H,'#f1f0ed','none',0)
+    b+=''.join(L(f'M{x} 0V{H}',1,'#dddad4')+T(x+w/2,17,c,12,c=MUTED) for c,(x,w) in X.items())
+    b+=''.join(L(f'M0 {top+r*rh}H{W}',1,'#dddad4')+T(17,top+r*rh+16,r+1,12,c=MUTED) for r in range(29))
+    for m in sheet.iter(ns+'mergeCell'):
+        (c1,r),(c2,_)=re.findall(r'([A-Z])(\d+)',m.get('ref'));x1=X[c1][0];x2=sum(X[c2]);b+=R(x1,top+(int(r)-1)*rh,x2-x1,rh,'#e6e4df','#dddad4',1)
+    for c in sheet.iter(ns+'c'):
+        k,r=c.get('r')[0],int(c.get('r')[1:]);st=int(c.get('s'));x,w=X[k];y=top+(r-1)*rh
+        if st in(6,7): b+=L(f'M{x} {y}H{x+w}',2)
+        if st==2: b+=L(f'M{x} {y+rh}H{x+w}',2)
+        v=c.find(ns+'v');t=c.find('.//'+ns+'t')
+        if v is None and t is None: continue
+        n=float(v.text) if v is not None else 0
+        if st==4: d=datetime.date(1899,12,30)+datetime.timedelta(n);t=f'{d.day} {d:%b %Y}'
+        else: t=t.text if t is not None else f'£{n:,.2f}' if st in(5,7) else f'{n:.0%}' if st==8 else f'{n:.0f}'
+        t={'Invoice number':'Invoice','Receipt number':'Receipt','Total income after expenses':'After expenses'}.get(t,t)
+        if st==1: x,w=X[k][0],sum(X[{'A':'D','F':'I','K':'N','S':'W' if r==1 else 'U'}[k]])-X[k][0]
+        b+=T(*((x+w-7,y+16) if st in(5,7) else (x+8,y+16) if st==3 else (x+w/2,y+16)),t,12.5,'end' if st in(5,7) else 'start' if st==3 else 'middle',x_='stroke="#1d1d22" stroke-width=".45"' if st in(1,2,6,7) else '')
+    return round(W),H,b
 VOICES={'soprano':'#f6d58a','alto':'#a9d6c2','tenor':'#a9c9ea','bass':'#d9b8e8'}
 def voices():
     b='';x0=(16,156,316,426,496,690);rows=[('given name','family name','voice','age','address 1','address 2')]+[r.split('|') for r in """Catherine|Alexander|soprano|23|6 Hillside Close|Abbots Langley

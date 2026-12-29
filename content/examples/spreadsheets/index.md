@@ -197,14 +197,15 @@ Here are three important types available today.
 
 3. Different areas of a table can be used for different parts of the computation; for example, continuing the choir-members sheet to the right, there could be an area devoted to recording costs of buying music, paying expenses to visiting luminaries, etc. If you spend time reading other people’s spreadsheets, or if you take a bit of time to reflect on your own use of spreadsheets, you’ll notice people will very frequently put multiple tables of different data on the same sheet, using whitespace or colour as delimiters.
 
-While Figure 5 shows only the outline of a spreadsheet and we can’t read the text inside the cells (intentionally so!), the structure of the data is very visible.
+Figure 5 shows an example, with invented accounts.
+Even before we read any of the text inside the cells, the structure of the data is very visible.
 There are three “tables” of data, each with a total.
 There is a fourth table at the top right – the increased distance from the first three tables suggests that this is quite different.
 The alignment of the fifth table below the fourth table and in horizontal alignment to the row of totals for the first three tables suggests that it’s calculating something referencing all of them.
 (But like most forms of secondary notation, that can be misleading.
 Maybe the layout is as it is by pure chance, or maybe it used to be veridical but the computations have changed and the layout hasn’t been altered to follow.)
 
-<figure><img src="./layout.png" alt="Outline of a spreadsheet with grey bars for text: three tables side by side with totals on one row, a fourth table further off at the top right, and a fifth below it, level with the totals"><figcaption>Figure 5. Using visual layout to convey structure: a form of secondary notation in a spreadsheet</figcaption></figure>
+<figure><img src="./layout.png" alt="A spreadsheet of invented accounts: income, expenses and expenses reimbursed side by side, with their totals on one row; tax rates further off at the top right; and a tax calculation below them, level with the totals"><figcaption>Figure 5. Using visual layout to convey structure: a form of secondary notation in a spreadsheet</figcaption></figure>
 
 Although these annotation features are very widely used and probably essential for exploratory understanding of large spreadsheets, they seem to be taken for granted.
 The various histories of spreadsheet development that we have consulted say nothing about when coloured backgrounds became possible, for example.
