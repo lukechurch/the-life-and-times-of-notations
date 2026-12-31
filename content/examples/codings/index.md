@@ -59,7 +59,7 @@ A slight error may never be noticed.
 
 <figure><img src="./multivibrator.png" alt="Circuit diagram with two transistors, two capacitors, two LEDs and six resistors marked 510Ω, 10KΩ and 470Ω"><figcaption>Figure 2. A typical small circuit diagram, showing, among other components, resistors, indicated by zig-zag lines. This circuit is a ‘multivibrator’, redrawn from <a href="http://www.learningaboutelectronics.com/Articles/Astable-multivibrator-circuit-with-transistors.php">Learning about Electronics</a></figcaption></figure>
 
-We have found no data on how often people misread resistors, but finding the mistake afterwards is not easy.
+We have found no data on how often people misread resistors, but finding the mistake in a circuit in general is not easy.
 In [one small study](https://par.nsf.gov/servlets/purl/10626188), 26 students were given a faulty circuit in which a chip had been fitted the wrong way round.
 More than half concentrated on the resistors, and three were misled because they measured a resistor while it was still in the circuit.
 
