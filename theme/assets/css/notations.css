@@ -2,6 +2,70 @@
    Plain CSS, loaded after Source's built stylesheet, so rules here win.
    No build step: edit, commit, and the theme redeploys. */
 
+/* ---- Fonts and colours, for every page ---- */
+/* Newsreader sets all the text. Shantell Sans is the handwriting; only the homepage uses (and so downloads) it. */
+@font-face {
+    font-family: "Newsreader"; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url("../fonts/newsreader-roman-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Newsreader"; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url("../fonts/newsreader-roman.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Newsreader"; font-style: italic; font-weight: 400 700; font-display: swap;
+    src: url("../fonts/newsreader-italic-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Newsreader"; font-style: italic; font-weight: 400 700; font-display: swap;
+    src: url("../fonts/newsreader-italic.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Shantell Sans"; font-style: normal; font-weight: 500; font-display: swap;
+    src: url("../fonts/shantell-sans-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Shantell Sans"; font-style: normal; font-weight: 500; font-display: swap;
+    src: url("../fonts/shantell-sans.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    --nt-red: #c8102e; --nt-ink: #111; --nt-tint: #f1f1ef;
+    --nt-serif: "Newsreader", Georgia, serif;
+    /* Source's own names for the same things, so its styles follow along. */
+    --font-sans: var(--nt-serif); --font-serif: var(--nt-serif); --font-serif-alt: var(--nt-serif);
+    --gh-font-heading: var(--nt-serif); --gh-font-body: var(--nt-serif);
+    --color-darker-gray: var(--nt-ink); --color-primary-text: var(--nt-ink);
+}
+/* Ghost sets this from its accent colour setting, later in the page, so this needs to be more specific. */
+html:root { --ghost-accent-color: var(--nt-red); }
+
+.gh-navigation, .gh-footer { font-size: 1.6rem; }
+.gh-button { background: var(--nt-ink); color: #fff; }
+
+/* Titles, in the style of the homepage's headings. */
+.gh-navigation-logo, .gh-footer-logo { font-weight: 700; }
+.gh-viewport .gh-article-title,
+.gh-viewport .gh-container-title,
+.nt-page-title { font-size: clamp(3.4rem, 4.6vw, 5.8rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; text-transform: none; }
+.gh-viewport .gh-content :is(h1, h2, h3, h4, h5, h6) { font-weight: 600; letter-spacing: -0.01em; }
+.gh-viewport .gh-card-title { font-size: 2.3rem; font-weight: 600; line-height: 1.15; letter-spacing: 0; }
+.gh-viewport .gh-card-excerpt { font-size: 1.7rem; line-height: 1.5; }
+.gh-viewport .gh-article-tag { font-size: 1.6rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.gh-viewport .gh-article-excerpt { font-size: 2.2rem; line-height: 1.4; letter-spacing: 0; }
+
+/* Text. Newsreader is small for its size, so it is set a little larger than Source sets its own fonts. */
+.gh-viewport .gh-content { --content-font-size: 2rem; line-height: 1.55; }
+.gh-viewport .gh-content .gh-table table { font-size: 1.7rem; }
+/* Source keeps every table cell on one line. In a table of pictures that runs the captions into each other. */
+.gh-content .gh-table table:has(img) td { white-space: normal; }
+
 .nt-visually-hidden {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip: rect(0 0 0 0); white-space: nowrap;
@@ -11,21 +75,21 @@
 .nt-cards-page { padding-top: 4vmin; padding-bottom: 8vmin; }
 
 .nt-page-header { max-width: 720px; margin-bottom: 5vmin; }
-.nt-page-title { margin: 0 0 0.4em; font-size: clamp(3.2rem, 5vw, 4.8rem); line-height: 1.1; }
-.nt-page-intro { margin: 0; font-size: 1.9rem; color: var(--color-secondary-text); }
+.nt-page-title { margin: 0 0 0.3em; }
+.nt-page-intro { margin: 0; font-size: 2rem; line-height: 1.5; }
 /* Cards page: keep the title on one line on desktop. */
 @media (min-width: 900px) {
     .nt-cards-page .nt-page-header { max-width: none; }
     .nt-cards-page .nt-page-title { white-space: nowrap; }
 }
-.nt-page-download { margin: 1.2rem 0 0; font-size: 1.6rem; font-weight: 600; }
+.nt-page-download { margin: 1.2rem 0 0; font-size: 2rem; font-weight: 600; }
 .nt-page-download a { color: var(--ghost-accent-color); }
 
 .nt-card-section { margin-top: 6vmin; }
 .nt-section-title {
     margin: 0 0 2.4rem; padding-bottom: 1rem;
     border-bottom: 1px solid var(--color-border);
-    font-size: 1.4rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    font-size: 3rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em;
 }
 .nt-section-title a { color: inherit; }
 
@@ -51,41 +115,11 @@
 .tag-card .gh-article-image img { width: 100%; height: auto; max-height: none; object-fit: contain; }
 
 /* ---- Homepage: the "marked-up page" ---- */
-/* Newsreader sets the text and Shantell Sans the handwriting. Only the homepage uses (and so downloads) them. */
-@font-face {
-    font-family: "Newsreader"; font-style: normal; font-weight: 400 700; font-display: swap;
-    src: url("../fonts/newsreader-roman-latin-ext.woff2") format("woff2");
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-    font-family: "Newsreader"; font-style: normal; font-weight: 400 700; font-display: swap;
-    src: url("../fonts/newsreader-roman.woff2") format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-    font-family: "Shantell Sans"; font-style: normal; font-weight: 500; font-display: swap;
-    src: url("../fonts/shantell-sans-latin-ext.woff2") format("woff2");
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-    font-family: "Shantell Sans"; font-style: normal; font-weight: 500; font-display: swap;
-    src: url("../fonts/shantell-sans.woff2") format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-.home-template {
-    --nt-red: #c8102e; --nt-ink: #111; --nt-tint: #f1f1ef;
-    --nt-serif: "Newsreader", Georgia, serif;
-    --gh-font-heading: var(--nt-serif); --gh-font-body: var(--nt-serif);
-    --container-width: 1200px;
-}
-.home-template :is(.gh-navigation, .gh-footer) { font-family: var(--nt-serif); font-size: 1.6rem; }
+.home-template { --container-width: 1200px; }
 .home-template .gh-outer { padding-inline: 24px; }
 .home-template .gh-footer { margin-top: 0; }
 .home-template .gh-footer-bar { border-top: 0; }
 .home-template .gh-social-links:has(a) { padding-top: 40px; }
-.home-template .gh-footer .nt-footer-description { color: inherit; }
-.home-template .gh-navigation .gh-button { background: var(--nt-ink); color: #fff; }
 
 /* The big title already names the site, so the header leaves its own title out and puts the menu on the left. */
 .home-template .gh-navigation-logo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -176,7 +210,7 @@
 
 /* ---- Footer: site description under the title ---- */
 .nt-footer-brand { display: flex; flex-direction: column; gap: 0.6rem; max-width: 520px; }
-.gh-footer-bar .nt-footer-description { margin: 0; font-weight: 400; font-size: 1.5rem; line-height: 1.5; color: var(--color-secondary-text); }
+.gh-footer-bar .nt-footer-description { margin: 0; font-weight: 400; font-size: 1.6rem; line-height: 1.5; color: inherit; }
 
 /* ---- Separator between a post and its comments (same line as the footer and section titles) ---- */
 .gh-comments {
