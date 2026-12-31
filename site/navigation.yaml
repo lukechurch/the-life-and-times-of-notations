@@ -6,11 +6,11 @@ primary:
     url: /newsletter/
   - label: Case studies
     url: /case-studies/
-  # Hidden until they have content:
+  - label: Chapters
+    url: /chapters/
+  # Hidden until it has content:
   # - label: Catalog
   #   url: /catalog/
-  # - label: Chapters
-  #   url: /chapters/
   - label: Cards
     url: /cards/
   - label: For agents

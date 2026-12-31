@@ -10,7 +10,7 @@ Every push to `main` that changes this folder uploads the theme to Ghost (the **
 - Fonts and colours: every page uses Newsreader, near-black text, black buttons and red (`#c8102e`) for links and accents. They are set at the top of `assets/css/notations.css` and override the font and accent colour settings in Ghost Admin. The homepage's handwriting is Shantell Sans. `partials/typography/fonts.hbs` only preloads Newsreader; Source's own fonts are no longer loaded.
 - `assets/fonts/newsreader-*` and `shantell-sans-*`: under the SIL Open Font License (see the `OFL.txt` files next to them).
 - `cards.hbs` and `partials/card-tile.hbs`: the cards page, with Activities then Dimensions in separate sections and each card shown whole.
-- `newsletter.hbs` and `case-studies.hbs`: the newsletter and case studies pages.
+- `newsletter.hbs`, `case-studies.hbs` and `chapters.hbs`: the newsletter, case studies and chapters pages.
 - `partials/components/navigation.hbs`: no "Sign in" link; just the Subscribe button.
 - `partials/components/footer.hbs`: site description under the title, no subscribe box, no "Powered by Ghost".
 - `partials/components/cta.hbs`: no in-page subscribe box.

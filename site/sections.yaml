@@ -24,7 +24,7 @@ sections:
   chapters:
     tag: Chapters
     slug: chapter
-    description: Book chapters, each with a PDF for offline reading.
+    description: Longer pieces on how notations work, each with a PDF for offline reading.
     pdf_label: Download this chapter as a PDF
 
   cards:
