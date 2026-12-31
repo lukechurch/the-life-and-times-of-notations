@@ -43,17 +43,25 @@ Printed circuit diagrams are often badly printed, or get photocopied numerous ti
 To avoid the problem the numbers can be printed as 5K6 (for 5.6KΩ) or 3M3 (for 3.3MΩ).
 This is not universal practice but seems to us an excellent move.
 
+The third defence is not to trust the coding at all.
+The usual advice is to measure each resistor with a multimeter [before it goes into the circuit](https://learn.adafruit.com/multimeters/resistance), because afterwards the components around it can affect the reading.
+Failing that, find the tolerance band first and read from the other end, and look carefully at browns, reds and oranges, which can be [impossible to tell apart](https://en.wikipedia.org/wiki/Electronic_color_code) on a dirty or overheated resistor.
+The restricted set of values helps here too: mistake the violet band in Figure 1 for blue and you get 2.6KΩ, which is not in the series, so something must be wrong.
+
 #### Repairs
 
 In the typical scenario of use, someone is building a circuit from a circuit diagram such as Figure 2, and needs to pick out the right resistors; so they need to work out the colour bands for 510Ω, 10KΩ, and 470Ω.
 Picking out the wrong colours would constitute a transcription error, and the effect would be that the circuit vibrated at the wrong speed or not at all (or possibly burnt out the transistors, though that’s unlikely with a six volt power source).
 Errors in the first two bands might not be serious, but errors in the third band, the multiplier, would mean that a selected resistor would be at least ten times larger or smaller than intended, which is quite a big difference.
+Nor does the restricted set of values give any warning: mistake the third band in Figure 1 for orange and you get 27KΩ, a perfectly good value.
 ‘Repair’, in this scenario, means no more than observing malfunction and carefully checking all the components.
 A slight error may never be noticed.
 
 <figure><img src="./multivibrator.png" alt="Circuit diagram with two transistors, two capacitors, two LEDs and six resistors marked 510Ω, 10KΩ and 470Ω"><figcaption>Figure 2. A typical small circuit diagram, showing, among other components, resistors, indicated by zig-zag lines. This circuit is a ‘multivibrator’, redrawn from <a href="http://www.learningaboutelectronics.com/Articles/Astable-multivibrator-circuit-with-transistors.php">Learning about Electronics</a></figcaption></figure>
 
-We have absolutely no data about correcting mistakes made with resistors, so this is guesswork.
+We have found no data on how often people misread resistors, but finding the mistake afterwards is not easy.
+In [one small study](https://par.nsf.gov/servlets/purl/10626188), 26 students were given a faulty circuit in which a chip had been fitted the wrong way round.
+More than half concentrated on the resistors, and three were misled because they measured a resistor while it was still in the circuit.
 
 ### Long numbers, specifically ISBN
 
