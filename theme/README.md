@@ -7,7 +7,8 @@ Every push to `main` that changes this folder uploads the theme to Ghost (the **
 ## Our changes
 
 - `home.hbs`: the "marked-up" homepage. The site's title, the latest newsletter post, the five newest case studies (`partials/study-tile.hbs`), a preview of the cards and the skill for agents, annotated by hand in red with Cognitive Dimensions that link to their cards. The line under the newsletter title is the post's `excerpt`, or its `meta_description` if it has no excerpt.
-- `assets/fonts/newsreader-*` and `shantell-sans-*`: the homepage's fonts, under the SIL Open Font License (see the `OFL.txt` files next to them).
+- Fonts and colours: every page uses Newsreader, near-black text, black buttons and red (`#c8102e`) for links and accents. They are set at the top of `assets/css/notations.css` and override the font and accent colour settings in Ghost Admin. The homepage's handwriting is Shantell Sans. `partials/typography/fonts.hbs` only preloads Newsreader; Source's own fonts are no longer loaded.
+- `assets/fonts/newsreader-*` and `shantell-sans-*`: under the SIL Open Font License (see the `OFL.txt` files next to them).
 - `cards.hbs` and `partials/card-tile.hbs`: the cards page, with Activities then Dimensions in separate sections and each card shown whole.
 - `newsletter.hbs` and `case-studies.hbs`: the newsletter and case studies pages.
 - `partials/components/navigation.hbs`: no "Sign in" link; just the Subscribe button.
