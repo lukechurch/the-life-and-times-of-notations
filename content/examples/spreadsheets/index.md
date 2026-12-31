@@ -267,7 +267,7 @@ There have been further developments, particularly in the high-end market leader
 
 ## Conclusions
 
-We have a conjectural view of how notations change over time, set out in our case study of [aerobatics](/case-studies/aerobatics/).
+We have a conjectural view of how notations change over time when the people creating them don't think of what they are doing as designing a notation. This has been discussed in some of our other case studies as well (e.g. [aerobatics](/case-studies/aerobatics/)).
 Many notations start out based on pictures or icons, though by no means all of them do, and spreadsheets did not.
 What most of them share at first is a focus on getting the present job done; more often than not, we claim, the attitude to problems of the future is ‘we’ll cross that bridge when we come to it’, rather than designing to allow for expansion in size and complexity.
 Hidden dependencies are perfectly acceptable, because this is a small one-person project and all the dependencies can be kept in the designer’s mind; secondary notation is omitted as inessential for small projects.
