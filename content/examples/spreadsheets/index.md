@@ -12,7 +12,6 @@ We can’t very well look at all sorts of notations without touching spreadsheet
 To us, one of the most interesting things about spreadsheets is their history, their inexorable development from abstraction-hatred through abstraction-tolerance to their present state of being almost abstraction-hungry, very much in line with the [lifecycle that we think many notations go through](/case-studies/aerobatics/).
 Others have been more interested in the part they play in collaborative working and in their phenomenal ability to create expensive mistakes.
 
-This case study mainly describes the development of spreadsheets.
 
 ## What are spreadsheets: a reminder
 
