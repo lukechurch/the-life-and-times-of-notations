@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<title></title>
+	<meta name="generator" content="BBEdit 14.0" />
+	
+	<style>
+		body {
+			background-color: #8DD1C9;
+			margin: 28px;
+			font-family: calibri, arial, sans-serif;
+			*/ font-size: 16px;
+		}
+		
+		.addbtn {
+			border: none;
+			color: black;
+			padding: 18px;
+			text-align: center;
+			background-color: white;
+			font-weight: bold;
+			font-size: 18px;
+			border-radius: 17px;
+		}
+		
+		.plusbtn {
+			width: 50px;
+			height: 50px;
+			font-weight: bold;
+			font-size: 25px;
+			border-radius: 25px;
+		}
+		
+		.tbox {
+			margin-left: 10em;
+			width: 24em;
+			border: none;
+			border-radius: 5px;
+		}
+		
+		/* 
+				input[type="checkbox"] { display: block; }
+		 */
+input[type="checkbox"] { accent-color: #f2b51d; }
+		td { white-space: nowrap; }
+</style>
+	
+	
+</head>
+<body>
+
+
+
+<input class = "addbtn" type="button" value="Add a new item here and press +">
+<input class = "plusbtn" type = "button" value= "+">
+<p class="note">First box: started, second box: finished. Use the text area for notes</p>
+<div>
+<table>
+	<tr>
+		<td><input checked type="checkbox" id = "box1" ></td> <td><input checked type="checkbox" id = "box1" ></td> 
+		 <td>buy apples</td> <td><input class="tbox" type = "text"></td>
+	</tr>
+	
+	<tr>
+		<td><input checked type="checkbox" id = "box2" ></td> <td><input  type="checkbox" id = "box2" ></td> 
+		 <td>ring Mary</td> <td><input class="tbox" type = "text" value="no answer, must ring again"></td> 
+	</tr>
+	
+	<tr>
+		<td><input checked type="checkbox" id = "box3" ></td> <td><input type="checkbox" id = "box3" ></td> 
+	
+		<td>finish the chapter</td> <td><input class="tbox" type = "text" value="coming nicely"></td> <td></td>
+	</tr>
+	
+	<tr>
+		<td><input type="checkbox" id = "box1" ></td> <td><input type="checkbox" id = "box1" ></td> 
+
+		 <td>email Jürgen</td> <td><input class="tbox" type = "text"></td> 
+	</tr>
+	
+	<tr>
+		<td><input type="checkbox" id = "box1" ></td> <td><input type="checkbox" id = "box1" ></td> 
+		 <td>buy printer paper</td> <td><input class="tbox" type = "text"></td> 
+	</tr>
+
+</table>
+
+
+</div>
+</body>
+</html>

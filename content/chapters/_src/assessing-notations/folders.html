@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url("../../../../CDs%20Cards/src/Inter-Medium.woff2")}
+body{margin:0;background:#fff} svg{display:block}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" font-family="I" font-size="22" fill="#111">
+<g id="g"></g></svg>
+<script>
+const g=document.getElementById('g');let h='';
+const box=(x,y,t)=>h+=`<rect x="${x-62}" y="${y}" width="124" height="54" rx="4" fill="#fff" stroke="#111" stroke-width="2"/><text x="${x}" y="${y+35}" text-anchor="middle">${t}</text>`;
+const line=(x1,y1,x2,y2)=>h+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#111" stroke-width="2"/>`;
+line(222,84,82,184);line(222,84,222,184);line(222,84,362,184);
+line(362,238,222,338);line(362,238,362,338);line(362,238,502,338);
+box(222,30,'Recipes');box(82,184,'Sides');box(222,184,'Starters');box(362,184,'Mains');
+box(222,338,'Meat');box(362,338,'Fish');box(502,338,'Vegetarian');
+// the list: a disclosure arrow, a folder and a name on each row
+const rows=[[0,'Recipes',1],[1,'Mains',1],[2,'Vegetarian',0],[2,'Fish',0],[2,'Meat',0],[1,'Starters',0],[1,'Sides',0]];
+h+=`<rect x="650" y="20" width="330" height="${rows.length*52+14}" rx="8" fill="#fff" stroke="#bbb" stroke-width="2"/>`;
+rows.forEach(([d,t,open],i)=>{const x=672+d*36,y=27+i*52;
+ if(i%2)h+=`<rect x="652" y="${y}" width="326" height="52" fill="#f3f3f1"/>`;
+ h+=`<path d="${open?`M${x} ${y+22}l7 8l7 -8`:`M${x+3} ${y+19}l8 7l-8 7`}" fill="none" stroke="#777" stroke-width="2.5"/>`;
+ h+=`<path d="M${x+26} ${y+14}h11l4 5h17a3 3 0 0 1 3 3v15a3 3 0 0 1 -3 3h-32a3 3 0 0 1 -3 -3v-20a3 3 0 0 1 3 -3z" fill="#7dbde8" stroke="#4d94c4" stroke-width="1.5"/>`;
+ h+=`<text x="${x+72}" y="${y+34}">${t}</text>`});
+g.innerHTML=h;
+</script>
