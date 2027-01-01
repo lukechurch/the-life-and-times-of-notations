@@ -9,7 +9,7 @@ feature_image_alt: "A map with patches of three colours above a slice through th
 Martin Rudwick has described how a visual language for geology emerged in the late eighteenth to the early nineteenth centuries; this case study is closely based on his fascinating paper.
 We are interested here in how the abstractions developed, rather than in usability, because these maps were not made for personal use but to be reproduced with the most advanced printing technology of the time.
 The visual language of geology was, in the late eighteenth century, very much in the first stage of our conjectured lifecycle.
-(We think that many notations go through the same stages as they age, and we will describe them on a separate page. Stage 1 is simple description.)
+(We think that many ad hoc notations go through the same stages as they age, and we will describe them on a separate page. Stage 1 of that lifecycle is simple description of what is being encoded.)
 
 > If we survey a broad range of late eighteenth century books and journals on topics relevant to the future science of 'geology', one of their most striking features (with of course a few exceptions) is the scarcity and poor quality of their illustrations.
 > A similar survey of material published in the 1830s shows a remarkable change: the texts are now complemented by a wide range of maps, sections, landscapes and diagrams of other kinds.
