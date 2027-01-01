@@ -334,7 +334,7 @@ If you load this into an object, it’ll now have the comment floating around ev
 All the interchange formats we have looked at have been device-independent, which is hardly surprising – an interchange format can only be useful if it can plug into anything that comes its way.
 They have also all been human-readable, at least to a degree.
 We believe that readability is an important feature, allowing far easier debugging.
-In each case the arrival of the interchange format led to greatly increased usage and repurposing to unanticipated types of usage – this is the ‘flowering’ stage of the [lifecycle that we think many notations go through](/case-studies/aerobatics/).
+In each case the arrival of the interchange format led to greatly increased usage and repurposing to unanticipated types of usage – this is the ‘flowering’ stage of the lifecycle that we think many notations go through, which we will describe on a separate page.
 Their patterns of development exemplify different possible trajectories.
 CSV emerged from widespread practice and is rather messy, leading to small but sometimes crucial differences between versions.
 PostScript was defined by a company, Adobe Systems, and the specification is complete enough to avoid differences of interpretation.
