@@ -169,7 +169,7 @@ In short there is no impediment to erroneous usage.
 Validation methods and checks can be created by the user, but unsurprisingly, since spreadsheet programs often start life as quick solutions to immediate problems, supposedly to be discarded after use, validation checks are not common except in professional contexts.
 In short, they are seriously [error-prone](/cards/c4-error-proneness/).
 
-(We have left out all discussion of conditional structures in spreadsheets – that is, computations along the lines of “*if* the customer is buying more than 100 units, *then* give a 10% discount”.)
+(We have left out all discussion of conditional structures in spreadsheets – that is, computations along the lines of “*if* the customer is buying more than 100 units, *then* give a 10% discount”; they are in our case study of [conditionals](/case-studies/conditionals/).)
 
 Looking over the properties we have described it is quickly obvious that early spreadsheets were excellent for small, one-person jobs, where the modification [viscosity](/cards/c3-viscosity/) was immaterial (because the job was small) and the hidden dependencies were also immaterial (because the owner could keep all the dependencies in their head).
 But they were increasingly problematic as size increased; an early case of mature disfluency.

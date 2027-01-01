@@ -12,7 +12,7 @@ Lots of food means more rabbits, but soon most of the lettuces have been eaten a
 As the rabbit numbers dwindle the lettuces pick up again; then the rabbits multiply, and so it goes, round and round.
 
 Unlike most notations, Causal Loop Diagrams (CLDs) describe things that change over time and influence each other as they change, such as rabbits and lettuces.
-That’s a heavily simplified example; where CLDs have proved their worth is in teasing out much more complex relationships; they are tools for [exploratory understanding](/cards/a7-exploratory-understanding/), just like mind maps.
+That’s a heavily simplified example; where CLDs have proved their worth is in teasing out much more complex relationships; they are tools for [exploratory understanding](/cards/a7-exploratory-understanding/), just like [mind maps](/case-studies/idea-repositories/).
 They have proved particularly fruitful as tools to explicate complex social structures, as we shall see below.
 
 ## How CLDs work
