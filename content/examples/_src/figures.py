@@ -191,10 +191,209 @@ def deps():
         b+=f'<path d="M{x2:.1f} {y2:.1f}L{x2-ux*17-uy*7:.1f} {y2-uy*17+ux*7:.1f}L{x2-ux*17+uy*7:.1f} {y2-uy*17-ux*7:.1f}Z" fill="#2440c8"/>'
     return 590,404,b
 
+# ---- conditionals
+def dot(x,y,c=INK,r=5): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
+def contact(x,y,t,inv=False,c=INK):
+    return R(x-9,y-5,18,10,'#fff','none',0)+L(f'M{x-10} {y-22}V{y+22}M{x+10} {y-22}V{y+22}',3.5,c)+(L(f'M{x-24} {y+20}L{x+24} {y-20}',3.5,c) if inv else '')+T(x,y-34,t,22)
+def lamp(x,y,t,c=INK,f='#fff'):
+    rays=''.join(f'<path d="M0 -29V-39" stroke="{c}" stroke-width="3" stroke-linecap="round" transform="translate({x} {y}) rotate({a})"/>' for a in(45,135,225,315))
+    return f'<circle cx="{x}" cy="{y}" r="22" fill="{f}" stroke="{c}" stroke-width="3.5"/>'+rays+T(x,y-44,t,22)
+def rails(h): return L(f'M60 50V{h}M640 50V{h}',5)+T(60,36,'L1',20)+T(640,36,'L2',20)
+def ladder_or(): return 700,250,rails(230)+L('M60 120H640M60 205H330V120')+dot(330,120)+contact(200,120,'A')+contact(200,205,'B')+lamp(500,120,'C')
+def ladder_and(): return 700,200,rails(180)+L('M60 120H640')+contact(190,120,'A')+contact(330,120,'B')+lamp(500,120,'C')
+def ladder_not(): return 700,200,rails(180)+L('M60 120H640')+contact(200,120,'A',True)+lamp(500,120,'C')
+def ladder_weather():
+    # state shown: not raining, no umbrella, pessimistic
+    state={'raining':False,'got umbrella':False,'pessimistic':True};b=L('M40 20V470M860 20V470',5)
+    rows=((('raining',0),('got umbrella',0),'take umbrella'),(('raining',0),('got umbrella',1),'take raincoat'),(('raining',1),('pessimistic',0),'take raincoat'),(('raining',1),'take sunglasses'))
+    for i,row in enumerate(rows):
+        y=90+i*112;b+=L(f'M40 {y}H860',2.5,MUTED);ok=True
+        for j,(n,inv) in enumerate(row[:-1]):
+            on=state[n]!=bool(inv);ok&=on;b+=contact(180+j*230,y,n,inv,BLUE if on else '#9a9aa2')
+        b+=f'<circle cx="730" cy="{y}" r="20" fill="{BLUE if ok else '#fff'}" stroke="{BLUE if ok else '#9a9aa2'}" stroke-width="3.5"/>'+T(730,y-32,row[-1],22)
+    return 900,490,b
+def NOT(x,y,c=INK): return f'<path d="M{x} {y-15}L{x+28} {y}L{x} {y+15}Z" fill="#fff" stroke="{c}" stroke-width="3"/><circle cx="{x+33}" cy="{y}" r="5" fill="#fff" stroke="{c}" stroke-width="3"/>'
+def AND(x,y,h=20,w=34): return f'<path d="M{x} {y-h}H{x+w}A{h} {h} 0 0 1 {x+w} {y+h}H{x}Z" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+def OR(x,y,h=20,w=56): return f'<path d="M{x-8} {y-h}Q{x+w*.6} {y-h} {x+w} {y}Q{x+w*.6} {y+h} {x-8} {y+h}Q{x+6} {y} {x-8} {y-h}Z" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+def logic():
+    # state shown: not raining, umbrella, pessimistic
+    t,f=(lambda d:L(d,5,BLUE)),(lambda d:L(d,5,'#b9b9c0'))
+    b=f('M190 110H230V60H300M230 110V160H470M230 160V250H470')+t('M338 60H640M420 60V360H470')+t('M190 220H280V180H470M280 220V270H320')+f('M358 270H470M524 170H640M524 260H555V303H582')+t('M190 380H470M524 370H555V327H582M636 315H640')
+    b+=dot(230,110,'#b9b9c0',6)+dot(230,160,'#b9b9c0',6)+dot(280,220,BLUE,6)+dot(420,60,BLUE,6)
+    b+=NOT(300,60)+AND(470,170)+NOT(320,270)+AND(470,260)+AND(470,370)+OR(580,315)
+    for y,n,v in((110,'raining',0),(220,'got umbrella',1),(380,'pessimistic',1)): b+=R(160,y-16,32,32,'#fff',INK,3)+T(176,y+8,v,22,c=BLUE if v else MUTED)+T(148,y+7,n,20,'end')
+    for y,n,v in((60,'take sunglasses',1),(170,'take umbrella',0),(315,'take raincoat',1)): b+=R(640,y-16,32,32,'#fff',INK,3)+T(656,y+8,v,22,c=BLUE if v else MUTED)+T(686,y+7,n,20,'start')
+    for x,y,n in((318,34,'not'),(492,138,'and'),(338,305,'not'),(492,228,'and'),(492,412,'and'),(606,284,'or')): b+=T(x,y,n,17,c=MUTED)
+    return 850,430,b
+def green_petre():
+    b=L('M130 98H312M130 197H270V119H312M270 197V290H716M608 290V432H643M687 432H716M360 107H636M386 107V202H416M459 202H636M130 315H220M262 315H716M572 315V460H716',2.5)
+    b+=L('M171 315V392H290M171 392V526H298M130 420H290M200 420V494H220M262 494H298M350 410H507V228H636M507 228V132H636M357 510H432M393 510V585H430M130 545H432M171 545V607H220M262 607H430',2.5)
+    b+=L('M490 528H559V718H673M559 718V803H602M488 595H522V628H673M522 628V847H602M130 658H673M362 658V824H602M176 658V746H220M262 746H673M331 746V868H602M660 812H690V822H722M660 857H690V847H722',2.5)
+    b+=L('M694 120H835M694 217H835M774 303H835M774 448H835M731 641H835M731 732H835M776 834H835',2.5)
+    for x,y in((270,197),(608,290),(386,107),(572,315),(171,315),(171,392),(200,420),(507,228),(393,510),(171,545),(559,718),(522,628),(362,658),(176,658),(331,746)): b+=dot(x,y,INK,4.5)
+    for x,y in((416,202),(220,315),(643,432),(220,494),(220,607),(220,746)): b+=NOT(x,y)
+    for x,y in((636,120),(636,216),(716,303),(716,447),(290,407),(298,510),(432,528),(430,596),(673,643),(673,732),(602,813),(602,857)): b+=AND(x,y)
+    b+=OR(310,108)+OR(722,834)
+    for y,n in((98,'sleepy'),(197,'cold'),(315,'hungry'),(420,'wet'),(545,'thirsty'),(658,'lonely')): b+=R(118,y-7,14,14,'#fff',INK,3)+T(106,y+7,n,20,'end')
+    for y,n in((120,'crawl'),(217,'jump'),(303,'fly'),(448,'run'),(641,'sail'),(732,'orbit'),(834,'walk')): b+=R(835,y-7,14,14,'#fff',INK,3)+T(861,y+7,n,20,'start')
+    return 930,900,b
+
+# ---- dance notations
+def feuillet():
+    def step(x,extra=''): return f'<circle cx="{x}" cy="200" r="11" fill="{INK}"/>'+L(f'M{x} 200V90L{x+26} 62',4.5)+L(extra,4.5)
+    b=step(110)+T(150,72,'foot',20,'start',MUTED)+T(134,207,'start',20,'start',MUTED)
+    for x,n,e in((290,'a','M290 140l24 22'),(430,'b','M430 145h24'),(570,'c','M570 145h24m0 -15v30'),(710,'d','M710 136h26m-26 18h26')): b+=step(x,e)+T(x,250,n,22)
+    return 830,275,b
+def laban():
+    b='<defs><pattern id="hl" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#fff"/><path d="M0 0V12" stroke="#1d1d22" stroke-width="4"/></pattern></defs>'
+    for x,f,t in((130,INK,'low'),(330,'#fff','level'),(530,'url(#hl)','high')):
+        b+=f'<path d="M{x+28} 40V200L{x-28} 120Z" fill="{f}" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'+(dot(x+10,120,INK,6) if t=='level' else '')+T(x,245,t,22)
+    return 660,270,b
+def benesh():
+    b=''.join(L(f'M20 {y}H520',2.5) for y in(60,92,124,156,188))+''.join(L(f'M{x} 60V188',2.5) for x in(20,145,270,395,520))
+    b+=L('M26 96H40M124 96H138M64 192H78M104 184H118',6)
+    b+=L('M224 28C196 40 176 70 184 92C194 114 232 108 258 98M266 127C226 126 184 146 192 176Q196 186 204 190M178 82h14M194 150l10 8M210 27h16',3)+L('M194 193h14',6)
+    b+=L('M334 24C372 24 372 60 374 96H388',3)+L('M300 193h14M346 193h14',6)+L('M424 189h14M466 193h14',6)
+    for x,n in((82,'a'),(207,'b'),(332,'c'),(457,'d')): b+=T(x,228,n,22)
+    return 540,245,b
+def barley():
+    b=R(20,20,760,160,'#fff',INK,4)+L('M20 72H780M225 72V180M430 72V180M590 72V180',3)+T(36,56,'THE WIND THAT SHAKES THE BARLEY',24,'start')+T(764,56,'R32',24,'end')
+    ar=lambda x1,x2,y:L(f'M{x1} {y}H{x2}m{-9 if x2>x1 else 9} -7l{9 if x2>x1 else -9} 7l{-9 if x2>x1 else 9} 7')
+    b+=ar(45,115,112)+ar(115,45,142)+L('M150 145Q150 105 175 105Q200 105 200 138m-9 -8l9 9l8 -10')+T(175,146,'1',20)
+    for x in(290,360):
+        b+=''.join(f'<circle cx="{x}" cy="{y}" r="13" fill="none" stroke="{INK}" stroke-width="3"/>' for y in(114,140))+L(f'M{x-24} 100L{x-10} 106M{x+10} 150L{x+24} 160')
+    b+=L('M510 110v34M493 127h34M548 92h16v20M472 142v20h16')+f'<circle cx="685" cy="126" r="27" fill="none" stroke="{INK}" stroke-width="3"/>'+T(685,135,'6',26)
+    for x,t in((122,'bars 1–8'),(327,'bars 9–16'),(510,'bars 17–24'),(685,'bars 25–32')): b+=T(x,208,t,17,c=MUTED)
+    return 800,225,b
+def circle_dance():
+    p=(('[W',0),('ih',1),(']',0),('α',2),('{PS',0),('C',1),('}',0),('4',2),('α',0),('2',2),('⟨(J',0),('i',1),('3',0),('i',1),(')⟩Y',0),('/h',1))
+    o='';dy=0
+    for t,k in p:
+        w=(0,16,-22)[k];o+=f'<tspan dy="{w-dy}" font-size="{(54,34,34)[k]}">{t}</tspan>';dy=w
+    b=f'<text x="30" y="80" font-family="Times New Roman" font-weight="bold" fill="{INK}">{o}</text>'
+    for x,t in((85,'W .'),(200,'2<tspan text-decoration="underline">Z</tspan>  2B'),(440,'B  <tspan text-decoration="underline">Z</tspan> .'),(560,'Z/W.')): b+=f'<text x="{x}" y="140" font-family="Times New Roman" font-weight="bold" font-size="30" fill="{INK}" xml:space="preserve">{t}</text>'
+    return 660,165,b
+
+# ---- idea repositories
+def concept_map():
+    N={'Birds':(470,40),'Feathers':(150,160),'Beaks':(470,160),'Habitats':(790,160),'Flight':(150,290),'Food':(470,290),'Gardens':(700,290),'Seeds':(330,420),'Insects':(560,420),'Winter':(820,420)}
+    E=(('Birds','Feathers','have'),('Birds','Beaks','have'),('Birds','Habitats','live in'),('Feathers','Flight','make possible'),('Beaks','Food','are shaped for'),('Habitats','Gardens','such as'),('Food','Seeds','such as'),('Food','Insects','such as'),('Gardens','Insects','shelter'),('Gardens','Winter','feed birds in'),('Insects','Winter','are scarce in'),('Flight','Insects','helps to catch'))
+    b='';lab=''
+    for u,v,t in E:
+        (x1,y1),(x2,y2)=N[u],N[v];k=.36 if (u,v)==('Flight','Insects') else .5
+        if y1==y2: x1+=52;x2-=52
+        else: y1+=22;y2-=22
+        b+=L(f'M{x1} {y1}L{x2} {y2}',2.5,RED if (u,v) in(('Gardens','Insects'),('Insects','Winter'),('Flight','Insects'),('Gardens','Winter')) else MUTED)
+        mx,my=x1+(x2-x1)*k,y1+(y2-y1)*k;w=len(t)*8.6+10
+        lab+=R(mx-w/2,my-12,w,24,'#fff','none',0)+T(f'{mx:.0f}',f'{my+6:.0f}',t,17,c=MUTED)
+    b+=lab+''.join(R(x-58,y-22,116,44,'#fff',INK,3,8)+T(x,y+7,n,21) for n,(x,y) in N.items())
+    return 940,470,b
+
+# ---- music notations
+SP=14
+def staff(x0,x1,y): return ''.join(L(f'M{x0} {y+i*SP}H{x1}',1.8) for i in range(5))+f'<text x="{x0+6}" y="{y+4*SP+2}" font-size="88" font-family="Apple Symbols" fill="{INK}">&#x1D11E;</text>'+L(f'M{x0+66} {y-9}v20M{x0+74} {y-11}v20',2)+L(f'M{x0+61} {y-1}l18 -5M{x0+61} {y+7}l18 -5',4)
+def bar(x,y): return L(f'M{x} {y}V{y+4*SP}',2)
+def head(x,y,open_=False): return f'<ellipse cx="{x}" cy="{y}" rx="9" ry="6.3" transform="rotate(-20 {x} {y})" fill="{'#fff' if open_ else INK}" stroke="{INK}" stroke-width="2.6"/>'
+POS=dict(D=-1,G=2,A=3,B=4,c=5,d=6,e=7)
+def ny(n,y): return y+4*SP-POS[n]*SP/2
+def note(x,n,y,l):
+    h=ny(n,y);up=POS[n]<4;b=head(x,h,l==2)
+    return b+(L(f'M{x+8.5} {h-3}V{h-46}',2.4) if up else L(f'M{x-8.5} {h+3}V{h+46}',2.4))
+def beam(x,n,x2,n2,y):
+    a,c=ny(n,y),ny(n2,y);e=max(a,c)+44
+    return head(x,a)+head(x2,c)+L(f'M{x-8.5} {a+3}V{e}M{x2-8.5} {c+3}V{e}',2.4)+L(f'M{x-8.5} {e}H{x2-8.5}',7)
+LINE1=(('G','A','B','G'),)*2+(('B','c','d2'),)*2
+LINE2=(('de','dc','B','G'),)*2+(('G','D','G2'),)*2
+def tune(y,line,x0,bw,end=False):
+    b=''
+    for m,bar_ in enumerate(line):
+        t=0
+        for n in bar_:
+            x=x0+m*bw+30+t*(bw-20)/4
+            if n in('de','dc'): b+=beam(x,n[0],x+(bw-20)/8,n[1],y);t+=1
+            else: b+=note(x,n[0],y,int(n[1:] or 1));t+=int(n[1:] or 1)
+        b+=bar(x0+(m+1)*bw,y)
+    return b+(L(f'M{x0+4*bw+7} {y}V{y+4*SP}',6) if end else '')
+def four(x,y): return ''.join(f'<text x="{x}" y="{y+k}" font-size="36" font-family="Times New Roman" font-weight="bold" text-anchor="middle" fill="{INK}">4</text>' for k in(27,55))
+def staff_tune():
+    return 960,270,staff(20,947,40)+four(118,40)+tune(40,LINE1,140,200)+staff(20,947,170)+tune(170,LINE2,140,200,True)
+def solfa():
+    b='';txt=((('d','r','m','d'),)*2+(('m','f','s','–'),)*2,(('s . l','s . f','m','d'),)*2+(('d','s₁','d','–'),)*2)
+    for k,(line,y) in enumerate(((LINE1,40),(LINE2,230))):
+        b+=staff(20,947,y)+(four(118,y) if not k else '')+tune(y,line,140,200,k==1);ty=y+125
+        for m,cells in enumerate(txt[k]):
+            b+=L(f'M{140+m*200} {ty-24}V{ty+8}',4)
+            for i,t in enumerate(cells):
+                x=140+m*200+30+i*45
+                b+=f'<text x="{x-(0 if len(t)<3 else 8)}" y="{ty}" font-size="25" font-family="Times New Roman" font-weight="bold" text-anchor="{'middle' if len(t)<3 else 'start'}" fill="{INK}">{t.replace(' ','') if len(t)>2 else t}</text>'
+                if i: b+=L(f'M{x-22} {ty-18}V{ty+2}',2.4) if i==2 else T(x-22,ty,':',25)
+        b+=L(f'M940 {ty-24}V{ty+8}',4)+(L(f'M947 {ty-24}V{ty+8}',4) if k else '')
+    return 960,385,b
+def whistle():
+    F={'G':'xxxooo','A':'xxoooo','B':'xooooo','c':'oxxooo','d':'xxxxxx+'};b='';x=40
+    for m in(('G','A','B','G'),)*2+(('B','c','d'),)*2:
+        for n in m:
+            b+=R(x-13,30,26,208,'#fff',INK,2.5,8)+R(x-8,20,16,12,INK,INK,1)
+            for i,h in enumerate(F[n][:6]): b+=f'<circle cx="{x}" cy="{72+i*28}" r="8.5" fill="{INK if h=='x' else '#fff'}" stroke="{INK}" stroke-width="2.5"/>'
+            if n=='d': b+=L(f'M{x-8} 256H{x+8}M{x} 248V264',3)
+            x+=46
+        x+=40
+    return x-46,280,b
+def guitar():
+    b=''
+    for i,s in enumerate('EBGDAE'): b+=L(f'M60 {40+i*22}H960',1.8)+T(40,46+i*22,s,17)
+    b+=L('M60 40V150',4);S=dict(G=(2,0),A=(2,2),B=(1,0),c=(1,1),d=(1,3))
+    for m,bar_ in enumerate(LINE1):
+        t=0
+        for n in bar_:
+            s,f=S[n[0]];x=95+m*225+t*50;l=int(n[1:] or 1);y=40+s*22
+            b+=L(f'M{x} {185 if l==2 else 168}V205',2.2)+R(x-9,y-11,18,22,'#fff','none',0)+T(x,y+8,f,22);t+=l
+        b+=L(f'M{60+(m+1)*225} 40V150',3)
+    return 980,220,b
+def german_letters():
+    b='';rows=(('5','ekpv9','e'),('4','diot7','d'),('3','chnsz','c'),('2','bgmry','b'),('1','aflqx','a'),('A','BCDEF','G'))
+    yy=lambda i,x:60+i*40+(x-60)*(-.05+.02*i)
+    b+=''.join(L(f'M60 {yy(i,60):.0f}L800 {yy(i,800):.0f}',2.5,'#8d8d94') for i in range(6))
+    for k in range(8): x=60+k*100;b+=L(f'M{x} {yy(0,x):.0f}V{yy(5,x):.0f}',5 if k==0 else 2.5,'#8d8d94')
+    for i,(o,fr,six) in enumerate(rows):
+        b+=T(36,60+i*40+8,o,24)
+        for k,c in enumerate(fr+six):
+            x=110+k*100;y=yy(i,x);b+=R(x-11,y-15,22,30,'#fff','none',0)+T(x,f'{y+8:.0f}',c,24)
+            if k==5 and i<5: b+=L(f'M{x-8} {y-16:.0f}H{x+8}',2.5)
+    for k in range(7): b+=T(110+k*100,310,('fret 1','2','3','4','5','6','7')[k],17,c=MUTED)
+    return 820,325,b
+def german_tab():
+    F=dict(G='3',A='h',B='4',c='d',d='o');b=L('M30 30H930',2);x0=30
+    for m,bar_ in enumerate(LINE1):
+        b+=L(f'M{x0+m*225} 30V190',2.5);t=0
+        for n in bar_:
+            x=x0+m*225+36+t*50;l=int(n[1:] or 1)
+            b+=L(('' if l==2 else f'M{x-9} 64L{x} 54')+f'M{x} 52V92',3.5)+f'<text x="{x}" y="140" font-size="30" text-anchor="middle" font-family="Times New Roman" fill="{INK}">{F[n[0]]}</text>';t+=l
+    return 960,205,b+L('M930 30V190',2.5)
+def durations():
+    cols=((60,'Beats','middle'),(150,'US name','start'),(400,'UK name','start'),(640,'Note','middle'),(770,'Rest','middle'));b=''.join(T(x,34,t,20,a,MUTED) for x,t,a in cols)
+    rows=(('⅛','thirty-second note','demisemiquaver',3),('¼','sixteenth note','semiquaver',2),('½','eighth note','quaver',1),('1','quarter note','crotchet',0),('2','half note','minim',-1),('4','whole note','semibreve',-2),('8','double whole note','breve',-3),('16','long','longa',-4))
+    for i,(n,us,uk,k) in enumerate(rows):
+        y=90+i*76;b+=L(f'M20 {y-38}H840',1.2,FAINT)+T(60,y+7,n,22)+T(150,y+7,us,20,'start')+T(400,y+7,uk,20,'start')
+        if k>=-1: # stem, and a flag for each halving
+            b+=head(636,y+18,k==-1)+L(f'M644.5 {y+15}V{y-28}',2.4)+''.join(L(f'M644.5 {y-27+j*10}q3 10 12 13q4 7 0 14',3) for j in range(max(k,0)))
+        elif k==-2: b+=f'<ellipse cx="640" cy="{y}" rx="13" ry="7.5" fill="#fff" stroke="{INK}" stroke-width="4"/>'
+        else: b+=L(f'M626 {y-6}H654M626 {y+6}H654',5)+L(f'M626 {y-13}V{y+13}M654 {y-13}V{y+(13 if k==-3 else 32)}',2.4)
+        if k>=1: b+=L(f'M{776+k} {y-16}L{768-k} {y+24}',2.6)+''.join(dot(762,y-12+j*11,INK,4.2)+L(f'M762 {y-11+j*11}q8 4 {13-j} -3',2.4) for j in range(k))
+        elif k==0: b+=L(f'M764 {y-24}L776 {y-8}Q762 {y} 776 {y+14}',4.5)+L(f'M776 {y+14}Q758 {y+8} 768 {y+26}',3.5)
+        else:
+            b+=''.join(L(f'M735 {y-22+j*11}H805',1.4) for j in range(5))
+            b+={-1:R(761,y-7,18,7,INK,INK,1),-2:R(761,y-11,18,7,INK,INK,1),-3:R(766,y-11,8,11,INK,INK,1),-4:R(766,y-11,8,22,INK,INK,1)}[k]
+    return 860,690,b
+
 DRAW={'codings':{'resistor':resistor,'multivibrator':circuit},
       'geology':{'map':geomap,'key':geokey,'section':section,'intrusions':intrusions},
       'shorthands':{'pitman-gregg':pairs,'steno-keyboard':steno},
-      'spreadsheets':{'voice-colour':voices,'layout':layout,'dependencies':deps}}
+      'spreadsheets':{'voice-colour':voices,'layout':layout,'dependencies':deps},
+      'conditionals':{'ladder-or':ladder_or,'ladder-and':ladder_and,'ladder-not':ladder_not,'ladder-weather':ladder_weather,'logic-diagram':logic,'green-petre-logic':green_petre},
+      'dance-notations':{'feuillet-steps':feuillet,'laban-levels':laban,'benesh':benesh,'barley':barley,'circle-dance-shorthand':circle_dance},
+      'idea-repositories':{'concept-map':concept_map},
+      'music-notations':{'staff':staff_tune,'sol-fa':solfa,'tin-whistle':whistle,'guitar-tablature':guitar,'german-tablature-letters':german_letters,'german-tablature':german_tab,'durations':durations}}
 CSS=f"<meta charset=utf-8><style>@font-face{{font-family:I;src:url('{(FONTS/'Inter-Medium.woff2').as_uri()}')}}body{{margin:0;font-family:I}}svg{{display:block}}</style>"
 for slug in sys.argv[1:] or DRAW:
     for name,f in DRAW[slug].items():

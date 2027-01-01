@@ -132,7 +132,63 @@ def sheet():
     b+=P(f'M{x0+cw*1.3} {y0+4*rh+6}V{y0+5*rh-26}',SE,9)+head(x0+cw*1.3,y0+5*rh-6,90,SE,20)
     b+=f'<rect x="{x0+cw}" y="{y0+5*rh}" width="{cw*2}" height="{rh}" fill="#fff" stroke="{CH}" stroke-width="10"/>'
     return b+T(x0+cw+26,y0+5*rh+70,52,'=SUM(',CH,'start')+T(x0+cw+182,y0+5*rh+70,52,'B2:B4',SE,'start')+T(x0+cw+338,y0+5*rh+70,52,')',CH,'start')
-DRAW={'codings':digits,'geology':strata,'interchange-formats':formats,'shorthands':shorthand,'spreadsheets':sheet,'aerobatics':aero,'causal-loop-diagrams':cld,'heraldic-blazonry':herald,'juggling':juggle,'steganography':knit}
+def maybe():
+    # the decision tree, with the way back from the raincoat in colour
+    G='#a3a09a'
+    def dia(x,y,w,h,t,c=INK): return f'<path d="M{x-w} {y}L{x} {y-h}L{x+w} {y}L{x} {y+h}Z" fill="#fff" stroke="{c}" stroke-width="7" stroke-linejoin="round"/>'+T(x,y+13,36,t)
+    def umb(x,y,c): return P(f'M{x-85} {y}A85 85 0 0 1 {x+85} {y}Q{x+57} {y-24} {x+28} {y}Q{x} {y-24} {x-28} {y}Q{x-57} {y-24} {x-85} {y}Z',c,9)+P(f'M{x} {y-12}V{y+74}q0 22 -20 22q-18 0 -18 -18',c,9)+P(f'M{x} {y-86}v-16',c,9)
+    def coat(x,y,c): return P(f'M{x-28} {y-88}L{x-92} {y-50}L{x-116} {y+34}L{x-80} {y+46}L{x-60} {y-6}V{y+96}H{x+60}V{y-6}L{x+80} {y+46}L{x+116} {y+34}L{x+92} {y-50}L{x+28} {y-88}Q{x} {y-66} {x-28} {y-88}ZM{x} {y-74}V{y+96}',c,9)
+    def sun(x,y,c): return f'<rect x="{x-100}" y="{y-28}" width="84" height="62" rx="26" fill="{c}"/><rect x="{x+16}" y="{y-28}" width="84" height="62" rx="26" fill="{c}"/>'+P(f'M{x-16} {y-6}q16 -14 32 0M{x-100} {y-14}l-22 -22M{x+100} {y-14}l22 -22',c,9)
+    b=P('M60 450H110',INK,8)
+    b+=P('M270 345V230H560',NO,11)+P('M960 230H1150V160H1230',FAINT,9)+P('M760 335V450H1230',NO,11)
+    b+=P('M960 740H1230',FAINT,9)+P('M760 635V450M560 740H270V555',NO,11)
+    b+=dia(270,450,170,105,'raining?')+dia(760,230,200,105,'umbrella?')+dia(760,740,200,105,'pessimist?')
+    b+=head(1216,450,0,NO,24)+head(1224,160,0,FAINT,22)+head(1224,740,0,FAINT,22)
+    for x,y,t in((318,210,'yes'),(1010,210,'yes'),(1085,718,'either way'),(805,385,'no'),(318,790,'no'),(805,615,'yes')): b+=T(x,y,30,t,MUTED)
+    return b+umb(1400,165,G)+coat(1400,450,NO)+sun(1400,740,G)
+def step():
+    # one step forward on the right foot: footprints, words, Feuillet, Labanotation
+    def foot(x,y,c,m=1): return f'<g transform="translate({x} {y}) scale({m*1.5} 1.5)" fill="{c}"><path d="M-22 -62C-26 -100 26 -106 30 -66C33 -38 20 -20 20 2C20 12 -12 12 -14 0C-16 -18 -20 -40 -22 -62Z"/><path d="M-13 18C-13 12 19 12 19 20C22 52 -12 52 -13 18Z"/></g>'
+    G='#c9c5bd'
+    b=foot(215,660,G,-1)+foot(365,660,G)+foot(365,300,NO)+P('M365 470V425',NO,9,'stroke-dasharray="2 20"')
+    b+=P('M540 130V770',FAINT,5)
+    b+=T(790,420,62,'step forward')+T(790,500,62,'on the right')
+    b+=C(1105,620,19,INK)+P('M1105 620V300L1165 235',INK,13)
+    b+=P('M1310 190V710M1390 190V710M1470 190V710M1310 710H1470',INK,7)+f'<path d="M1396 690V320H1428V470H1464V690Z" fill="#fff" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>'+C(1430,580,9,INK)
+    return b
+def pinhole():
+    # a web of ideas, of which the wiki shows one page at a time
+    N={'a':(220,170),'b':(480,110),'c':(760,190),'d':(1060,110),'e':(1370,200),'f':(150,430),'g':(420,370),'i':(1230,450),'j':(1470,500),'k':(230,720),'l':(520,660),'m':(1040,760),'n':(1340,750),'h':(800,455),'o':(780,800)}
+    E='ab bc cd de af ag bg ch di ei ij fk gk gl hl hi hg hm im mn jn lo om hc'.split();b=''
+    for e in E:
+        (x1,y1),(x2,y2)=N[e[0]],N[e[1]];b+=P(f'M{x1} {y1}L{x2} {y2}',FAINT,7)
+    b+=''.join(f'<rect x="{x-70}" y="{y-36}" width="140" height="72" rx="12" fill="{LIGHT}" stroke="#c9c5bd" stroke-width="5"/>' for k,(x,y) in N.items() if k!='h')
+    b+=f'<rect x="520" y="255" width="560" height="400" rx="20" fill="#fff" stroke="{SE}" stroke-width="14"/>'
+    b+=T(570,345,64,'Robin',INK,'start')
+    L=lambda x,y,w:f'<rect x="{x}" y="{y}" width="{w}" height="18" rx="9" fill="#c9c5bd"/>'
+    b+=L(570,395,440)+L(570,440,150)+T(740,462,38,'[[songbird]]',UN,'start')+L(570,495,300)+T(570,567,38,'[[territory]]',UN,'start')+L(900,545,110)+L(570,600,360)
+    return b
+def tune():
+    # the first bar of Frere Jacques, five ways; the third note in colour throughout
+    xs=(560,800,1040,1280);b='';col=lambda i:CH if i==2 else INK
+    b+=f'<rect x="950" y="40" width="180" height="820" rx="24" fill="{CH}" fill-opacity=".07"/>'
+    b+=''.join(P(f'M220 {100+i*30}H1420',INK,4) for i in range(5))+f'<text x="235" y="222" font-size="180" font-family="Apple Symbols" fill="{INK}">&#x1D11E;</text>'
+    for i,(x,p) in enumerate(zip(xs,(2,3,4,2))):
+        y=220-p*15;b+=f'<ellipse cx="{x}" cy="{y}" rx="21" ry="15" transform="rotate(-20 {x} {y})" fill="{col(i)}"/>'+P(f'M{x+19} {y-6}V{y-100}' if i!=2 else f'M{x-19} {y+6}V{y+100}',col(i),5)
+    for i,x in enumerate(xs): b+=T(x,378,80,'GABG'[i],col(i))+T(x,500,80,'drmd'[i],col(i))
+    b+=''.join(P(f'M220 {y}H1420',FAINT,4) for y in(575,625))+T(260,590,36,'B',MUTED)+T(260,640,36,'G',MUTED)
+    for i,(x,f,y) in enumerate(zip(xs,'0200',(625,625,575,625))): b+=f'<rect x="{x-28}" y="{y-28}" width="56" height="56" fill="{PAPER if i!=2 else '#f6e9e6'}"/>'+T(x,y+22,62,f,col(i))
+    for i,(x,p) in enumerate(zip(xs,(2,1,0,2))): b+=f'<rect x="{x-110}" y="{715+p*42}" width="220" height="34" rx="8" fill="{col(i)}"/>'
+    return b
+def blocks():
+    # programming by dragging: the plus sign about to drop into its place
+    def box(x,y,t,c): return f'<rect x="{x}" y="{y}" width="320" height="140" rx="10" fill="#fff" stroke="{c}" stroke-width="12"/>'+T(x+160,y+98,80,t)
+    b=P('M450 270L690 405M450 630L690 495',INK,9)+head(700,411,30,INK,22)+head(700,489,-30,INK,22)+P('M910 450H1120',INK,9)+head(1140,450,0,INK,22)
+    b+=C(800,450,100,PAPER,f'stroke="{MUTED}" stroke-width="7" stroke-dasharray="6 20" stroke-linecap="round"')
+    b+=box(130,200,'1562',SE)+box(130,560,'789',SE)+box(1150,380,'2351',CH)
+    b+=C(880,640,100,'#fff',f'stroke="{NO}" stroke-width="14"')+P('M880 585V695M825 640H935',NO,14)
+    return b+f'<path d="M935 680V830L972 796L998 852L1028 838L1002 784L1052 780Z" fill="{INK}" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>'
+DRAW={'conditionals':maybe,'dance-notations':step,'idea-repositories':pinhole,'music-notations':tune,'no-code':blocks,'codings':digits,'geology':strata,'interchange-formats':formats,'shorthands':shorthand,'spreadsheets':sheet,'aerobatics':aero,'causal-loop-diagrams':cld,'heraldic-blazonry':herald,'juggling':juggle,'steganography':knit}
 CSS=f"<meta charset=utf-8><style>@font-face{{font-family:M;src:url('{(FONTS/'Mono.woff2').as_uri()}')}}@font-face{{font-family:I;src:url('{(FONTS/'Inter-Medium.woff2').as_uri()}')}}body{{margin:0}}</style>"
 for slug in sys.argv[1:] or DRAW:
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
