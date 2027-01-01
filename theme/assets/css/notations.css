@@ -57,6 +57,8 @@ html:root { --ghost-accent-color: var(--nt-red); }
 .gh-viewport .gh-content :is(h1, h2, h3, h4, h5, h6) { font-weight: 600; letter-spacing: -0.01em; }
 .gh-viewport .gh-card-title { font-size: 2.3rem; font-weight: 600; line-height: 1.15; letter-spacing: 0; }
 .gh-viewport .gh-card-excerpt { font-size: 1.7rem; line-height: 1.5; }
+/* In a section with only one post so far, its picture would fill the page and push the title out of sight. */
+.gh-feed > .gh-card:only-child:has(.gh-card-image) { max-width: 588px; }
 .gh-viewport .gh-article-tag { font-size: 1.6rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .gh-viewport .gh-article-excerpt { font-size: 2.2rem; line-height: 1.4; letter-spacing: 0; }
 
