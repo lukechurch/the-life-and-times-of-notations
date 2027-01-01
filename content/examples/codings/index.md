@@ -44,8 +44,8 @@ To avoid the problem the numbers can be printed as 5K6 (for 5.6KΩ) or 3M3 (for 
 This is not universal practice but seems to us an excellent move.
 
 The third defence is not to trust the coding at all.
-The usual advice is to measure each resistor with a multimeter [before it goes into the circuit](https://learn.adafruit.com/multimeters/resistance), because afterwards the components around it can affect the reading.
-Failing that, find the tolerance band first and read from the other end, and look carefully at browns, reds and oranges, which can be [impossible to tell apart](https://en.wikipedia.org/wiki/Electronic_color_code) on a dirty or overheated resistor.
+The usual advice is to measure each resistor with a multimeter. Note however that this needs to be done [before it goes into the circuit](https://learn.adafruit.com/multimeters/resistance), because afterwards the components around it can affect the reading.
+Failing that, find the tolerance band first and read from the other end, and look carefully at any browns, reds and oranges, which can be [impossible to tell apart](https://en.wikipedia.org/wiki/Electronic_color_code) on a dirty or overheated resistor.
 The restricted set of values helps here too: mistake the violet band in Figure 1 for blue and you get 2.6KΩ, which is not in the series, so something must be wrong.
 
 #### Repairs
