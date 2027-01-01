@@ -9,7 +9,7 @@ feature_image_alt: "A grid of plain numbers with one cell opened up to show its 
 The most widely used programming language, or the most hated one?
 We can’t very well look at all sorts of notations without touching spreadsheets, whether you go in a cold sweat when you hear them mentioned or whether you think they’re the best thing ever.
 
-To us, one of the most interesting things about spreadsheets is their history, their inexorable development from abstraction-hatred through abstraction-tolerance to their present state of being almost abstraction-hungry, very much in line with the [lifecycle that we think many notations go through](/case-studies/aerobatics/).
+To us, one of the most interesting things about spreadsheets is their history, their inexorable development from abstraction-hatred through abstraction-tolerance to their present state of being almost abstraction-hungry, very much in line with the lifecycle that we think many notations go through.
 Others have been more interested in the part they play in collaborative working and in their phenomenal ability to create expensive mistakes.
 
 
@@ -267,7 +267,7 @@ There have been further developments, particularly in the high-end market leader
 
 ## Conclusions
 
-We have a conjectural view of how notations change over time when the people creating them don't think of what they are doing as designing a notation. This has been discussed in some of our other case studies as well (e.g. [aerobatics](/case-studies/aerobatics/)).
+We have a conjectural view of how notations change over time when the people creating them don't think of what they are doing as designing a notation. We will describe it on a separate page; here it is in outline.
 Many notations start out based on pictures or icons, though by no means all of them do, and spreadsheets did not.
 What most of them share at first is a focus on getting the present job done; more often than not, we claim, the attitude to problems of the future is ‘we’ll cross that bridge when we come to it’, rather than designing to allow for expansion in size and complexity.
 Hidden dependencies are perfectly acceptable, because this is a small one-person project and all the dependencies can be kept in the designer’s mind; secondary notation is omitted as inessential for small projects.
