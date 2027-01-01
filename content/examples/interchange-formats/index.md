@@ -121,7 +121,7 @@ Date,Time,CO2,Temp,RH
 12-01-2022,11:15,0608,24.3,12
 ```
 
-Figure 1. A domestic CO2 monitor that generates a CSV file of its sensor data, and part of the file
+Figure 1. A domestic CO2 monitor (top) that generates a CSV file of its sensor data (bottom)
 
 This rich eco-system, a host of gadgets of different sorts, would be impossible without an interchange format that is independent of any particular device – and indeed, is human-readable, and therefore can be used with no device at all if needs be.
 We shall see this pattern repeated.
@@ -135,7 +135,7 @@ What were called phototypesetting or prepress systems were the norm; extremely e
 
 Printing high-quality images lay outside the ambit of amateur computer users, so producing a document with high-quality illustrations was a bit more of an adventure then than now.
 PostScript changed that.
-Arriving at the same time that affordable laser printers became available, PostScript made it possible to create high-resolution images, as sharp as sharp could be, from ordinary personal computers.
+Arriving at the same time that affordable laser printers became available, PostScript made it possible to create high-resolution images, as sharp as could be, from ordinary personal computers.
 A PostScript version of an image moves the ‘pen’ to the right place and then makes a mark or draws a line, and with a high-resolution printer nothing more is needed.
 In this way the computer generated a ‘page description’ and it was up to the printer to interpret that properly – in other words, this was another device-independent format.
 More accurately, PostScript was device-independent *as long as* the target device could interpret a PostScript file.
@@ -239,7 +239,7 @@ It ends up looking something like:
 <menu>
 <food>
 <name> crumpets </name>
-<description> English muffin with fluffy holes </description>
+<description> Small griddle-cooked round bread </description>
 <served colour="lightbrown"> toasted </served>
 <depends_on>
 <OneOf>
@@ -251,11 +251,11 @@ It ends up looking something like:
 </menu>
 ```
 
-Figure 5. An XML description of the data for a toasted crumpet (a small, round, spongy bread, cooked on a griddle, and full of holes for the butter to run into)
+Figure 5. An XML description of the data for a toasted crumpet (for non-British readers who have never experienced the buttery goodness that a crumpet is, imagine a small, round, spongy bread, cooked on a griddle and full of holes for the butter to run into)
 
 This is just about human-readable, but it’s certainly not light and fluffy as crumpets should be; the format is highly [verbose](/cards/c2-verbosity/), but it is certainly a lot more comprehensible than the binary format.
 You don’t usually write it by hand.
-Instead you use a serialiser: you add some code that tells it how to describe each kind of object in your program, feed in your objects, and get the text out afterwards.
+Instead you would use a `serialiser` to turn objects that exist in your program already, for example as graphical elements. You add some code that tells the serialiser how to describe each kind of object in your program, feed in your objects, and get the XML text out.
 
 Whilst XML looks pretty similar to HTML, it doesn’t look much like a format that people write when they’re writing other code.
 The definition of the rules of XML is a ‘mere’ 33 pages of techno-legalese; if that seems a lot, compare it to the 155 pages that define SGML.
@@ -285,7 +285,7 @@ The crumpet above would look something like:
 {
 "menu" : [ {
 "crumpets" :{
-"description" : "English muffin with fluffy holes",
+"description" : "Small griddle-cooked round bread",
 "colour" : "lightbrown",
 "served" : "toasted",
 "with" : [ "butter", "jam" ]
@@ -317,7 +317,7 @@ There are a set of ways of smuggling comments into the notation, including prepr
 "__comment" : "yester-year's menu, only for special use these days",
 "menu" : [ {
 "crumpets" :{
-"description" : "English muffin with fluffy holes",
+"description" : "Small griddle-cooked round bread",
 "colour" : "lightbrown",
 "served" : "toasted",
 "with" : [ "butter", "jam" ]

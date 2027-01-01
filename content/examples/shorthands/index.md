@@ -7,7 +7,7 @@ feature_image_alt: "The words be, by and but all narrowing down to one curved pe
 ---
 
 Under this heading we group notations where the over-riding aim is fast transcription.
-Everyone will have heard of ‘shorthand’ as a method for taking down speech but there are also much less well-known systems for recording different types of behaviour, such as plays in field sports, or animal behaviour.
+Everyone will have heard of ‘shorthand’ as a method for taking down speech but there are also much less well-known systems for recording different types of observations, such as plays in field sports, animal behaviour, choreography, and knitting.
 This is a paced task where the note-taker has to keep up with what’s happening (unless they’re transcribing from a video recording, and even there it’s highly desirable to keep up with the action rather than having to stop the video, catch up, and restart the video).
 The note-taker must be fluent in the system, meaning that plenty of learning and practice is expected as a rule.
 The notation design has to consider many factors, such as:
@@ -50,7 +50,7 @@ Although today commercial shorthand is far less frequent, fast shorthand techniq
 The steno machine uses chord-shapes as well as individual keys; systems vary, but at least one system uses the H and R keys together to show a syllable starting with an L sound.
 Software converts the chord sequences into inferred English words – with a high level of accuracy on the whole (but some amusing blunders occasionally).
 
-<figure><img src="./steno-keyboard.png" alt="A steno keyboard with the left-hand keys outlined in red, the right-hand keys in blue, and the keys H, R, A and F shaded"><figcaption>Figure 3. Diagram of a steno keyboard. The left hand (outlined in red) creates the start of a syllable, the right hand (in blue) the end of a syllable, and the lower keys the vowel. This syllable is LAF, to be decoded by the software as ‘laugh’. Based on a diagram in <a href="https://www.artofchording.com/introduction/how-steno-works.html">Art of Chording</a></figcaption></figure>
+<figure><img src="./steno-keyboard.png" alt="A steno keyboard with the left-hand keys outlined in red, the right-hand keys in blue, and the keys H, R, A and F shaded"><figcaption>Figure 3. Diagram of a steno keyboard. The left hand (outlined in red) creates the start of a syllable, the right hand (in blue) the end of a syllable, and the lower keys the vowel. HR is used to represent the letter L by convention as no word starts with the letters HR, so this syllable is LAF, to be decoded by the software as ‘laugh’. Based on a diagram in <a href="https://www.artofchording.com/introduction/how-steno-works.html">Art of Chording</a></figcaption></figure>
 
 In terms of the Cognitive Dimensions, these various systems have made different trade-offs between velocity and discriminability, and between velocity and learning investment.
 Naturally none of these systems imposes [premature commitment](/cards/c5-premature-commitment/) nor allows [secondary notation](/cards/u7-secondary-notation/) – time pressure would scarcely permit either – and they all accept extremely high [viscosity](/cards/c3-viscosity/), since post hoc alterations are not a feature of the context where they are used.
