@@ -42,7 +42,13 @@
     --font-sans: var(--nt-serif); --font-serif: var(--nt-serif); --font-serif-alt: var(--nt-serif);
     --gh-font-heading: var(--nt-serif); --gh-font-body: var(--nt-serif);
     --color-darker-gray: var(--nt-ink); --color-primary-text: var(--nt-ink);
+    /* One page width and one side margin everywhere, so the header sits in the same place on every page. */
+    --container-width: 1200px; --nt-margin: 24px;
 }
+/* Keep room for the scrollbar on short pages too, or the header shifts sideways on them. */
+html { scrollbar-gutter: stable; }
+.gh-outer { padding-inline: var(--nt-margin); }
+.gh-outer .gh-outer { padding-inline: 0; }
 /* Ghost sets this from its accent colour setting, later in the page, so this needs to be more specific. */
 html:root { --ghost-accent-color: var(--nt-red); }
 
@@ -115,17 +121,15 @@ html:root { --ghost-accent-color: var(--nt-red); }
 .tag-card .gh-article-image img { width: 100%; height: auto; max-height: none; object-fit: contain; }
 
 /* ---- Homepage: the "marked-up page" ---- */
-.home-template { --container-width: 1200px; }
-.home-template .gh-outer { padding-inline: 24px; }
 .home-template .gh-footer { margin-top: 0; }
 .home-template .gh-footer-bar { border-top: 0; }
 .home-template .gh-social-links:has(a) { padding-top: 40px; }
 
 /* The big title already names the site, so the header leaves its own title out and puts the menu on the left. */
 .home-template .gh-navigation-logo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-@media (max-width: 767px) { .home-template .gh-navigation-brand { justify-content: flex-end; } }
+@media (max-width: 767px) { .home-template .gh-navigation-brand .gh-search { grid-column: 2; } .home-template .gh-navigation-brand .gh-burger { grid-column: 3; } }
 @media (min-width: 768px) {
-    .home-template .gh-navigation { height: 72px; }
+    .home-template .gh-navigation { height: 80px; }
     .home-template .gh-navigation .gh-navigation-inner { grid-template-columns: minmax(0, 1fr) auto; }
     .home-template .gh-navigation .gh-navigation-brand { display: none; }
     .home-template .gh-navigation .gh-navigation-menu { grid-row-start: 1; grid-column: 1; justify-content: flex-start; margin: 0; }
@@ -141,7 +145,7 @@ html:root { --ghost-accent-color: var(--nt-red); }
 .nt-home :is(h1, h2, h3) { color: inherit; font-family: inherit; }
 .nt-home a:hover { opacity: 1; text-decoration: underline; }
 .nt-home a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.nt-band { padding: 60px max(24px, calc((100% - 1200px) / 2)); }
+.nt-band { padding: 60px max(var(--nt-margin), calc((100% - var(--container-width)) / 2)); }
 .nt-band-tint { padding-block: 56px; background: var(--nt-tint); }
 .nt-band-red { padding-block: 56px; background: var(--nt-red); color: #fff; }
 .nt-home-title { margin: 0; font-size: clamp(3.4rem, 4vw, 5rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
