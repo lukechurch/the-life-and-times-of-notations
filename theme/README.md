@@ -11,7 +11,7 @@ Every push to `main` that changes this folder uploads the theme to Ghost (the **
 - Header and alignment: every page shares one 1200px column, and its header, titles and text all start at the left edge of it. The header is one row, with the site's name on the left (left out on the homepage, where the big title says it) and the menu, search and Subscribe on the right. Article text keeps a 720px line; the space to its right is free.
 - `assets/fonts/newsreader-*` and `shantell-sans-*`: under the SIL Open Font License (see the `OFL.txt` files next to them).
 - `cards.hbs` and `partials/card-tile.hbs`: the cards page, with Activities then Dimensions in separate sections and each card shown whole.
-- `newsletter.hbs` and `case-studies.hbs`: the newsletter and case studies pages.
+- `newsletter.hbs`, `case-studies.hbs` and `chapters.hbs`: the newsletter, case studies and chapters pages.
 - `partials/components/navigation.hbs`: no "Sign in" link; just the Subscribe button.
 - `partials/components/footer.hbs`: site description under the title, no subscribe box, no "Powered by Ghost".
 - `partials/components/cta.hbs`: no in-page subscribe box.

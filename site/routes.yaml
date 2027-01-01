@@ -28,6 +28,7 @@ collections:
     permalink: /chapters/{slug}/
     filter: tag:chapter
     order: published_at asc
+    template: chapters
   /cards/:
     permalink: /cards/{slug}/
     filter: tag:card

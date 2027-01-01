@@ -13,7 +13,7 @@ The site is for people generally interested in notations, people who design and 
 | `content/newsletter/` | Opinion pieces and announcements, connecting current topics to the material | /newsletter/ | Only when sent by hand (see below) |
 | `content/catalog/` | Catalogues of properties of notations | /catalog/ | Never |
 | `content/examples/` | Case studies | /case-studies/ | Never |
-| `content/chapters/` | Book chapters, each with a PDF for offline reading | /chapters/ | Never |
+| `content/chapters/` | Chapters, each with a PDF for offline reading | /chapters/ | Never |
 | `content/cards/` | The cognitive dimensions cards | /cards/ | Never |
 | `content/pages/` | Standalone pages such as About | /&lt;slug&gt;/ | Never |
 
